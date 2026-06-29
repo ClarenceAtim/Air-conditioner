@@ -1,11 +1,10 @@
 /**
  * Product catalogue + category metadata for CoolEurope Store.
  *
- * All prices are in EUR (€). Images are royalty-free Unsplash placeholders that
- * have been verified to load (HTTP 200). They intentionally reuse a small,
- * cooling-themed set — swap each `image` URL for your own product photography
- * before launch. The <SmartImage> component also shows a branded fallback if
- * any image ever fails to load.
+ * All prices are in EUR (€). Product images are stored locally in
+ * /public/products/<id>.jpg so they always load and always match the product.
+ * Replace any image with your own photography by dropping a file of the same
+ * name into /public/products/.
  */
 
 export type CategorySlug =
@@ -47,16 +46,8 @@ export interface Product {
   imageAlt: string;
 }
 
-// ── Verified-working Unsplash placeholder images (cooling-themed) ──
-const IMG = {
-  ac: "https://images.unsplash.com/photo-1635048424329-a9bfb146d7aa?auto=format&fit=crop&w=1200&q=80",
-  fan: "https://images.unsplash.com/photo-1565363887715-8884629e09ee?auto=format&fit=crop&w=1200&q=80",
-  cooler:
-    "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1200&q=80",
-  thermostat:
-    "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1200&q=80",
-  room: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=80",
-} as const;
+/** Local product image path. Files live in /public/products/. */
+const img = (id: string) => `/products/${id}.jpg`;
 
 export const categories: Category[] = [
   {
@@ -65,7 +56,7 @@ export const categories: Category[] = [
     shortName: "Portable ACs",
     description:
       "Wheel-around cooling power for any room — no installation, just plug in and chill.",
-    image: IMG.ac,
+    image: img("arctic-breeze-9000-portable-ac"),
   },
   {
     slug: "split-systems",
@@ -73,7 +64,7 @@ export const categories: Category[] = [
     shortName: "Split Systems",
     description:
       "Whisper-quiet, high-efficiency cooling and heating for whole rooms, all year round.",
-    image: IMG.room,
+    image: img("evercool-inverter-split-3-5kw"),
   },
   {
     slug: "window-ac-units",
@@ -81,7 +72,7 @@ export const categories: Category[] = [
     shortName: "Window ACs",
     description:
       "Compact, powerful and budget-friendly cooling that fits neatly in your window frame.",
-    image: IMG.ac,
+    image: img("breezeline-window-8000"),
   },
   {
     slug: "tower-pedestal-fans",
@@ -89,7 +80,7 @@ export const categories: Category[] = [
     shortName: "Fans",
     description:
       "Sleek, oscillating airflow with smart controls — cool a room for pennies a day.",
-    image: IMG.fan,
+    image: img("zephyr-tower-fan-pro"),
   },
   {
     slug: "evaporative-coolers",
@@ -97,7 +88,7 @@ export const categories: Category[] = [
     shortName: "Air Coolers",
     description:
       "Eco-friendly evaporative cooling that uses up to 90% less energy than traditional AC.",
-    image: IMG.cooler,
+    image: img("oasis-evaporative-cooler-10l"),
   },
   {
     slug: "smart-thermostats",
@@ -105,7 +96,7 @@ export const categories: Category[] = [
     shortName: "Thermostats",
     description:
       "Take control of your climate from anywhere and cut your energy bills automatically.",
-    image: IMG.thermostat,
+    image: img("climatesense-smart-thermostat"),
   },
 ];
 
@@ -135,9 +126,9 @@ export const products: Product[] = [
     rating: 4.6,
     reviews: 218,
     featured: true,
-    image: IMG.ac,
+    image: img("arctic-breeze-9000-portable-ac"),
     imageAlt:
-      "White Arctic Breeze 9000 portable air conditioner on castor wheels in a living room",
+      "White Arctic Breeze 9000 portable air conditioner on castor wheels",
   },
   {
     id: "polar-pro-12000-portable-ac",
@@ -163,9 +154,9 @@ export const products: Product[] = [
     rating: 4.8,
     reviews: 341,
     featured: true,
-    image: IMG.room,
+    image: img("polar-pro-12000-portable-ac"),
     imageAlt:
-      "Polar Pro 12000 portable air conditioner with digital display in a modern apartment",
+      "Polar Pro 12000 portable air conditioner with blue digital display",
   },
   {
     id: "frostmate-mini-7000-portable-ac",
@@ -191,9 +182,8 @@ export const products: Product[] = [
     rating: 4.4,
     reviews: 156,
     featured: false,
-    image: IMG.cooler,
-    imageAlt:
-      "Compact FrostMate Mini portable air conditioner in a tidy home office",
+    image: img("frostmate-mini-7000-portable-ac"),
+    imageAlt: "Compact white FrostMate Mini portable air conditioner",
   },
   {
     id: "glacier-max-14000-portable-ac",
@@ -219,9 +209,36 @@ export const products: Product[] = [
     rating: 4.9,
     reviews: 97,
     featured: true,
-    image: IMG.thermostat,
+    image: img("glacier-max-14000-portable-ac"),
     imageAlt:
-      "Premium Glacier Max dual-hose portable air conditioner in a bright open-plan room",
+      "Premium dark grey Glacier Max dual-hose portable air conditioner",
+  },
+  {
+    id: "tundraflow-10000-portable-ac",
+    name: "TundraFlow 10000 Portable AC",
+    category: "portable-air-conditioners",
+    price: 379,
+    shortDescription:
+      "Sleek 10,000 BTU portable AC with eco mode and a 24-hour timer for medium rooms up to 30 m².",
+    fullDescription:
+      "The TundraFlow 10000 hits the sweet spot between the compact FrostMate and the powerful Polar Pro. Its 10,000 BTU output cools medium rooms up to 30 m² quickly and quietly, and the brushed-silver finish looks at home in any modern interior. An eco mode keeps energy use in check, while the easy-glide casters and lift-out washable filter make day-to-day living effortless. Cooling, fan and dehumidifying modes are all a button-press away on the included remote.",
+    specs: [
+      { label: "Cooling capacity", value: "10,000 BTU (2.9 kW)" },
+      { label: "Room size", value: "Up to 30 m²" },
+      { label: "Modes", value: "Cool / Fan / Dehumidify / Eco" },
+      { label: "Noise level", value: "53 dB" },
+      { label: "Energy class", value: "A+" },
+      { label: "Dimensions", value: "72 × 36 × 36 cm" },
+      { label: "Weight", value: "26 kg" },
+      { label: "Plug", value: "EU / UK adapter included" },
+    ],
+    inStock: true,
+    createdAt: "2025-06-18",
+    rating: 4.5,
+    reviews: 64,
+    featured: false,
+    image: img("tundraflow-10000-portable-ac"),
+    imageAlt: "Sleek silver-grey TundraFlow 10000 portable air conditioner on wheels",
   },
 
   // ─────────────── Split / Wall-Mounted Systems ───────────────
@@ -249,8 +266,8 @@ export const products: Product[] = [
     rating: 4.7,
     reviews: 184,
     featured: true,
-    image: IMG.ac,
-    imageAlt: "EverCool wall-mounted split air conditioning unit above a window",
+    image: img("evercool-inverter-split-3-5kw"),
+    imageAlt: "White EverCool wall-mounted split air conditioner indoor unit",
   },
   {
     id: "evercool-inverter-split-5kw",
@@ -276,9 +293,8 @@ export const products: Product[] = [
     rating: 4.6,
     reviews: 132,
     featured: false,
-    image: IMG.room,
-    imageAlt:
-      "Slimline EverCool 5kW indoor split unit mounted on a living room wall",
+    image: img("evercool-inverter-split-5kw"),
+    imageAlt: "White slimline EverCool 5kW split air conditioner indoor unit",
   },
   {
     id: "evercool-multi-split-dual-zone",
@@ -304,9 +320,35 @@ export const products: Product[] = [
     rating: 4.8,
     reviews: 76,
     featured: false,
-    image: IMG.ac,
-    imageAlt:
-      "Two EverCool indoor split units in adjacent rooms of a modern home",
+    image: img("evercool-multi-split-dual-zone"),
+    imageAlt: "White EverCool ductless mini-split air conditioner indoor unit",
+  },
+  {
+    id: "evercool-slim-split-2-6kw",
+    name: "EverCool Slim Inverter Split 2.6 kW",
+    category: "split-systems",
+    price: 949,
+    shortDescription:
+      "Compact 2.6 kW inverter split system — efficient, quiet cooling and heating for smaller rooms.",
+    fullDescription:
+      "Perfect for bedrooms, studies and box rooms, the EverCool Slim 2.6 kW brings inverter efficiency to smaller spaces up to 25 m². The ultra-slim indoor unit sits discreetly on the wall and runs at a barely-there 18 dB on its sleep setting, while the heat-pump function keeps the room cosy in winter. R32 refrigerant and an A++ rating keep both the planet and your bills happy. Supplied as a matched indoor/outdoor pair; professional installation recommended.",
+    specs: [
+      { label: "Cooling capacity", value: "2.6 kW (9,000 BTU)" },
+      { label: "Heating capacity", value: "2.9 kW" },
+      { label: "Room size", value: "Up to 25 m²" },
+      { label: "Compressor", value: "DC inverter" },
+      { label: "Noise level", value: "From 18 dB" },
+      { label: "Energy class", value: "A++ / A+" },
+      { label: "Refrigerant", value: "R32 (low-GWP)" },
+      { label: "Warranty", value: "5 years on compressor" },
+    ],
+    inStock: true,
+    createdAt: "2025-06-22",
+    rating: 4.5,
+    reviews: 41,
+    featured: false,
+    image: img("evercool-slim-split-2-6kw"),
+    imageAlt: "Compact white EverCool slim split air conditioner indoor unit",
   },
 
   // ─────────────── Window AC Units ───────────────
@@ -334,8 +376,8 @@ export const products: Product[] = [
     rating: 4.3,
     reviews: 142,
     featured: false,
-    image: IMG.room,
-    imageAlt: "BreezeLine window-mounted air conditioner fitted in a sash window",
+    image: img("breezeline-window-8000"),
+    imageAlt: "White BreezeLine window air conditioner unit with front grille",
   },
   {
     id: "breezeline-window-12000-inverter",
@@ -361,8 +403,35 @@ export const products: Product[] = [
     rating: 4.6,
     reviews: 88,
     featured: false,
-    image: IMG.ac,
-    imageAlt: "Inverter BreezeLine window air conditioner with digital display",
+    image: img("breezeline-window-12000-inverter"),
+    imageAlt: "White inverter BreezeLine window air conditioner with display",
+  },
+  {
+    id: "breezeline-slim-window-6000",
+    name: "BreezeLine Slim Window AC 6000",
+    category: "window-ac-units",
+    price: 199,
+    shortDescription:
+      "Budget-friendly 6,000 BTU slim window unit — easy to fit and ideal for bedrooms up to 16 m².",
+    fullDescription:
+      "The most affordable way to cool a small room, the BreezeLine Slim 6000 is light, compact and fits narrow windows other units can't. Its 6,000 BTU output makes quick work of bedrooms and home offices up to 16 m², and the mechanical-plus-digital controls keep operation simple. The slim profile and included easy-fit kit mean most people have it cooling within twenty minutes of opening the box.",
+    specs: [
+      { label: "Cooling capacity", value: "6,000 BTU (1.8 kW)" },
+      { label: "Room size", value: "Up to 16 m²" },
+      { label: "Window type", value: "Sash / vertical, 45–80 cm" },
+      { label: "Noise level", value: "52 dB" },
+      { label: "Energy class", value: "A" },
+      { label: "Dimensions", value: "40 × 33 × 30 cm" },
+      { label: "Weight", value: "17 kg" },
+      { label: "Plug", value: "EU / UK adapter included" },
+    ],
+    inStock: true,
+    createdAt: "2025-04-29",
+    rating: 4.1,
+    reviews: 73,
+    featured: false,
+    image: img("breezeline-slim-window-6000"),
+    imageAlt: "Small slim white BreezeLine window air conditioner unit",
   },
 
   // ─────────────── Tower & Pedestal Fans ───────────────
@@ -390,8 +459,8 @@ export const products: Product[] = [
     rating: 4.5,
     reviews: 263,
     featured: true,
-    image: IMG.fan,
-    imageAlt: "Slim Zephyr oscillating tower fan in a bright living room",
+    image: img("zephyr-tower-fan-pro"),
+    imageAlt: "Tall slim white Zephyr oscillating tower fan",
   },
   {
     id: "galeforce-pedestal-fan",
@@ -417,8 +486,35 @@ export const products: Product[] = [
     rating: 4.2,
     reviews: 174,
     featured: false,
-    image: IMG.fan,
-    imageAlt: "GaleForce metal-bladed pedestal fan on an adjustable stand",
+    image: img("galeforce-pedestal-fan"),
+    imageAlt: "White and silver GaleForce pedestal fan on an adjustable stand",
+  },
+  {
+    id: "aerochill-bladeless-tower-fan",
+    name: "AeroChill Bladeless Tower Fan",
+    category: "tower-pedestal-fans",
+    price: 139,
+    shortDescription:
+      "Sleek bladeless tower fan with smooth, safe airflow, 10 speeds and a quiet sleep mode.",
+    fullDescription:
+      "The AeroChill Bladeless Tower Fan is as much a design piece as a cooling appliance. With no exposed blades it's safe around children and pets and a breeze to wipe clean. The loop amplifies a smooth, uninterrupted stream of air across ten speed settings, and the whole unit oscillates silently while the LED display dims for night use. A full-function remote and a 12-hour timer round off a genuinely premium fan.",
+    specs: [
+      { label: "Type", value: "Bladeless tower fan" },
+      { label: "Speeds", value: "10" },
+      { label: "Oscillation", value: "90°" },
+      { label: "Noise level", value: "From 26 dB" },
+      { label: "Timer", value: "Up to 12 hours" },
+      { label: "Height", value: "100 cm" },
+      { label: "Power", value: "40 W" },
+      { label: "Control", value: "Remote + touch panel" },
+    ],
+    inStock: true,
+    createdAt: "2025-06-14",
+    rating: 4.6,
+    reviews: 58,
+    featured: false,
+    image: img("aerochill-bladeless-tower-fan"),
+    imageAlt: "Modern white AeroChill bladeless tower fan with loop design",
   },
 
   // ─────────────── Evaporative Air Coolers ───────────────
@@ -446,8 +542,8 @@ export const products: Product[] = [
     rating: 4.1,
     reviews: 119,
     featured: false,
-    image: IMG.cooler,
-    imageAlt: "Oasis evaporative air cooler with water tank in a sunlit room",
+    image: img("oasis-evaporative-cooler-10l"),
+    imageAlt: "White Oasis evaporative air cooler with water tank on wheels",
   },
   {
     id: "oasis-pro-evaporative-cooler-25l",
@@ -473,8 +569,35 @@ export const products: Product[] = [
     rating: 4.4,
     reviews: 64,
     featured: false,
-    image: IMG.cooler,
-    imageAlt: "Large Oasis Pro evaporative cooler on castors in a conservatory",
+    image: img("oasis-pro-evaporative-cooler-25l"),
+    imageAlt: "Large white and grey Oasis Pro evaporative cooler on castors",
+  },
+  {
+    id: "oasis-compact-cooler-6l",
+    name: "Oasis Compact Cooler 6L",
+    category: "evaporative-coolers",
+    price: 89,
+    shortDescription:
+      "Small 6L desktop evaporative cooler — personal, eco-friendly cooling for desks and bedsides.",
+    fullDescription:
+      "Personal cooling that goes wherever you do. The Oasis Compact 6L sits neatly on a desk or bedside table and cools your immediate space with whisper-quiet evaporative airflow. Fill the 6-litre tank, drop in the included ice pack and enjoy up to 8 hours of cool, gently humidified air. Three speeds, a soft mood light and feather-light 3 kg body make it the perfect companion for home offices and student rooms.",
+    specs: [
+      { label: "Type", value: "Personal evaporative cooler" },
+      { label: "Tank capacity", value: "6 litres" },
+      { label: "Runtime", value: "Up to 8 hours" },
+      { label: "Coverage", value: "Personal / up to 10 m²" },
+      { label: "Speeds", value: "3" },
+      { label: "Power", value: "45 W" },
+      { label: "Extras", value: "Ice pack + mood light" },
+      { label: "Weight", value: "3 kg" },
+    ],
+    inStock: true,
+    createdAt: "2025-05-24",
+    rating: 4.0,
+    reviews: 52,
+    featured: false,
+    image: img("oasis-compact-cooler-6l"),
+    imageAlt: "Small compact white Oasis desktop evaporative cooler",
   },
 
   // ─────────────── Smart Thermostats ───────────────
@@ -502,9 +625,9 @@ export const products: Product[] = [
     rating: 4.7,
     reviews: 203,
     featured: true,
-    image: IMG.thermostat,
+    image: img("climatesense-smart-thermostat"),
     imageAlt:
-      "ClimateSense round smart thermostat mounted on a wall showing temperature",
+      "Round ClimateSense smart thermostat with colour display on a wall",
   },
   {
     id: "climatesense-lite-thermostat",
@@ -514,13 +637,13 @@ export const products: Product[] = [
     shortDescription:
       "Affordable smart thermostat with scheduling and app control — a simple energy-saving upgrade.",
     fullDescription:
-      "All the essentials, none of the fuss. The ClimateSense Lite brings app control, 7-day scheduling and holiday mode to your existing heating or cooling at a wallet-friendly price. Setup takes minutes thanks to the clip-on backplate, and the clean monochrome display fits any décor. Pair it with the app to set schedules from your phone and get a gentle nudge whenever you could be saving energy.",
+      "All the essentials, none of the fuss. The ClimateSense Lite brings app control, 7-day scheduling and holiday mode to your existing heating or cooling at a wallet-friendly price. Setup takes minutes thanks to the clip-on backplate, and the clean display fits any décor. Pair it with the app to set schedules from your phone and get a gentle nudge whenever you could be saving energy.",
     specs: [
       { label: "Type", value: "Programmable smart thermostat" },
       { label: "Connectivity", value: "Wi-Fi" },
       { label: "Voice", value: "Alexa / Google" },
       { label: "Scheduling", value: "7-day programmable" },
-      { label: "Display", value: '2.4" monochrome LCD' },
+      { label: "Display", value: '2.4" LCD' },
       { label: "Power", value: "Hardwired or 2× AA" },
       { label: "Compatibility", value: "Most 24V heating / cooling" },
       { label: "Modes", value: "Home / Away / Holiday" },
@@ -530,9 +653,8 @@ export const products: Product[] = [
     rating: 4.3,
     reviews: 97,
     featured: false,
-    image: IMG.thermostat,
-    imageAlt:
-      "ClimateSense Lite smart thermostat with monochrome display on a wall",
+    image: img("climatesense-lite-thermostat"),
+    imageAlt: "Rectangular white ClimateSense Lite smart thermostat on a wall",
   },
 ];
 

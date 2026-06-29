@@ -72,7 +72,7 @@ export default async function ProductPage({
     "@type": "Product",
     name: product.name,
     description: product.fullDescription,
-    image: product.image,
+    image: `${site.url}${product.image}`,
     category: getCategoryName(product.category),
     brand: { "@type": "Brand", name: site.name },
     aggregateRating: {

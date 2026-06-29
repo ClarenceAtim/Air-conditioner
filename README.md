@@ -88,9 +88,9 @@ values:
 
 Products live in [`data/products.ts`](data/products.ts) and marketing content
 (testimonials, FAQs, team) in [`data/content.ts`](data/content.ts). Product
-images are Unsplash placeholders — swap the `image` URLs for your own
-photography. Remote image hosts are allow-listed in
-[`next.config.ts`](next.config.ts).
+images are stored locally in [`public/products/`](public/products) as
+`<product-id>.jpg`, so they always load and always match the product. To use
+your own photography, drop a file with the same name into that folder.
 
 ---
 
@@ -140,6 +140,7 @@ manager / reverse proxy of choice.
 
 - **No payment gateway** is integrated by design — orders are confirmed by
   email and payment instructions are sent in reply.
-- Product images are royalty-free Unsplash placeholders; replace before launch.
+- Product images live in `public/products/`; replace any file (keeping the same
+  name) with your own product photography before launch.
 - All prices are illustrative and shown in EUR (€); VAT (20%) is itemised on the
   email order summary.

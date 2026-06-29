@@ -70,7 +70,7 @@ export default function AboutPage() {
           <Reveal>
             <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-xl">
               <SmartImage
-                src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=80"
+                src="/products/_hero.jpg"
                 alt="Comfortable, bright modern living room kept cool in summer"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -123,14 +123,11 @@ export default function AboutPage() {
             {team.map((member, i) => (
               <Reveal key={member.name} delay={i * 0.08}>
                 <figure className="text-center">
-                  <div className="relative mx-auto aspect-square w-40 overflow-hidden rounded-full border-4 border-surface shadow-lg">
-                    <SmartImage
-                      src={member.image}
-                      alt={`Portrait of ${member.name}, ${member.role}`}
-                      fill
-                      sizes="160px"
-                      className="object-cover"
-                    />
+                  <div
+                    className={`mx-auto flex aspect-square w-40 items-center justify-center rounded-full border-4 border-surface bg-gradient-to-br ${member.accent} text-4xl font-bold text-white shadow-lg`}
+                    aria-hidden="true"
+                  >
+                    {member.initials}
                   </div>
                   <figcaption className="mt-4">
                     <p className="text-lg font-semibold text-ink">

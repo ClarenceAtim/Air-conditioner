@@ -80,7 +80,9 @@ export interface TeamMember {
   name: string;
   role: string;
   bio: string;
-  image: string;
+  initials: string;
+  /** Tailwind gradient classes for the avatar background. */
+  accent: string;
 }
 
 export const team: TeamMember[] = [
@@ -88,21 +90,21 @@ export const team: TeamMember[] = [
     name: "Elena Fischer",
     role: "Founder & CEO",
     bio: "After one too many sleepless summer nights, Elena set out to make premium cooling affordable and accessible across Europe.",
-    image:
-      "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80",
+    initials: "EF",
+    accent: "from-brand-500 to-cyan-accent",
   },
   {
     name: "James Carter",
     role: "Head of Product",
     bio: "James personally tests every unit we stock, obsessing over noise levels, efficiency and build quality so you don't have to.",
-    image:
-      "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80",
+    initials: "JC",
+    accent: "from-cyan-accent to-brand-600",
   },
   {
     name: "Amara Okafor",
     role: "Customer Care Lead",
     bio: "Amara and her team answer every email within 24 hours, guiding customers from first question to cool, comfortable home.",
-    image:
-      "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80",
+    initials: "AO",
+    accent: "from-brand-600 to-brand-400",
   },
 ];

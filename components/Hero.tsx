@@ -80,7 +80,7 @@ export default function Hero() {
         >
           <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-2xl shadow-slate-300/50 sm:aspect-square">
             <SmartImage
-              src="https://images.unsplash.com/photo-1635048424329-a9bfb146d7aa?auto=format&fit=crop&w=1000&q=80"
+              src="/products/_hero.jpg"
               alt="Modern air conditioning unit cooling a bright living room"
               fill
               priority

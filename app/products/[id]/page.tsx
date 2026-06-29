@@ -14,7 +14,10 @@ import ProductCard from "@/components/ProductCard";
 import StarRating from "@/components/StarRating";
 import { CheckIcon, ArrowRightIcon } from "@/components/icons";
 
-// Pre-render every product page at build time.
+// Pre-render every product page at build time. Every product id is listed
+// here, so any other id should 404 rather than render on demand.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return products.map((p) => ({ id: p.id }));
 }

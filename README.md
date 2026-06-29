@@ -1,36 +1,145 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CoolEurope Store 🧊
 
-## Getting Started
+A modern, production-ready e-commerce storefront for a European cooling-systems
+retailer — portable air conditioners, split systems, window ACs, evaporative
+coolers, tower fans and smart thermostats.
 
-First, run the development server:
+Built with **Next.js 16 (App Router)**, **React 19**, **Tailwind CSS v4** and
+**Framer Motion**. Checkout is handled by email (`mailto:`) — no payment
+gateway required.
+
+---
+
+## ✨ Features
+
+- **7 pages** — Home, Shop, Product detail (dynamic `[id]` routes), About,
+  Contact, Cart and a friendly 404.
+- **Cart** with React Context API — add, remove, update quantity, clear, plus
+  a live item-count badge in the navbar. Persists to `localStorage`.
+- **Email checkout** — "Complete Order by Email" (cart) and "Buy Now via Email"
+  (product) open the customer's mail app with the order, VAT (20%) and total
+  pre-filled.
+- **Shop filtering & sorting** — filter by category, sort by price (low→high,
+  high→low) or newest.
+- **Validated forms** — newsletter signup and contact form.
+- **SEO** — unique metadata per page, Open Graph tags, JSON-LD product
+  structured data, semantic HTML, `next/image` everywhere, sitemap + robots.
+- **Responsive, mobile-first** design with a hamburger menu and subtle
+  Framer Motion animations.
+
+---
+
+## 🧰 Tech stack
+
+| Concern        | Choice                          |
+| -------------- | ------------------------------- |
+| Framework      | Next.js 16 (App Router)         |
+| UI library     | React 19                        |
+| Styling        | Tailwind CSS v4                 |
+| Animation      | Framer Motion                   |
+| State          | React Context API               |
+| SEO metadata   | Next.js Metadata API            |
+| Sitemap/robots | next-sitemap                    |
+
+---
+
+## 🚀 Getting started
+
+### Prerequisites
+
+- **Node.js 18.18+** (Node 20 or 24 LTS recommended) and npm.
+
+### Install & run
 
 ```bash
+# 1. Install dependencies
+npm install
+
+# 2. Copy environment variables and edit as needed
+cp .env.example .env.local   # Windows: copy .env.example .env.local
+
+# 3. Start the dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000> in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build   # also runs next-sitemap (postbuild) to emit sitemap.xml + robots.txt
+npm start
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 🔧 Configuration
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+All store details live in [`lib/site.ts`](lib/site.ts) — name, contact email,
+domain, VAT rate and target markets. Update these placeholders with your real
+values:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Placeholder                   | Where         | Replace with       |
+| ----------------------------- | ------------- | ------------------ |
+| `CoolEurope Store`            | `lib/site.ts` | Your store name    |
+| `contact@cooleuropestore.com` | `lib/site.ts` | Your contact email |
+| `cooleuropestore.com`         | `lib/site.ts` | Your domain        |
+| `NEXT_PUBLIC_SITE_URL`        | `.env.local`  | Your live URL      |
 
-## Deploy on Vercel
+Products live in [`data/products.ts`](data/products.ts) and marketing content
+(testimonials, FAQs, team) in [`data/content.ts`](data/content.ts). Product
+images are Unsplash placeholders — swap the `image` URLs for your own
+photography. Remote image hosts are allow-listed in
+[`next.config.ts`](next.config.ts).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🗂️ Project structure
+
+```
+app/
+  layout.tsx              Root layout (CartProvider, Navbar, Footer, base SEO)
+  page.tsx                Home
+  shop/page.tsx           Shop (filter + sort)
+  products/[id]/page.tsx  Product detail (dynamic route + JSON-LD)
+  about/page.tsx          About Us
+  contact/page.tsx        Contact (form + FAQ)
+  cart/page.tsx           Cart + email checkout
+  not-found.tsx           404
+  icon.tsx                Branded favicon (generated via next/og)
+  opengraph-image.tsx     Social share image (generated via next/og)
+  globals.css             Tailwind v4 theme
+components/               Reusable UI (Navbar, Footer, ProductCard, Hero, …)
+  SmartImage.tsx          next/image wrapper with a branded fallback on error
+context/CartContext.tsx   Cart state (React Context)
+data/products.ts          Product catalogue + helpers
+data/content.ts           Testimonials, FAQs, team
+lib/site.ts               Central site config
+lib/order.ts              mailto: order-builder
+next-sitemap.config.js    Sitemap / robots config
+```
+
+---
+
+## ☁️ Deployment
+
+The site deploys cleanly to any Node host. The easiest path is **Vercel**:
+
+1. Push this repo to GitHub/GitLab.
+2. Import the project at <https://vercel.com/new>.
+3. Set the `NEXT_PUBLIC_SITE_URL` environment variable to your production URL.
+4. Deploy — Vercel runs `npm run build` (and the `postbuild` sitemap step)
+   automatically.
+
+For other hosts: run `npm run build` then `npm start` behind your process
+manager / reverse proxy of choice.
+
+---
+
+## 📝 Notes
+
+- **No payment gateway** is integrated by design — orders are confirmed by
+  email and payment instructions are sent in reply.
+- Product images are royalty-free Unsplash placeholders; replace before launch.
+- All prices are illustrative and shown in EUR (€); VAT (20%) is itemised on the
+  email order summary.

@@ -10,6 +10,7 @@ import { CartIcon, MenuIcon, CloseIcon, SnowflakeIcon } from "@/components/icons
 const links = [
   { href: "/", label: "Home" },
   { href: "/shop", label: "Shop" },
+  { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];

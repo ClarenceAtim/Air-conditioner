@@ -21,6 +21,8 @@ export interface CartItem {
 
 interface CartState {
   items: CartItem[];
+  /** True once we've read (or confirmed the absence of) persisted cart data. */
+  hydrated: boolean;
 }
 
 type CartAction =
@@ -28,7 +30,8 @@ type CartAction =
   | { type: "REMOVE"; id: string }
   | { type: "UPDATE_QTY"; id: string; quantity: number }
   | { type: "CLEAR" }
-  | { type: "HYDRATE"; items: CartItem[] };
+  | { type: "HYDRATE"; items: CartItem[] }
+  | { type: "MARK_HYDRATED" };
 
 const STORAGE_KEY = "cooleurope-cart";
 
@@ -38,6 +41,7 @@ function cartReducer(state: CartState, action: CartAction): CartState {
       const existing = state.items.find((i) => i.id === action.product.id);
       if (existing) {
         return {
+          ...state,
           items: state.items.map((i) =>
             i.id === action.product.id
               ? { ...i, quantity: i.quantity + action.quantity }
@@ -46,6 +50,7 @@ function cartReducer(state: CartState, action: CartAction): CartState {
         };
       }
       return {
+        ...state,
         items: [
           ...state.items,
           {
@@ -59,9 +64,10 @@ function cartReducer(state: CartState, action: CartAction): CartState {
       };
     }
     case "REMOVE":
-      return { items: state.items.filter((i) => i.id !== action.id) };
+      return { ...state, items: state.items.filter((i) => i.id !== action.id) };
     case "UPDATE_QTY":
       return {
+        ...state,
         items: state.items
           .map((i) =>
             i.id === action.id
@@ -71,9 +77,11 @@ function cartReducer(state: CartState, action: CartAction): CartState {
           .filter((i) => i.quantity > 0),
       };
     case "CLEAR":
-      return { items: [] };
+      return { ...state, items: [] };
     case "HYDRATE":
-      return { items: action.items };
+      return { items: action.items, hydrated: true };
+    case "MARK_HYDRATED":
+      return { ...state, hydrated: true };
     default:
       return state;
   }
@@ -85,6 +93,8 @@ interface CartContextValue {
   subtotal: number;
   vat: number;
   total: number;
+  /** True once the cart has been read from localStorage on the client. */
+  hydrated: boolean;
   addToCart: (product: Product, quantity?: number) => void;
   removeFromCart: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
@@ -94,18 +104,25 @@ interface CartContextValue {
 const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [state, dispatch] = useReducer(cartReducer, { items: [] });
+  const [state, dispatch] = useReducer(cartReducer, {
+    items: [],
+    hydrated: false,
+  });
 
-  // Hydrate from localStorage once on mount (client only).
+  // Hydrate from localStorage once on mount (client only). Always mark as
+  // hydrated afterwards so UI can distinguish "empty cart" from "not yet read".
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const items = JSON.parse(raw) as CartItem[];
-        if (Array.isArray(items)) dispatch({ type: "HYDRATE", items });
+      const items = raw ? (JSON.parse(raw) as CartItem[]) : null;
+      if (Array.isArray(items) && items.length > 0) {
+        dispatch({ type: "HYDRATE", items });
+      } else {
+        dispatch({ type: "MARK_HYDRATED" });
       }
     } catch {
-      // Ignore corrupt storage — start with an empty cart.
+      // Ignore corrupt storage — start with an empty (but hydrated) cart.
+      dispatch({ type: "MARK_HYDRATED" });
     }
   }, []);
 
@@ -130,6 +147,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       subtotal,
       vat,
       total: subtotal + vat,
+      hydrated: state.hydrated,
       addToCart: (product, quantity = 1) =>
         dispatch({ type: "ADD", product, quantity }),
       removeFromCart: (id) => dispatch({ type: "REMOVE", id }),
@@ -137,7 +155,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         dispatch({ type: "UPDATE_QTY", id, quantity }),
       clearCart: () => dispatch({ type: "CLEAR" }),
     };
-  }, [state.items]);
+  }, [state.items, state.hydrated]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

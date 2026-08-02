@@ -5,6 +5,9 @@ import { site } from "@/lib/site";
 import { CartProvider } from "@/context/CartContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SmartsuppChat from "@/components/SmartsuppChat";
+import JsonLd from "@/components/JsonLd";
+import { organizationSchema, websiteSchema } from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -62,11 +65,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} h-full`}>
       <body className="flex min-h-full flex-col antialiased">
+        <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <CartProvider>
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
         </CartProvider>
+        <SmartsuppChat />
       </body>
     </html>
   );

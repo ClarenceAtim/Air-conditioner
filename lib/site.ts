@@ -9,6 +9,11 @@ export const site = {
   description:
     "Premium portable air conditioners, split systems, window ACs, evaporative coolers, tower fans and smart thermostats — delivered free across the EU with a 2-year warranty.",
   email: "contact@cooleuropestore.com",
+  /**
+   * Inbox that receives new order notifications. Overridable at runtime with
+   * ORDER_NOTIFICATION_EMAIL so it can be changed without a redeploy.
+   */
+  orderEmail: "eurocoolingstore@gmail.com",
   domain: "cooleuropestore.com",
   url: "https://cooleuropestore.com",
   locale: "en_GB",

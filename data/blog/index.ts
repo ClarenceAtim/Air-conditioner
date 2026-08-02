@@ -1,0 +1,36 @@
+/**
+ * Blog aggregator. Each article lives in its own module under ./posts and is
+ * collected here. Pages import from "@/data/blog".
+ */
+import type { BlogPost } from "@/data/blog/types";
+
+import { post as bestCoolingSystems } from "@/data/blog/posts/best-cooling-systems-europe-2026-guide";
+import { post as portableVsSplit } from "@/data/blog/posts/portable-vs-split-air-conditioner-europe";
+import { post as commercialRefrigeration } from "@/data/blog/posts/commercial-refrigeration-guide-europe";
+import { post as restaurantsHotels } from "@/data/blog/posts/cooling-solutions-restaurants-hotels-europe";
+import { post as supermarketWarehouse } from "@/data/blog/posts/supermarket-warehouse-cold-chain-europe";
+import { post as energyEfficientHvac } from "@/data/blog/posts/energy-efficient-cooling-hvac-europe";
+import { post as installationMaintenance } from "@/data/blog/posts/air-conditioning-installation-maintenance-europe";
+import { post as wineCoolersIceMakers } from "@/data/blog/posts/wine-coolers-ice-makers-buyer-guide-europe";
+
+export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
+
+export const blogPosts: BlogPost[] = [
+  bestCoolingSystems,
+  portableVsSplit,
+  commercialRefrigeration,
+  restaurantsHotels,
+  supermarketWarehouse,
+  energyEfficientHvac,
+  installationMaintenance,
+  wineCoolersIceMakers,
+];
+
+/** All posts, newest first. */
+export function getAllPosts(): BlogPost[] {
+  return [...blogPosts].sort((a, b) => (a.date < b.date ? 1 : -1));
+}
+
+export function getPostBySlug(slug: string): BlogPost | undefined {
+  return blogPosts.find((p) => p.slug === slug);
+}

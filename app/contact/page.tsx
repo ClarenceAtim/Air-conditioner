@@ -44,18 +44,18 @@ export default function ContactPage() {
             Other ways to reach us
           </h2>
 
-          <a
-            href={`mailto:${site.email}`}
-            className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-brand-300"
-          >
+          <div className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-5">
             <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
               <MailIcon className="h-6 w-6" />
             </span>
             <div>
               <p className="font-semibold text-ink">Email us</p>
               <p className="text-sm text-brand-600">{site.email}</p>
+              <p className="text-xs text-muted">
+                Or use the form — we reply within 24 hours.
+              </p>
             </div>
-          </a>
+          </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-line bg-surface p-5">
@@ -76,9 +76,9 @@ export default function ContactPage() {
 
           <p className="rounded-2xl bg-brand-50 p-5 text-sm leading-6 text-brand-900">
             <strong>Placing an order?</strong> Add items to your cart and choose
-            “Complete Order by Email”, or use “Buy Now via Email” on any product.
-            We&apos;ll confirm availability and send secure payment instructions
-            within 24 hours.
+            “Proceed to Checkout”, or use “Buy Now” on any product to check out
+            in seconds. We&apos;ll confirm availability and send secure payment
+            instructions within 24 hours.
           </p>
         </section>
       </div>

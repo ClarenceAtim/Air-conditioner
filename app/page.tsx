@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import TrustBadges from "@/components/TrustBadges";
@@ -15,6 +16,20 @@ import {
   ShieldIcon,
   MailIcon,
 } from "@/components/icons";
+
+export const metadata: Metadata = {
+  title: `${site.name} — Air Conditioners & Cooling Systems, Free EU Delivery`,
+  description:
+    "Shop premium air conditioners and cooling systems across Europe — portable ACs, split systems, window units, evaporative coolers, tower fans and smart thermostats. Free EU shipping, 2-year warranty, 30-day returns.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    title: `${site.name} — Beat the Heat Across Europe`,
+    description:
+      "Premium air conditioners and cooling systems with free EU delivery and a 2-year warranty.",
+    url: "/",
+  },
+};
 
 const whyChooseUs = [
   {

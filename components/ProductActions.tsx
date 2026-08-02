@@ -2,29 +2,31 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import type { Product } from "@/data/products";
 import { useCart } from "@/context/CartContext";
-import { buildOrderMailto } from "@/lib/order";
-import { CartIcon, MailIcon, CheckIcon } from "@/components/icons";
+import { CartIcon, ArrowRightIcon, CheckIcon } from "@/components/icons";
 
 /**
- * Quantity selector + Add to Cart + "Buy Now via Email" for the product
- * detail page. The email button uses a mailto: link pre-filled with this
- * product, the chosen quantity, VAT and total.
+ * Quantity selector + Add to Cart + Buy Now for the product detail page.
+ * "Buy Now" adds the chosen quantity to the cart and goes straight to the
+ * secure checkout.
  */
 export default function ProductActions({ product }: { product: Product }) {
   const { addToCart } = useCart();
+  const router = useRouter();
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
-
-  const mailto = buildOrderMailto([
-    { name: product.name, price: product.price, quantity },
-  ]);
 
   function handleAdd() {
     addToCart(product, quantity);
     setAdded(true);
     window.setTimeout(() => setAdded(false), 2000);
+  }
+
+  function handleBuyNow() {
+    addToCart(product, quantity);
+    router.push("/checkout");
   }
 
   return (
@@ -78,18 +80,20 @@ export default function ProductActions({ product }: { product: Product }) {
         )}
       </button>
 
-      {/* Buy now via email — bright blue, full width, email icon */}
-      <a
-        href={mailto}
-        className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-brand-600/20 transition-colors hover:bg-brand-700"
+      {/* Buy now — bright blue, full width, goes straight to checkout */}
+      <button
+        type="button"
+        onClick={handleBuyNow}
+        disabled={!product.inStock}
+        className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-brand-600/20 transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        <MailIcon className="h-5 w-5" />
-        Buy Now via Email
-      </a>
+        Buy Now
+        <ArrowRightIcon className="h-5 w-5" />
+      </button>
 
       <p className="text-center text-xs text-muted">
-        We&apos;ll reply within 24 hours to confirm your order and send payment
-        instructions. Prefer to bundle items?{" "}
+        Secure checkout · Free EU shipping · We confirm within 24 hours. Prefer
+        to bundle items?{" "}
         <Link href="/cart" className="font-medium text-brand-600 hover:underline">
           Use the cart
         </Link>

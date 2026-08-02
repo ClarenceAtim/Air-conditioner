@@ -3,9 +3,8 @@
 import Link from "next/link";
 import SmartImage from "@/components/SmartImage";
 import { useCart } from "@/context/CartContext";
-import { buildCartMailto } from "@/lib/order";
 import { formatPrice, site } from "@/lib/site";
-import { MailIcon, TrashIcon, ArrowRightIcon, CartIcon } from "@/components/icons";
+import { LockIcon, TrashIcon, ArrowRightIcon, CartIcon } from "@/components/icons";
 
 export default function CartView() {
   const {
@@ -41,8 +40,6 @@ export default function CartView() {
       </div>
     );
   }
-
-  const mailto = buildCartMailto(items);
 
   return (
     <div className="grid grid-cols-1 gap-10 lg:grid-cols-3">
@@ -162,18 +159,18 @@ export default function CartView() {
             </div>
           </dl>
 
-          {/* Complete order by email — bright blue, full width, email icon */}
-          <a
-            href={mailto}
+          {/* Proceed to secure checkout */}
+          <Link
+            href="/checkout"
             className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-brand-600/20 transition-colors hover:bg-brand-700"
           >
-            <MailIcon className="h-5 w-5" />
-            Complete Order by Email
-          </a>
+            Proceed to Checkout
+            <ArrowRightIcon className="h-5 w-5" />
+          </Link>
 
-          <p className="mt-3 text-center text-xs leading-5 text-muted">
-            We will reply within 24 hours to confirm your order and send payment
-            instructions.
+          <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs leading-5 text-muted">
+            <LockIcon className="h-3.5 w-3.5" />
+            Secure checkout — we confirm your order within 24 hours.
           </p>
         </div>
       </aside>

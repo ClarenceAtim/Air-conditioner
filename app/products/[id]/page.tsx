@@ -12,6 +12,8 @@ import { site, formatPrice } from "@/lib/site";
 import ProductActions from "@/components/ProductActions";
 import ProductCard from "@/components/ProductCard";
 import StarRating from "@/components/StarRating";
+import JsonLd from "@/components/JsonLd";
+import { productSchema, breadcrumbSchema } from "@/lib/seo";
 import { CheckIcon, ArrowRightIcon } from "@/components/icons";
 
 // Pre-render every product page at build time. Every product id is listed
@@ -68,39 +70,22 @@ export default async function ProductPage({
   }
 
   const related = getRelatedProducts(product);
+  const categoryName = getCategoryName(product.category);
 
-  // JSON-LD structured data for the product (rich results / SEO).
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.name,
-    description: product.fullDescription,
-    image: `${site.url}${product.image}`,
-    category: getCategoryName(product.category),
-    brand: { "@type": "Brand", name: site.name },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: product.rating,
-      reviewCount: product.reviews,
-    },
-    offers: {
-      "@type": "Offer",
-      url: `${site.url}/products/${product.id}`,
-      priceCurrency: site.currency,
-      price: product.price.toFixed(2),
-      availability: product.inStock
-        ? "https://schema.org/InStock"
-        : "https://schema.org/OutOfStock",
-      seller: { "@type": "Organization", name: site.name },
-    },
-  };
+  // JSON-LD structured data for rich results (Product offer/rating + breadcrumb).
+  const structuredData = [
+    productSchema(product, categoryName),
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Shop", path: "/shop" },
+      { name: categoryName, path: `/shop?category=${product.category}` },
+      { name: product.name, path: `/products/${product.id}` },
+    ]),
+  ];
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={structuredData} />
 
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted">

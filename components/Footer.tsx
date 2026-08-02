@@ -22,13 +22,13 @@ export default function Footer() {
               Premium cooling systems delivered free across the EU, backed by a
               2-year warranty and 30-day returns.
             </p>
-            <a
-              href={`mailto:${site.email}`}
+            <Link
+              href="/contact"
               className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-brand-600 hover:text-brand-700"
             >
               <MailIcon className="h-4 w-4" />
               {site.email}
-            </a>
+            </Link>
           </div>
 
           {/* Shop */}
@@ -65,6 +65,11 @@ export default function Footer() {
               <li>
                 <Link href="/contact" className="text-muted hover:text-brand-600">
                   Contact
+                </Link>
+              </li>
+              <li>
+                <Link href="/blog" className="text-muted hover:text-brand-600">
+                  Blog
                 </Link>
               </li>
               <li>

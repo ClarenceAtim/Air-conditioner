@@ -14,8 +14,9 @@ module.exports = {
   changefreq: "weekly",
   priority: 0.7,
   sitemapSize: 5000,
-  // The cart page is noindex (user-specific), so keep it out of the sitemap.
-  exclude: ["/cart"],
+  // Cart / checkout / confirmation are noindex (user-specific) — keep them
+  // and the API routes out of the sitemap.
+  exclude: ["/cart", "/checkout", "/order-success", "/api/*"],
   robotsTxtOptions: {
     policies: [{ userAgent: "*", allow: "/" }],
   },

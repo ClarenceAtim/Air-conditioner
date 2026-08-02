@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { site } from "@/lib/site";
-import { CheckIcon } from "@/components/icons";
+import { AlertIcon, CheckIcon, SpinnerIcon } from "@/components/icons";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -15,7 +14,11 @@ interface Errors {
 export default function ContactForm() {
   const [values, setValues] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState<Errors>({});
-  const [sent, setSent] = useState(false);
+  const [website, setWebsite] = useState(""); // honeypot
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle"
+  );
+  const [formError, setFormError] = useState<string | null>(null);
 
   function validate(): Errors {
     const next: Errors = {};
@@ -29,21 +32,35 @@ export default function ContactForm() {
     return next;
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    setFormError(null);
     const found = validate();
     setErrors(found);
     if (Object.keys(found).length > 0) return;
 
-    // No backend at this stage: hand off to the customer's email client,
-    // pre-filled with the enquiry, so nothing is lost.
-    const subject = `Website enquiry from ${values.name}`;
-    const body = `${values.message}\n\n—\nName: ${values.name}\nEmail: ${values.email}`;
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
-    setSent(true);
-    setValues({ name: "", email: "", message: "" });
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...values, website }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        message?: string;
+      };
+      if (!res.ok || !data.ok) {
+        setStatus("error");
+        setFormError(data.message || "Something went wrong. Please try again.");
+        return;
+      }
+      setStatus("sent");
+      setValues({ name: "", email: "", message: "" });
+    } catch {
+      setStatus("error");
+      setFormError("A network error occurred. Please try again.");
+    }
   }
 
   function update(field: keyof typeof values) {
@@ -53,20 +70,21 @@ export default function ContactForm() {
     };
   }
 
-  if (sent) {
+  if (status === "sent") {
     return (
       <div className="rounded-2xl border border-line bg-surface p-8 text-center">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-green-600">
           <CheckIcon className="h-6 w-6" />
         </div>
-        <h3 className="mt-4 text-lg font-semibold text-ink">Thanks for reaching out!</h3>
+        <h3 className="mt-4 text-lg font-semibold text-ink">
+          Thanks for reaching out!
+        </h3>
         <p className="mt-2 text-sm text-muted">
-          Your email app should have opened with your message ready to send. We
-          reply within 24 hours.
+          Your message has been sent — we reply within 24 hours.
         </p>
         <button
           type="button"
-          onClick={() => setSent(false)}
+          onClick={() => setStatus("idle")}
           className="mt-4 text-sm font-medium text-brand-600 hover:underline"
         >
           Send another message
@@ -81,6 +99,29 @@ export default function ContactForm() {
       noValidate
       className="space-y-5 rounded-2xl border border-line bg-surface p-6 sm:p-8"
     >
+      {formError && (
+        <div
+          role="alert"
+          className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+        >
+          <AlertIcon className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />
+          <span>{formError}</span>
+        </div>
+      )}
+
+      {/* Honeypot */}
+      <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
+        <label htmlFor="contact-website">Leave this field empty</label>
+        <input
+          id="contact-website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+        />
+      </div>
+
       <div>
         <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-ink">
           Name
@@ -146,9 +187,17 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="w-full rounded-xl bg-brand-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-brand-700"
+        disabled={status === "sending"}
+        className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-70"
       >
-        Send Message
+        {status === "sending" ? (
+          <>
+            <SpinnerIcon className="h-5 w-5 animate-spin" />
+            Sending…
+          </>
+        ) : (
+          "Send Message"
+        )}
       </button>
     </form>
   );

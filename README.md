@@ -5,8 +5,10 @@ retailer — portable air conditioners, split systems, window ACs, evaporative
 coolers, tower fans and smart thermostats.
 
 Built with **Next.js 16 (App Router)**, **React 19**, **Tailwind CSS v4** and
-**Framer Motion**. Checkout is handled by email (`mailto:`) — no payment
-gateway required.
+**Framer Motion**. Checkout is a proper on-site form (`/checkout`) that saves
+the order and sends confirmation emails via [Resend](https://resend.com) — no
+`mailto:` and no third-party payment gateway required. See `.env.example` for
+the email, order-inbox and Smartsupp live-chat environment variables.
 
 ---
 
@@ -111,11 +113,18 @@ app/
   globals.css             Tailwind v4 theme
 components/               Reusable UI (Navbar, Footer, ProductCard, Hero, …)
   SmartImage.tsx          next/image wrapper with a branded fallback on error
+  SmartsuppChat.tsx       Smartsupp live-chat loader (global, async)
+  CheckoutForm.tsx        On-site checkout form + order summary
 context/CartContext.tsx   Cart state (React Context)
 data/products.ts          Product catalogue + helpers
 data/content.ts           Testimonials, FAQs, team
+data/blog.ts              SEO blog posts (Europe-wide cooling guides)
+app/api/checkout/route.ts Order API — validate, spam-check, save, email
+app/api/contact/route.ts  Contact API — validate + email
 lib/site.ts               Central site config
-lib/order.ts              mailto: order-builder
+lib/checkout.ts           Shared checkout types + validation
+lib/orders.ts             Order totals, order number, persistence
+lib/email.ts              Resend transactional email (via fetch)
 next-sitemap.config.js    Sitemap / robots config
 ```
 

@@ -15,6 +15,7 @@ import {
   type Order,
 } from "@/lib/orders";
 import { sendOrderEmails } from "@/lib/email";
+import { sendOrderSummaryToGmail } from "@/lib/gmail";
 
 // Order persistence uses the Node filesystem, so pin the Node.js runtime.
 export const runtime = "nodejs";
@@ -139,9 +140,13 @@ export async function POST(req: NextRequest) {
   // Email is best-effort: a mail outage must not lose a paid-intent order.
   const emailResult = await sendOrderEmails(order);
 
+  // Additionally send a concise order summary to the Gmail inbox via SMTP
+  // (Nodemailer). Best-effort, independent of the Resend delivery above.
+  const gmailSent = await sendOrderSummaryToGmail(order);
+
   return NextResponse.json({
     ok: true,
     orderNumber: order.orderNumber,
-    emailed: emailResult,
+    emailed: { ...emailResult, gmail: gmailSent },
   });
 }

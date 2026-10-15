@@ -1,0 +1,226 @@
+﻿=== .env.example ===
+# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# CoolEurope Store â€” environment variables
+# Copy this file to `.env.local` and fill in your real values.
+# In production (Vercel), add these under Project â†’ Settings â†’ Environment Variables.
+# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+
+# Public base URL of your deployed site (no trailing slash).
+# Used for SEO canonical URLs, Open Graph tags and sitemap generation.
+NEXT_PUBLIC_SITE_URL=https://cooleuropestore.com
+
+# Display name of the store.
+NEXT_PUBLIC_STORE_NAME=CoolEurope Store
+
+# â”€â”€â”€ Checkout email delivery (Resend) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# Resend API key â€” create one free at https://resend.com/api-keys
+# Without it, orders are still accepted and saved, but no emails are sent.
+RESEND_API_KEY=
+
+# Inbox that receives new-order and contact notifications.
+ORDER_NOTIFICATION_EMAIL=eurocoolingstore@gmail.com
+
+# The "From" address for outgoing emails. MUST be on a domain you have
+# verified in Resend (https://resend.com/domains). For quick testing you can
+# use Resend's shared sender: "CoolEurope Store <onboarding@resend.dev>".
+ORDER_FROM_EMAIL=CoolEurope Store <onboarding@resend.dev>
+
+# â”€â”€â”€ Gmail SMTP order notification (Nodemailer) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# Sends a concise order summary (Order ID, customer email, item count, total)
+# to the Gmail inbox after each checkout. Requires a Google App Password
+# (16 chars) with 2-Step Verification enabled â€” a normal account password will
+# NOT work. Generate one at https://myaccount.google.com/apppasswords
+# Leave blank to skip the Gmail send (checkout still works).
+GMAIL_USER=eurocoolingstore@gmail.com
+GMAIL_APP_PASSWORD=
+
+# Optional: where to write a local JSONL copy of each order.
+# Defaults to the OS temp dir. On serverless hosts the filesystem is
+# ephemeral â€” the emailed copy is the durable record.
+# ORDERS_DIR=
+
+# â”€â”€â”€ Smartsupp live chat (future integration) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# Not active yet. When you're ready to connect your existing Smartsupp
+# account, add your key here and enable the loader in
+# components/SmartsuppChat.tsx. No tracking code runs until then.
+# NEXT_PUBLIC_SMARTSUPP_KEY=
+=== gmail.ts ===
+import nodemailer from "nodemailer";
+import { formatPrice } from "@/lib/site";
+import type { Order } from "@/lib/orders";
+
+/**
+ * Order notification via Gmail SMTP (Nodemailer).
+ *
+ * Credentials are read from the environment â€” NEVER hardcode them, this repo is
+ * public. Gmail SMTP requires a 16-character Google App Password (with 2-Step
+ * Verification enabled); a normal account password will be rejected.
+ *
+ *   GMAIL_USER=eurocoolingstore@gmail.com
+ *   GMAIL_APP_PASSWORD=xxxxxxxxxxxxxxxx   (App Password, not the login password)
+ *
+ * Best-effort: any failure is logged and swallowed so a mail problem never
+ * fails the customer's checkout.
+ */
+export async function sendOrderSummaryToGmail(order: Order): Promise<boolean> {
+  const user = process.env.GMAIL_USER;
+  const pass = process.env.GMAIL_APP_PASSWORD;
+
+  if (!user || !pass) {
+    console.warn(
+      "[gmail] GMAIL_USER / GMAIL_APP_PASSWORD not set â€” skipping Gmail notification"
+    );
+    return false;
+  }
+
+  const to = process.env.ORDER_NOTIFICATION_EMAIL || "eurocoolingstore@gmail.com";
+
+  try {
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: { user, pass },
+    });
+
+    const itemCount = order.totals.itemCount;
+    const total = formatPrice(order.totals.total);
+
+    const lines = [
+      `Order ID: ${order.orderNumber}`,
+      `Customer email: ${order.customer.email}`,
+      `Items purchased: ${itemCount}`,
+      `Total price: ${total}`,
+    ];
+
+    await transporter.sendMail({
+      from: `EuroCooling Store <${user}>`,
+      to,
+      replyTo: order.customer.email,
+      subject: `New order ${order.orderNumber} â€” ${itemCount} item${
+        itemCount === 1 ? "" : "s"
+      }, ${total}`,
+      text: lines.join("\n"),
+      html: `<h2>New order received</h2><ul>${lines
+        .map((l) => `<li>${l}</li>`)
+        .join("")}</ul>`,
+    });
+
+    return true;
+  } catch (err) {
+    console.error("[gmail] Failed to send order notification:", err);
+    return false;
+  }
+}
+=== orders.ts ===
+import { promises as fs } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { site } from "@/lib/site";
+import type { CheckoutItem, CustomerDetails } from "@/lib/checkout";
+
+export interface OrderTotals {
+  subtotal: number;
+  vat: number;
+  total: number;
+  itemCount: number;
+}
+
+export interface Order {
+  orderNumber: string;
+  createdAt: string; // ISO
+  customer: CustomerDetails;
+  items: CheckoutItem[];
+  totals: OrderTotals;
+}
+
+/** Compute subtotal, VAT and grand total from the line items. */
+export function computeTotals(items: CheckoutItem[]): OrderTotals {
+  const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+  const vat = subtotal * site.vatRate;
+  return {
+    subtotal,
+    vat,
+    total: subtotal + vat,
+    itemCount: items.reduce((sum, i) => sum + i.quantity, 0),
+  };
+}
+
+/**
+ * Human-friendly, hard-to-guess order number, e.g. `EC-20260802-4F9C2A`.
+ * Date prefix for readability + random suffix to avoid collisions.
+ */
+export function generateOrderNumber(now = new Date()): string {
+  const date = now.toISOString().slice(0, 10).replace(/-/g, "");
+  const rand = Math.random().toString(36).slice(2, 8).toUpperCase();
+  return `EC-${date}-${rand}`;
+}
+
+/**
+ * Best-effort local persistence. Appends the order as one JSON line to
+ * `<ORDERS_DIR|os.tmpdir()>/eurocooling-orders.jsonl`.
+ *
+ * On serverless hosts (e.g. Vercel) the filesystem is ephemeral, so this is a
+ * convenience log â€” the emailed copy sent to the store is the durable record.
+ * Never throws: a failed write must not fail the customer's checkout.
+ */
+export async function saveOrder(order: Order): Promise<void> {
+  try {
+    const dir = process.env.ORDERS_DIR || path.join(os.tmpdir(), "eurocooling-orders");
+    await fs.mkdir(dir, { recursive: true });
+    const file = path.join(dir, "eurocooling-orders.jsonl");
+    await fs.appendFile(file, JSON.stringify(order) + "\n", "utf8");
+  } catch (err) {
+    console.error("[orders] Failed to persist order locally:", err);
+  }
+}
+=== contact route ===
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+import { sendContactEmail } from "@/lib/email";
+
+export const runtime = "nodejs";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+interface ContactBody {
+  name?: string;
+  email?: string;
+  message?: string;
+  website?: string; // honeypot
+}
+
+export async function POST(req: NextRequest) {
+  let body: ContactBody;
+  try {
+    body = (await req.json()) as ContactBody;
+  } catch {
+    return NextResponse.json({ ok: false, message: "Invalid request." }, { status: 400 });
+  }
+
+  // Honeypot â€” silently accept and drop.
+  if (body.website && body.website.trim() !== "") {
+    return NextResponse.json({ ok: true });
+  }
+
+  const name = String(body.name ?? "").trim();
+  const email = String(body.email ?? "").trim();
+  const message = String(body.message ?? "").trim();
+
+  if (!name || !EMAIL_RE.test(email) || message.length < 10) {
+    return NextResponse.json(
+      { ok: false, message: "Please provide your name, a valid email and a longer message." },
+      { status: 422 }
+    );
+  }
+
+  try {
+    await sendContactEmail({ name, email, message });
+  } catch (err) {
+    console.error("[contact] failed to send:", err);
+    return NextResponse.json(
+      { ok: false, message: "Something went wrong sending your message. Please try again." },
+      { status: 502 }
+    );
+  }
+
+  return NextResponse.json({ ok: true });
+}

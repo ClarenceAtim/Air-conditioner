@@ -6,7 +6,7 @@ import { TruckIcon, ShieldIcon, LockIcon } from "@/components/icons";
 export const metadata: Metadata = {
   title: "Checkout",
   description:
-    "Complete your order securely. Enter your shipping details and place your order — we confirm availability and payment within 24 hours.",
+    "Complete your order securely. Enter your shipping details and choose how you would like to pay. We confirm availability, shipping cost and payment details within 24 hours.",
   alternates: { canonical: "/checkout" },
   robots: { index: false, follow: true },
 };
@@ -31,10 +31,10 @@ export default function CheckoutPage() {
           <LockIcon className="h-4 w-4 text-brand-600" /> Secure checkout
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <TruckIcon className="h-4 w-4 text-brand-600" /> Free EU shipping
+          <TruckIcon className="h-4 w-4 text-brand-600" /> Ships worldwide
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <ShieldIcon className="h-4 w-4 text-brand-600" /> 2-year warranty
+          <ShieldIcon className="h-4 w-4 text-brand-600" /> Personal order confirmation
         </span>
       </div>
 

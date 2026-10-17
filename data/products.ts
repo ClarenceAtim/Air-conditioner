@@ -1,5 +1,5 @@
 /**
- * Product catalogue + category metadata for CoolEurope Store.
+ * Product catalogue + category metadata for Eurocooling.
  *
  * All prices are in EUR (€). Product images are stored locally in
  * /public/products/<id>.jpg so they always load and always match the product.
@@ -7,9 +7,13 @@
  * name into /public/products/.
  */
 
+import { acProducts } from "./products-ac";
+
 export type CategorySlug =
   | "portable-air-conditioners"
   | "split-systems"
+  | "heat-pumps"
+  | "multi-split-systems"
   | "window-ac-units"
   | "tower-pedestal-fans"
   | "evaporative-coolers"
@@ -67,6 +71,22 @@ export const categories: Category[] = [
     image: img("evercool-inverter-split-3-5kw"),
   },
   {
+    slug: "heat-pumps",
+    name: "Heat Pumps for Winter Heating",
+    shortName: "Heat Pumps",
+    description:
+      "Air-to-air inverter heat pumps with high SCOP ratings. Efficient winter heating and summer cooling from Hisense, Midea, Toshiba, Panasonic, Fujitsu and more.",
+    image: img("hisense-energy-pro-x-2-5kw"),
+  },
+  {
+    slug: "multi-split-systems",
+    name: "Multi-Split Systems",
+    shortName: "Multi-Split",
+    description:
+      "One outdoor unit for two to five rooms, each room controlled on its own. Daikin and Gree multi-split systems.",
+    image: img("daikin-multi-split-2-rooms"),
+  },
+  {
     slug: "window-ac-units",
     name: "Window AC Units",
     shortName: "Window ACs",
@@ -100,7 +120,7 @@ export const categories: Category[] = [
   },
 ];
 
-export const products: Product[] = [
+const baseProducts: Product[] = [
   // ─────────────── Portable Air Conditioners ───────────────
   {
     id: "arctic-breeze-9000-portable-ac",
@@ -657,6 +677,19 @@ export const products: Product[] = [
     imageAlt: "Rectangular white ClimateSense Lite smart thermostat on a wall",
   },
 ];
+
+/** New air conditioners and heat pumps first, then the existing range. */
+/** Products hidden until their picture is ready. Remove an id to show it again. */
+const HIDDEN_IDS = new Set([
+  "haier-flexis-plus-2-5kw",
+  "atlantic-takao-plus-2-5kw",
+  "gree-dual-split-2-rooms",
+  "kesser-12000-btu-split-set",
+]);
+
+export const products: Product[] = [...acProducts, ...baseProducts].filter(
+  (p) => !HIDDEN_IDS.has(p.id),
+);
 
 // ─────────────── Helper lookups ───────────────
 

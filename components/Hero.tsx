@@ -33,12 +33,12 @@ export default function Hero() {
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-4 py-1.5 text-sm font-medium text-brand-700">
             <SnowflakeIcon className="h-4 w-4" />
-            Europe&apos;s cooling specialists
+            Air conditioners &amp; heat pumps
           </span>
           <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">
-            Beat the Heat.{" "}
+            Cool in Summer.{" "}
             <span className="bg-gradient-to-r from-brand-600 to-cyan-accent bg-clip-text text-transparent">
-              Shop Europe&apos;s Best Cooling Systems.
+              Warm in Winter.
             </span>
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-8 text-muted">
@@ -63,10 +63,11 @@ export default function Hero() {
 
           <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted">
             <span className="inline-flex items-center gap-2">
-              <TruckIcon className="h-5 w-5 text-brand-600" /> Free EU shipping
+              <TruckIcon className="h-5 w-5 text-brand-600" /> Ships worldwide
             </span>
             <span className="inline-flex items-center gap-2">
-              <ShieldIcon className="h-5 w-5 text-brand-600" /> 2-year warranty
+              <ShieldIcon className="h-5 w-5 text-brand-600" /> Daikin,
+              Mitsubishi, Toshiba &amp; more
             </span>
           </div>
         </motion.div>
@@ -89,8 +90,8 @@ export default function Hero() {
             />
           </div>
           <div className="absolute -bottom-5 -left-5 rounded-2xl border border-line bg-white/95 p-4 shadow-lg backdrop-blur">
-            <p className="text-2xl font-extrabold text-ink">10,000+</p>
-            <p className="text-sm text-muted">homes kept cool in the EU</p>
+            <p className="text-2xl font-extrabold text-ink">Worldwide</p>
+            <p className="text-sm text-muted">delivery to your country</p>
           </div>
         </motion.div>
       </div>

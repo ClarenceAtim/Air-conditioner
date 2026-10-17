@@ -10,9 +10,15 @@ import {
   REQUIRED_FIELDS,
   SHIPPING_COUNTRIES,
   validateCheckout,
-  type CheckoutErrors,
   type CustomerDetails,
 } from "@/lib/checkout";
+import {
+  PAYMENT_METHODS,
+  validatePaymentMethods,
+  validatePaymentOther,
+  type FormErrors,
+  type PaymentMethodId,
+} from "@/lib/payment";
 import {
   AlertIcon,
   ArrowRightIcon,
@@ -42,7 +48,9 @@ export default function CheckoutForm() {
     useCart();
 
   const [values, setValues] = useState<CustomerDetails>(EMPTY);
-  const [errors, setErrors] = useState<CheckoutErrors>({});
+  const [paymentMethods, setPaymentMethods] = useState<PaymentMethodId[]>([]);
+  const [paymentOther, setPaymentOther] = useState("");
+  const [errors, setErrors] = useState<FormErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [website, setWebsite] = useState(""); // honeypot
@@ -68,15 +76,28 @@ export default function CheckoutForm() {
     };
   }
 
+  function togglePayment(id: PaymentMethodId) {
+    setPaymentMethods((current) =>
+      current.includes(id) ? current.filter((m) => m !== id) : [...current, id]
+    );
+    if (errors.paymentMethods) {
+      setErrors((er) => ({ ...er, paymentMethods: undefined }));
+    }
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setFormError(null);
 
-    const found = validateCheckout(values);
+    const found: FormErrors = validateCheckout(values);
+    const paymentError = validatePaymentMethods(paymentMethods);
+    if (paymentError) found.paymentMethods = paymentError;
+    const otherError = validatePaymentOther(paymentMethods, paymentOther.trim());
+    if (otherError) found.paymentOther = otherError;
     setErrors(found);
     if (Object.keys(found).length > 0) {
       // Focus the first invalid field for accessibility.
-      const first = REQUIRED_FIELDS.find((f) => found[f]) ?? "fullName";
+      const first = REQUIRED_FIELDS.find((f) => found[f]) ?? (found.paymentOther && !found.paymentMethods ? "payment-other" : "payment-methods");
       document.getElementById(first)?.focus();
       setFormError("Please complete the highlighted fields before placing your order.");
       return;
@@ -89,6 +110,8 @@ export default function CheckoutForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...values,
+          paymentMethods,
+          paymentOther: paymentOther.trim(),
           website, // honeypot
           formStartedAt: formStartedAt.current,
           items: items.map((i) => ({ id: i.id, quantity: i.quantity })),
@@ -99,7 +122,7 @@ export default function CheckoutForm() {
         ok?: boolean;
         orderNumber?: string;
         message?: string;
-        errors?: CheckoutErrors;
+        errors?: FormErrors;
       };
 
       if (!res.ok || !data.ok) {
@@ -134,7 +157,7 @@ export default function CheckoutForm() {
         </div>
         <h2 className="mt-6 text-xl font-semibold text-ink">Your cart is empty</h2>
         <p className="mt-2 text-muted">
-          Add a cooling system to your cart to check out.
+          Add a product to your cart to check out.
         </p>
         <Link
           href="/shop"
@@ -312,6 +335,99 @@ export default function CheckoutForm() {
             />
           </div>
         </div>
+
+        {/* ── Payment method ─────────────────────────────── */}
+        <fieldset
+          id="payment-methods"
+          tabIndex={-1}
+          aria-describedby={
+            errors.paymentMethods ? "payment-methods-error" : "payment-methods-help"
+          }
+          className="mt-8 rounded-2xl border border-line bg-surface p-6 outline-none sm:p-8"
+        >
+          <legend className="px-1 text-lg font-bold text-ink">
+            How would you like to pay? <span className="text-red-600">*</span>
+          </legend>
+          <p id="payment-methods-help" className="mt-1 text-sm text-muted">
+            Tick one or more. You do not pay on this website and we never ask for
+            card or bank details here. After you place your order we email you the
+            payment details for the method you choose, usually within 24 hours.
+          </p>
+
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {PAYMENT_METHODS.map((m) => {
+              const checked = paymentMethods.includes(m.id);
+              return (
+                <label
+                  key={m.id}
+                  className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${
+                    checked
+                      ? "border-brand-500 bg-brand-50"
+                      : "border-line bg-surface-2 hover:border-brand-300"
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => togglePayment(m.id)}
+                    className="mt-1 h-4 w-4 shrink-0 accent-brand-600"
+                  />
+                  <span>
+                    <span className="block text-sm font-semibold text-ink">
+                      {m.label}
+                    </span>
+                    <span className="block text-xs text-muted">{m.hint}</span>
+                  </span>
+                </label>
+              );
+            })}
+          </div>
+
+          {paymentMethods.includes("other") && (
+            <div className="mt-4">
+              <label
+                htmlFor="payment-other"
+                className="mb-1.5 block text-sm font-medium text-ink"
+              >
+                Which payment method would you like to use?{" "}
+                <span className="text-red-600">*</span>
+              </label>
+              <input
+                id="payment-other"
+                type="text"
+                maxLength={100}
+                value={paymentOther}
+                onChange={(e) => {
+                  setPaymentOther(e.target.value);
+                  if (errors.paymentOther) {
+                    setErrors((er) => ({ ...er, paymentOther: undefined }));
+                  }
+                }}
+                placeholder="e.g. Apple Pay, Klarna, Sofort, Przelewy24, Bizum"
+                aria-invalid={!!errors.paymentOther}
+                className="w-full rounded-lg border border-line bg-surface-2 px-4 py-2.5 text-ink outline-none focus:border-brand-500"
+              />
+              <p className="mt-1 text-xs text-muted">
+                We will tell you whether we can accept it and send the details.
+              </p>
+              {errors.paymentOther && (
+                <p className="mt-1 text-sm text-red-600" role="alert">
+                  {errors.paymentOther}
+                </p>
+              )}
+            </div>
+          )}
+
+          {errors.paymentMethods && (
+            <p
+              id="payment-methods-error"
+              className="mt-3 text-sm text-red-600"
+              role="alert"
+            >
+              {errors.paymentMethods}
+            </p>
+          )}
+        </fieldset>
       </div>
 
       {/* ── Order summary ────────────────────────────────── */}
@@ -362,13 +478,21 @@ export default function CheckoutForm() {
             </div>
             <div className="flex justify-between">
               <dt className="text-muted">Shipping</dt>
-              <dd className="font-medium text-green-600">Free</dd>
+              <dd className="text-right font-medium text-ink">
+                Confirmed before you pay
+              </dd>
             </div>
             <div className="flex justify-between border-t border-line pt-2 text-base">
-              <dt className="font-bold text-ink">Total</dt>
+              <dt className="font-bold text-ink">Total (before shipping)</dt>
               <dd className="font-extrabold text-ink">{formatPrice(total)}</dd>
             </div>
           </dl>
+
+          <p className="mt-3 text-xs leading-5 text-muted">
+            VAT is shown at {Math.round(site.vatRate * 100)}%. For orders outside
+            the EU and UK we adjust it when we confirm your order. Shipping
+            depends on your country and is confirmed before you pay.
+          </p>
 
           <button
             type="submit"
@@ -458,3 +582,4 @@ function Field({
     </div>
   );
 }
+Field

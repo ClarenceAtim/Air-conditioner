@@ -2,16 +2,28 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import ShopClient from "@/components/ShopClient";
 import { products, categories } from "@/data/products";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Shop All Cooling Systems",
+  title: "Shop Air Conditioners, Heat Pumps and Cooling Systems",
   description:
-    "Browse our full range of portable air conditioners, split systems, window ACs, tower fans, evaporative coolers and smart thermostats. Filter by category and sort by price.",
+    "Buy air conditioners, heat pumps, multi-split systems, portable ACs, window units, fans and smart thermostats. Daikin, Mitsubishi Electric, Toshiba, Panasonic and more. Shipped worldwide.",
+  keywords: [
+    "buy air conditioner online",
+    "heat pump",
+    "split air conditioner",
+    "portable air conditioner",
+    "multi-split system",
+    "Daikin",
+    "Mitsubishi Electric",
+    "inverter air conditioner",
+    "air conditioner worldwide shipping",
+  ],
   alternates: { canonical: "/shop" },
   openGraph: {
-    title: "Shop All Cooling Systems | CoolEurope Store",
+    title: `Shop Air Conditioners and Heat Pumps | ${site.name}`,
     description:
-      "Browse portable ACs, split systems, window units, fans, evaporative coolers and smart thermostats — free EU shipping.",
+      "Air conditioners, heat pumps, portable ACs, multi-split systems, fans and thermostats. We ship worldwide.",
     url: "/shop",
   },
 };
@@ -21,11 +33,13 @@ export default function ShopPage() {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <header className="mb-8">
         <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-          Shop cooling systems
+          Shop air conditioners and heat pumps
         </h1>
         <p className="mt-3 max-w-2xl text-muted">
-          Everything you need to beat the heat — from compact fans to whole-home
-          split systems. Free EU shipping and a 2-year warranty on every order.
+          Cooling in summer and heating in winter, for every room: portable
+          units, wall-mounted splits, heat pumps and multi-split systems for the
+          whole home. We ship worldwide. Tell us your country and we confirm
+          delivery time, voltage and plug type before you pay.
         </p>
       </header>
 

@@ -9,6 +9,13 @@ import {
   type CustomerDetails,
 } from "@/lib/checkout";
 import {
+  normalisePaymentMethods,
+  normalisePaymentOther,
+  validatePaymentMethods,
+  validatePaymentOther,
+  type FormErrors,
+} from "@/lib/payment";
+import {
   computeTotals,
   generateOrderNumber,
   saveOrder,
@@ -19,6 +26,12 @@ import { sendOrderSummaryToGmail } from "@/lib/gmail";
 
 // Order persistence uses the Node filesystem, so pin the Node.js runtime.
 export const runtime = "nodejs";
+
+/** What the browser sends: the customer details plus the ticked payment methods. */
+type CheckoutBody = CheckoutPayload & {
+  paymentMethods?: unknown;
+  paymentOther?: unknown;
+};
 
 /** Minimum seconds a genuine human spends filling the checkout form. */
 const MIN_FILL_SECONDS = 3;
@@ -44,9 +57,9 @@ function clientIp(req: NextRequest): string {
 
 export async function POST(req: NextRequest) {
   // Guard against non-JSON / oversized payloads.
-  let body: CheckoutPayload;
+  let body: CheckoutBody;
   try {
-    body = (await req.json()) as CheckoutPayload;
+    body = (await req.json()) as CheckoutBody;
   } catch {
     return NextResponse.json(
       { ok: false, message: "Invalid request." },
@@ -105,7 +118,7 @@ export async function POST(req: NextRequest) {
     });
   }
 
-  // ── Validate customer details ────────────────────────────────────
+  // ── Validate customer details and payment choice ─────────────────
   const customer: CustomerDetails = normaliseCustomer({
     fullName: String(body.fullName ?? ""),
     email: String(body.email ?? ""),
@@ -118,7 +131,16 @@ export async function POST(req: NextRequest) {
     notes: String(body.notes ?? ""),
   });
 
-  const errors = validateCheckout(customer);
+  // Only known payment method ids are kept; anything else is dropped.
+  const paymentMethods = normalisePaymentMethods(body.paymentMethods);
+  const paymentOther = normalisePaymentOther(body.paymentOther, paymentMethods);
+
+  const errors: FormErrors = validateCheckout(customer);
+  const paymentError = validatePaymentMethods(paymentMethods);
+  if (paymentError) errors.paymentMethods = paymentError;
+  const otherError = validatePaymentOther(paymentMethods, paymentOther);
+  if (otherError) errors.paymentOther = otherError;
+
   if (Object.keys(errors).length > 0) {
     return NextResponse.json(
       { ok: false, message: "Please check the highlighted fields.", errors },
@@ -133,6 +155,8 @@ export async function POST(req: NextRequest) {
     customer,
     items,
     totals: computeTotals(items),
+    paymentMethods,
+    paymentOther,
   };
 
   await saveOrder(order);

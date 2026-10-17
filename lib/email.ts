@@ -1,6 +1,7 @@
 import { formatPrice, site } from "@/lib/site";
 import type { Order } from "@/lib/orders";
 import { gmailConfigured, sendViaGmail } from "@/lib/gmail";
+import { describePayment } from "@/lib/payment";
 
 /**
  * Transactional email via the Resend HTTP API (https://resend.com/docs).
@@ -102,8 +103,8 @@ function totalsBlock(order: Order): string {
       )}%)</td><td style="padding:4px 12px;text-align:right;color:#0f172a;">${formatPrice(
     vat
   )}</td></tr>
-      <tr><td style="padding:4px 12px;color:#64748b;">Shipping</td><td style="padding:4px 12px;text-align:right;color:#16a34a;">Free</td></tr>
-      <tr><td style="padding:10px 12px;font-weight:700;color:#0f172a;border-top:2px solid #e2e8f0;">Total</td><td style="padding:10px 12px;text-align:right;font-weight:800;color:#0f172a;border-top:2px solid #e2e8f0;">${formatPrice(
+      <tr><td style="padding:4px 12px;color:#64748b;">Shipping</td><td style="padding:4px 12px;text-align:right;color:#64748b;">Confirmed before payment</td></tr>
+      <tr><td style="padding:10px 12px;font-weight:700;color:#0f172a;border-top:2px solid #e2e8f0;">Total (before shipping)</td><td style="padding:10px 12px;text-align:right;font-weight:800;color:#0f172a;border-top:2px solid #e2e8f0;">${formatPrice(
         total
       )}</td></tr>
     </table>`;
@@ -124,7 +125,7 @@ function shell(title: string, inner: string): string {
           </td></tr>
           <tr><td style="padding:28px;">${inner}</td></tr>
           <tr><td style="padding:18px 28px;background:#f1f5f9;color:#64748b;font-size:12px;">
-            ${esc(site.name)} · Free EU shipping · 2-year warranty · 30-day returns
+            ${esc(site.name)} · Air conditioners and heat pumps, shipped worldwide
           </td></tr>
         </table>
       </td></tr>
@@ -164,6 +165,14 @@ function storeNotificationHtml(order: Order): string {
         order.orderNumber
       )}</strong> · ${new Date(order.createdAt).toUTCString()}</p>
 
+      <h2 style="font-size:14px;color:#0f172a;text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px;">Customer would like to pay by</h2>
+      <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:14px 16px;margin-bottom:22px;color:#0f172a;font-size:15px;font-weight:700;line-height:1.6;">
+        ${esc(describePayment(order.paymentMethods, false, order.paymentOther) || "Not specified")}
+        <div style="color:#64748b;font-size:12px;font-weight:400;margin-top:6px;">
+          Reply to this email with the payment details for the method(s) above. Your reply goes straight to the customer.
+        </div>
+      </div>
+
       <h2 style="font-size:14px;color:#0f172a;text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px;">Customer</h2>
       <table style="width:100%;font-size:14px;margin-bottom:22px;">
         ${detail("Full name", c.fullName)}
@@ -186,6 +195,7 @@ function storeNotificationHtml(order: Order): string {
 /** HTML for the customer's order confirmation. */
 function customerConfirmationHtml(order: Order): string {
   const c = order.customer;
+  const paying = describePayment(order.paymentMethods, false, order.paymentOther);
   return shell(
     `Order confirmation ${order.orderNumber}`,
     `
@@ -195,9 +205,18 @@ function customerConfirmationHtml(order: Order): string {
       <p style="margin:0 0 20px;color:#64748b;font-size:14px;">
         We've received your order <strong>${esc(
           order.orderNumber
-        )}</strong> and our team will confirm availability and payment details
-        within 24 hours.
+        )}</strong> and our team will confirm availability, the shipping cost
+        and your payment details within 24 hours.
       </p>
+      ${
+        paying
+          ? `<p style="margin:0 0 20px;color:#0f172a;font-size:14px;">
+        You chose to pay by: <strong>${esc(paying)}</strong>. We will email you
+        the payment details for this method. Please do not send any payment
+        until you have received them from us.
+      </p>`
+          : ""
+      }
 
       <h2 style="font-size:14px;color:#0f172a;text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px;">Your order</h2>
       ${itemsTable(order)}
@@ -236,7 +255,7 @@ export async function sendOrderEmails(order: Order): Promise<EmailResult> {
       to: storeInbox(),
       subject: `🧊 New order ${order.orderNumber} — ${formatPrice(
         order.totals.total
-      )}`,
+      )} — pay by: ${describePayment(order.paymentMethods, true, order.paymentOther) || "not chosen"}`,
       html: storeNotificationHtml(order),
       replyTo: order.customer.email,
     });

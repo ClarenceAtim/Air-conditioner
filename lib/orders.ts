@@ -3,6 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { site } from "@/lib/site";
 import type { CheckoutItem, CustomerDetails } from "@/lib/checkout";
+import type { PaymentMethodId } from "@/lib/payment";
 
 export interface OrderTotals {
   subtotal: number;
@@ -17,6 +18,10 @@ export interface Order {
   customer: CustomerDetails;
   items: CheckoutItem[];
   totals: OrderTotals;
+  /** How the customer would like to pay (we reply with the payment details). */
+  paymentMethods: PaymentMethodId[];
+  /** The buyer's own method, when they ticked "Other". */
+  paymentOther?: string;
 }
 
 /** Compute subtotal, VAT and grand total from the line items. */

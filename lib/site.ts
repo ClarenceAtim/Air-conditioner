@@ -3,19 +3,21 @@
  * Swap these placeholders for your real store details before going live.
  */
 export const site = {
-  name: "CoolEurope Store",
-  shortName: "CoolEurope",
-  tagline: "Beat the Heat. Shop Europe's Best Cooling Systems.",
+  name: "Eurocooling",
+  shortName: "Eurocooling",
+  tagline: "Air Conditioners and Heat Pumps, Shipped Worldwide.",
   description:
-    "Premium portable air conditioners, split systems, window ACs, evaporative coolers, tower fans and smart thermostats — delivered free across the EU with a 2-year warranty.",
-  email: "contact@cooleuropestore.com",
+    "Buy portable air conditioners, split systems, heat pumps and multi-split systems from Daikin, Mitsubishi Electric, Toshiba, Panasonic, Samsung, Midea and more. Shipped worldwide.",
+  email: "eurocoolingstore@gmail.com",
   /**
    * Inbox that receives new order notifications. Overridable at runtime with
    * ORDER_NOTIFICATION_EMAIL so it can be changed without a redeploy.
    */
   orderEmail: "eurocoolingstore@gmail.com",
-  domain: "cooleuropestore.com",
-  url: "https://cooleuropestore.com",
+  phone: "+1 917-323-1461",
+  whatsapp: "https://wa.me/19173231461",
+  domain: "eurocooling.store",
+  url: "https://www.eurocooling.store",
   locale: "en_GB",
   currency: "EUR",
   vatRate: 0.2, // 20% EU VAT, shown on the email order summary
@@ -24,8 +26,16 @@ export const site = {
     instagram: "https://instagram.com/cooleuropestore",
     facebook: "https://facebook.com/cooleuropestore",
   },
-  // Countries we ship to / target
-  markets: ["United Kingdom", "France", "Germany", "Spain", "Italy"],
+  // Regions we ship to
+  markets: [
+    "Europe",
+    "North America",
+    "Africa",
+    "Asia",
+    "Middle East",
+    "South America",
+    "Oceania",
+  ],
 } as const;
 
 /** Format a number as a EUR price string, e.g. 1299 -> "€1,299.00". */

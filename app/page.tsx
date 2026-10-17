@@ -4,7 +4,6 @@ import Hero from "@/components/Hero";
 import TrustBadges from "@/components/TrustBadges";
 import ProductCard from "@/components/ProductCard";
 import CategoryCard from "@/components/CategoryCard";
-import Testimonials from "@/components/Testimonials";
 import Newsletter from "@/components/Newsletter";
 import Reveal from "@/components/Reveal";
 import { getFeaturedProducts, categories } from "@/data/products";
@@ -18,15 +17,15 @@ import {
 } from "@/components/icons";
 
 export const metadata: Metadata = {
-  title: `${site.name} — Air Conditioners & Cooling Systems, Free EU Delivery`,
+  title: `${site.name} — Air Conditioners and Heat Pumps, Shipped Worldwide`,
   description:
-    "Shop premium air conditioners and cooling systems across Europe — portable ACs, split systems, window units, evaporative coolers, tower fans and smart thermostats. Free EU shipping, 2-year warranty, 30-day returns.",
+    "Buy air conditioners, heat pumps, multi-split systems, portable ACs, fans and smart thermostats online. Daikin, Mitsubishi Electric, Toshiba, Panasonic, Midea and more. We ship worldwide.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    title: `${site.name} — Beat the Heat Across Europe`,
+    title: `${site.name} — Cool in Summer, Warm in Winter`,
     description:
-      "Premium air conditioners and cooling systems with free EU delivery and a 2-year warranty.",
+      "Air conditioners and heat pumps from leading brands, shipped worldwide.",
     url: "/",
   },
 };
@@ -34,28 +33,28 @@ export const metadata: Metadata = {
 const whyChooseUs = [
   {
     icon: SnowflakeIcon,
-    title: "Curated for European homes",
-    text: "Every unit is hand-picked and tested for the climates, voltages and window types found across the UK and EU.",
+    title: "Cooling and heating in one",
+    text: "Air conditioners, heat pumps and multi-split systems that cool in summer and heat efficiently in winter.",
   },
   {
     icon: TruckIcon,
-    title: "Fast, free EU delivery",
-    text: "Free shipping on every order, with most deliveries arriving within 2–5 working days.",
+    title: "We ship worldwide",
+    text: "Tell us your country and we confirm delivery time, shipping cost, voltage and plug type before you pay.",
   },
   {
     icon: ShieldIcon,
-    title: "Backed by real warranty",
-    text: "A 2-year warranty as standard and up to 5 years on split-system compressors, with EU-based support.",
+    title: "Brands you can trust",
+    text: "Daikin, Mitsubishi Electric, Toshiba, Panasonic, Midea, Hisense and more. Warranty terms are confirmed for every product.",
   },
   {
     icon: MailIcon,
     title: "Personal, human service",
-    text: "Order by email and a real person confirms availability and payment within 24 hours. No bots, no hassle.",
+    text: "Order online or message us on WhatsApp. A real person confirms availability and payment within 24 hours.",
   },
 ];
 
 export default function HomePage() {
-  const featured = getFeaturedProducts();
+  const featured = getFeaturedProducts().slice(0, 8);
 
   return (
     <>
@@ -67,10 +66,10 @@ export default function HomePage() {
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <h2 className="text-3xl font-bold tracking-tight text-ink">
-              Featured cooling systems
+              Featured air conditioners and heat pumps
             </h2>
             <p className="mt-2 text-muted">
-              Our bestsellers, loved by thousands of customers across Europe.
+              Popular units picked from our range, for every room and budget.
             </p>
           </div>
           <Link
@@ -99,12 +98,12 @@ export default function HomePage() {
               Shop by category
             </h2>
             <p className="mt-2 text-muted">
-              From pocket-friendly fans to whole-home split systems — find exactly
-              what you need.
+              From portable units and fans to heat pumps and multi-split systems
+              for the whole home. Find exactly what you need.
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {categories.map((category, i) => (
               <Reveal key={category.slug} delay={i * 0.05}>
                 <CategoryCard category={category} />
@@ -121,7 +120,7 @@ export default function HomePage() {
             Why choose {site.shortName}
           </h2>
           <p className="mt-2 text-muted">
-            Premium products, honest prices and service that actually helps.
+            Quality brands, honest prices and service that actually helps.
           </p>
         </div>
 
@@ -137,13 +136,6 @@ export default function HomePage() {
               </div>
             </Reveal>
           ))}
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="bg-surface">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-          <Testimonials />
         </div>
       </section>
 

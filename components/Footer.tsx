@@ -87,7 +87,7 @@ export default function Footer() {
 
           {/* Trust */}
           <div>
-            <h2 className="text-sm font-semibold text-ink">Why CoolEurope</h2>
+            <h2 className="text-sm font-semibold text-ink">Why Eurocooling</h2>
             <ul className="mt-4 space-y-2 text-sm text-muted">
               <li>Free EU Shipping</li>
               <li>2-Year Warranty</li>

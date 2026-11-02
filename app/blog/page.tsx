@@ -34,7 +34,7 @@ export default function BlogIndexPage() {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <header className="mx-auto max-w-2xl text-center">
         <p className="text-sm font-semibold uppercase tracking-wide text-brand-600">
-          The CoolEurope Blog
+          The Eurocooling Blog
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
           Cooling guides &amp; tips for Europe

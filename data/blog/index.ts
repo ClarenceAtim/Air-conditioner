@@ -12,6 +12,8 @@ import { post as supermarketWarehouse } from "@/data/blog/posts/supermarket-ware
 import { post as energyEfficientHvac } from "@/data/blog/posts/energy-efficient-cooling-hvac-europe";
 import { post as installationMaintenance } from "@/data/blog/posts/air-conditioning-installation-maintenance-europe";
 import { post as wineCoolersIceMakers } from "@/data/blog/posts/wine-coolers-ice-makers-buyer-guide-europe";
+import { post as euEnergyLabel } from "@/data/blog/posts/eu-energy-label-air-conditioners-explained";
+import { post as apartmentSizing } from "@/data/blog/posts/air-conditioner-size-european-apartment";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -24,6 +26,8 @@ export const blogPosts: BlogPost[] = [
   energyEfficientHvac,
   installationMaintenance,
   wineCoolersIceMakers,
+  euEnergyLabel,
+  apartmentSizing,
 ];
 
 /** All posts, newest first. */

@@ -9,14 +9,14 @@
  * @type {import('next-sitemap').IConfig}
  */
 module.exports = {
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://cooleuropestore.com",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://eurocooling.store",
   generateRobotsTxt: true,
   changefreq: "weekly",
   priority: 0.7,
   sitemapSize: 5000,
   // Cart / checkout / confirmation are noindex (user-specific) — keep them
   // and the API routes out of the sitemap.
-  exclude: ["/cart", "/checkout", "/order-success", "/api/*"],
+  exclude: ["/cart", "/checkout", "/order-success", "/api/*", "/icon", "/opengraph-image"],
   robotsTxtOptions: {
     policies: [{ userAgent: "*", allow: "/" }],
   },

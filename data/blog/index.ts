@@ -15,6 +15,7 @@ import { post as wineCoolersIceMakers } from "@/data/blog/posts/wine-coolers-ice
 import { post as euEnergyLabel } from "@/data/blog/posts/eu-energy-label-air-conditioners-explained";
 import { post as apartmentSizing } from "@/data/blog/posts/air-conditioner-size-european-apartment";
 import { post as heatPumpWinter } from "@/data/blog/posts/air-source-heat-pump-winter-heating-costs-europe";
+import { post as runningCosts } from "@/data/blog/posts/air-conditioner-running-costs-europe";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -30,6 +31,7 @@ export const blogPosts: BlogPost[] = [
   euEnergyLabel,
   apartmentSizing,
   heatPumpWinter,
+  runningCosts,
 ];
 
 /** All posts, newest first. */

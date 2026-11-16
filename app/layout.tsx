@@ -6,6 +6,7 @@ import { CartProvider } from "@/context/CartContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SmartsuppChat from "@/components/SmartsuppChat";
+import TawkChat from "@/components/TawkChat";
 import JsonLd from "@/components/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 
@@ -77,6 +78,7 @@ export default function RootLayout({
           <Footer />
         </CartProvider>
         <SmartsuppChat />
+        <TawkChat />
       </body>
     </html>
   );

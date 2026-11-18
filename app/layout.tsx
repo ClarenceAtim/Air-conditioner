@@ -59,7 +59,10 @@ export const metadata: Metadata = {
     follow: true,
   },
   verification: {
-    google: "672MTkkgqwbsRuCZ-8rYbpgQnyJekD6hsM4m_lbk6aI",
+    google: [
+      "672MTkkgqwbsRuCZ-8rYbpgQnyJekD6hsM4m_lbk6aI",
+      "BjhBYm0W8m4d92fsvbsXX0QMSSm33hoGwBfNJeFB5_k",
+    ],
   },
 };
 

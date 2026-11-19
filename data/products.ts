@@ -32,6 +32,18 @@ export interface Spec {
   value: string;
 }
 
+/** A single FAQ entry — rendered on the product page and as FAQPage markup. */
+export interface ProductFaq {
+  question: string;
+  answer: string;
+}
+
+/** An internal link to a guide, page or related product. */
+export interface ProductLink {
+  label: string;
+  href: string;
+}
+
 export interface Product {
   id: string; // URL slug, also used as the dynamic route param
   name: string;
@@ -48,6 +60,10 @@ export interface Product {
   featured: boolean;
   image: string;
   imageAlt: string;
+  /** Optional per-product FAQs, shown on the product page. */
+  faqs?: ProductFaq[];
+  /** Optional links to guides, pages or related products. */
+  relatedLinks?: ProductLink[];
 }
 
 /** Local product image path. Files live in /public/products/. */

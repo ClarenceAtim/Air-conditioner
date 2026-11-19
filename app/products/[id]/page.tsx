@@ -13,7 +13,7 @@ import ProductActions from "@/components/ProductActions";
 import ProductCard from "@/components/ProductCard";
 import StarRating from "@/components/StarRating";
 import JsonLd from "@/components/JsonLd";
-import { productSchema, breadcrumbSchema } from "@/lib/seo";
+import { productSchema, breadcrumbSchema, faqSchema } from "@/lib/seo";
 import { CheckIcon, ArrowRightIcon } from "@/components/icons";
 
 // Pre-render every product page at build time. Every product id is listed
@@ -73,7 +73,7 @@ export default async function ProductPage({
   const categoryName = getCategoryName(product.category);
 
   // JSON-LD structured data for rich results (Product offer/rating + breadcrumb).
-  const structuredData = [
+  const structuredData: Record<string, unknown>[] = [
     productSchema(product, categoryName),
     breadcrumbSchema([
       { name: "Home", path: "/" },
@@ -82,6 +82,9 @@ export default async function ProductPage({
       { name: product.name, path: `/products/${product.id}` },
     ]),
   ];
+  if (product.faqs && product.faqs.length > 0) {
+    structuredData.push(faqSchema(product.faqs));
+  }
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -200,6 +203,53 @@ export default async function ProductPage({
         </section>
       </div>
 
+      {/* FAQs */}
+      {product.faqs && product.faqs.length > 0 && (
+        <section className="mt-16" aria-labelledby="faq-heading">
+          <h2 id="faq-heading" className="text-2xl font-bold text-ink">
+            Frequently asked questions
+          </h2>
+          <div className="mt-5 divide-y divide-line rounded-2xl border border-line bg-surface">
+            {product.faqs.map((faq) => (
+              <details key={faq.question} className="group p-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink">
+                  {faq.question}
+                  <span className="text-brand-600 transition-transform group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 leading-7 text-muted">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Learn more */}
+      {product.relatedLinks && product.relatedLinks.length > 0 && (
+        <section
+          className="mt-16 rounded-2xl border border-line bg-surface p-6"
+          aria-labelledby="learn-more-heading"
+        >
+          <h2 id="learn-more-heading" className="text-lg font-bold text-ink">
+            Learn more
+          </h2>
+          <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+            {product.relatedLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="inline-flex items-center gap-1.5 font-medium text-brand-600 hover:text-brand-700"
+                >
+                  <ArrowRightIcon className="h-4 w-4" />
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {/* Related products */}
       {related.length > 0 && (
         <section className="mt-16" aria-labelledby="related-heading">
@@ -225,3 +275,4 @@ export default async function ProductPage({
     </div>
   );
 }
+

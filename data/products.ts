@@ -8,6 +8,7 @@
  */
 
 import { acProducts } from "./products-ac";
+import { budgetProducts } from "./products-budget";
 
 export type CategorySlug =
   | "portable-air-conditioners"
@@ -17,7 +18,8 @@ export type CategorySlug =
   | "window-ac-units"
   | "tower-pedestal-fans"
   | "evaporative-coolers"
-  | "smart-thermostats";
+  | "smart-thermostats"
+  | "dehumidifiers";
 
 export interface Category {
   slug: CategorySlug;
@@ -133,6 +135,14 @@ export const categories: Category[] = [
     description:
       "Take control of your climate from anywhere and cut your energy bills automatically.",
     image: img("climatesense-smart-thermostat"),
+  },
+  {
+    slug: "dehumidifiers",
+    name: "Dehumidifiers",
+    shortName: "Dehumidifiers",
+    description:
+      "Keep rooms dry and comfortable — compressor and desiccant dehumidifiers from 8 to 30 litres a day.",
+    image: img("meaco-arete-one-12l"),
   },
 ];
 
@@ -703,7 +713,7 @@ const HIDDEN_IDS = new Set([
   "kesser-12000-btu-split-set",
 ]);
 
-export const products: Product[] = [...acProducts, ...baseProducts].filter(
+export const products: Product[] = [...acProducts, ...budgetProducts, ...baseProducts].filter(
   (p) => !HIDDEN_IDS.has(p.id),
 );
 

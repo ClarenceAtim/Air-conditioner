@@ -5,7 +5,7 @@
  *
  * Product images live in /public/products/<id>.jpg.
  */
-import type { CategorySlug, Product } from "./products";
+import type { CategorySlug, Product, ProductFaq, ProductLink } from "./products";
 
 /** Local product image path. Files live in /public/products/. */
 const img = (id: string) => `/products/${id}.jpg`;
@@ -45,6 +45,8 @@ function item(p: {
   specs: [string, string][];
   alt: string;
   featured?: boolean;
+  faqs?: ProductFaq[];
+  relatedLinks?: ProductLink[];
 }): Product {
   const inc = INCLUDES[p.includes];
   return {
@@ -65,6 +67,8 @@ function item(p: {
     featured: p.featured ?? false,
     image: img(p.id),
     imageAlt: p.alt,
+    faqs: p.faqs,
+    relatedLinks: p.relatedLinks,
   };
 }
 
@@ -184,15 +188,72 @@ export const acProducts: Product[] = [
     featured: true,
     short:
       "Midea PortaSplit 12,000 BTU portable split air conditioner and heat pump, 3.5 kW, 39 dB quiet mode, rooms up to 42 m². No drilling, no technician.",
-    full: "The Midea PortaSplit is a portable split air conditioner that both cools and heats, with 3.5 kW and 12,000 BTU of capacity and class A++/A+. It suits rooms up to 42 m² and drops to a quiet 39 dB in silent mode. There is no drilling and no technician needed.",
+    full: "The Midea PortaSplit is a portable split air conditioner that both cools and heats, with 3.5 kW and 12,000 BTU of capacity and class A++/A+. It suits rooms up to 42 m² and drops to a quiet 39 dB in silent mode. There is no drilling and no technician needed. It runs on 220–240V at 50Hz and ships with a European plug, so it works on 230V/50Hz supplies — including South Africa — with a simple plug adapter.",
     specs: [
       ["Type", "Portable split, cooling and heating"],
       ["Capacity", "3.5 kW (12,000 BTU), cooling and heating"],
       ["Energy class", "A++/A+"],
+      ["Voltage", "220–240V"],
+      ["Frequency", "50Hz"],
       ["Room size", "Up to 42 m²"],
       ["Noise level", "39 dB in silent mode"],
     ],
     alt: "Midea PortaSplit 12,000 BTU portable split air conditioner",
+    faqs: [
+      {
+        question: "Does the Midea PortaSplit work in South Africa or outside Europe?",
+        answer:
+          "Yes, if your power supply is 230V at 50Hz, as in South Africa — the PortaSplit runs on 220–240V at 50Hz. It ships with a European plug, so you will need a simple plug adapter for South African sockets. Tell us your country before you order and we will confirm voltage and plug type for you.",
+      },
+      {
+        question: "Does the PortaSplit need installation?",
+        answer:
+          "No. There is no drilling and no technician needed. Place the indoor unit in the room, set the outdoor module on the window bracket outside, close the window onto the flat connecting line, and plug it in.",
+      },
+      {
+        question: "How does shipping work?",
+        answer:
+          "We ship worldwide, with free shipping across the EU. Before you pay, we confirm the delivery time and shipping cost for your country — just tell us where you are. We confirm every order within 24 hours. See our Shipping & Delivery page for details.",
+      },
+    ],
+    relatedLinks: [
+      {
+        label: "Portable vs Split Air Conditioner: Which Suits Your Home?",
+        href: "/blog/portable-vs-split-air-conditioner-europe",
+      },
+      { label: "Shipping & Delivery", href: "/shipping" },
+      {
+        label: "Midea PortaSplit Cool 8,000 BTU — cooling-only, for smaller rooms",
+        href: "/products/midea-portasplit-cool-8000-btu",
+      },
+    ],
+  }),
+  item({
+    id: "midea-portasplit-cool-8000-btu",
+    name: "Midea PortaSplit Cool 8,000 BTU Portable Split",
+    category: "portable-air-conditioners",
+    price: 699,
+    includes: "plug-and-play",
+    short:
+      "Midea PortaSplit Cool 8,000 BTU portable split air conditioner, 2.35 kW cooling-only, rooms up to about 28 m². No drilling, no technician.",
+    full: "The Midea PortaSplit Cool is the cooling-only version of the PortaSplit: a portable split air conditioner with 2.35 kW (8,000 BTU) of cooling and class A++. It suits rooms up to about 28 m² and drops to a quiet 38 dB(A) in its quietest mode. It uses R290 refrigerant and the same no-drill split layout as the 12,000 BTU model — an indoor unit and a small outdoor module on a window bracket, joined by a flat line the window closes onto. There is no drilling and no technician needed.",
+    specs: [
+      ["Type", "Portable split, cooling only"],
+      ["Capacity", "2.35 kW (8,000 BTU), cooling only"],
+      ["Energy class", "A++"],
+      ["Room size", "Up to about 28 m²"],
+      ["Noise level", "38 dB(A) in quietest mode"],
+      ["Refrigerant", "R290"],
+      ["Layout", "Indoor unit + outdoor module on a window bracket"],
+    ],
+    alt: "Midea PortaSplit Cool 8,000 BTU portable split air conditioner",
+    relatedLinks: [
+      {
+        label: "Midea PortaSplit 12,000 BTU — cools and heats, rooms up to 42 m²",
+        href: "/products/midea-portasplit-12000-btu",
+      },
+      { label: "Shipping & Delivery", href: "/shipping" },
+    ],
   }),
 
   // ─────────────── Split / Wall-Mounted Air Conditioners ───────────────

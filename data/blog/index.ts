@@ -16,6 +16,7 @@ import { post as euEnergyLabel } from "@/data/blog/posts/eu-energy-label-air-con
 import { post as apartmentSizing } from "@/data/blog/posts/air-conditioner-size-european-apartment";
 import { post as heatPumpWinter } from "@/data/blog/posts/air-source-heat-pump-winter-heating-costs-europe";
 import { post as runningCosts } from "@/data/blog/posts/air-conditioner-running-costs-europe";
+import { post as portasplitExplained } from "@/data/blog/posts/midea-portasplit-explained";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -32,6 +33,7 @@ export const blogPosts: BlogPost[] = [
   apartmentSizing,
   heatPumpWinter,
   runningCosts,
+  portasplitExplained,
 ];
 
 /** All posts, newest first. */

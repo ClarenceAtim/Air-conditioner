@@ -63,6 +63,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/shipping" className="text-muted hover:text-brand-600">
+                  Shipping &amp; Delivery
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className="text-muted hover:text-brand-600">
                   Contact
                 </Link>
@@ -89,7 +94,11 @@ export default function Footer() {
           <div>
             <h2 className="text-sm font-semibold text-ink">Why Eurocooling</h2>
             <ul className="mt-4 space-y-2 text-sm text-muted">
-              <li>Free EU Shipping</li>
+              <li>
+                <Link href="/shipping" className="text-muted hover:text-brand-600">
+                  Free EU Shipping
+                </Link>
+              </li>
               <li>2-Year Warranty</li>
               <li>30-Day Returns</li>
               <li>Secure Payment</li>
@@ -112,3 +121,4 @@ export default function Footer() {
     </footer>
   );
 }
+

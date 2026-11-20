@@ -1,6 +1,6 @@
 /**
- * Budget cooling range (November 2026): portable air conditioners, window
- * units, fans, evaporative coolers, dehumidifiers and smart thermostats, all
+ * Budget cooling range (November 2026): portable air conditioners, fans,
+ * evaporative coolers, dehumidifiers and smart thermostats, all
  * under EUR 500. Every model is a real product with a price verified against
  * live retailer listings; specs are included only where verified.
  *
@@ -1372,107 +1372,6 @@ export const budgetProducts: Product[] = [
       ["Room size", "Up to 25 m²"],
     ],
     alt: "VEVOR 7000 BTU portable air conditioner with remote and window kit",
-  }),
-  // ─────────────── Window AC Units ───────────────
-  item({
-    id: "midea-easycool-5000-btu-window-ac",
-    name: "Midea EasyCool 5000 BTU Window Air Conditioner",
-    category: "window-ac-units",
-    price: 137,
-    includes: "equipment",
-    short:
-      "Compact 5,000 BTU window air conditioner for small rooms up to 150 sq ft, with mechanical controls and a reusable washable filter.",
-    full: "The Midea EasyCool 5000 BTU (MAW05M1BWT) is a compact window air conditioner for small rooms up to 150 sq ft. It uses simple mechanical controls and a reusable filter. With a CEER of 11.0, it is a straightforward, low-cost way to cool a bedroom or small office.",
-    specs: [
-      ["Type", "Window air conditioner"],
-      ["Cooling capacity", "5,000 BTU"],
-      ["Room size", "Up to 150 sq ft"],
-    ],
-    alt: "Midea EasyCool 5000 BTU window air conditioner",
-  }),
-  item({
-    id: "midea-easycool-6000-btu-window-ac",
-    name: "Midea EasyCool 6000 BTU Window Air Conditioner",
-    category: "window-ac-units",
-    price: 198,
-    includes: "equipment",
-    short:
-      "6,000 BTU 3-in-1 window air conditioner with cooling, fan and dehumidify modes for rooms up to 250 sq ft, with remote control.",
-    full: "The Midea EasyCool 6000 BTU (MAW06R1BWT) cools rooms up to 250 sq ft and works as a fan and dehumidifier too. It comes with a remote control and runs as quietly as 52 dB on its low setting. It fits windows 23–36 inches wide.",
-    specs: [
-      ["Type", "Window air conditioner"],
-      ["Cooling capacity", "6,000 BTU"],
-      ["Room size", "Up to 250 sq ft"],
-      ["Noise level", "52 dB (low speed)"],
-    ],
-    alt: "Midea EasyCool 6000 BTU window air conditioner",
-  }),
-  item({
-    id: "midea-easycool-10000-btu-window-ac",
-    name: "Midea EasyCool 10000 BTU Window Air Conditioner",
-    category: "window-ac-units",
-    price: 260,
-    includes: "equipment",
-    short:
-      "10,000 BTU window air conditioner with cooling, dehumidifier and fan functions for rooms up to 450 sq ft, with remote control and washable filter.",
-    full: "The Midea EasyCool 10000 BTU (MAW10R1BWT) cools rooms up to 450 sq ft and doubles as a dehumidifier and fan. It has three fan speeds, a 24-hour programmable timer, a washable filter and a remote control. It carries an EER of 12.1.",
-    specs: [
-      ["Type", "Window air conditioner"],
-      ["Cooling capacity", "10,000 BTU"],
-      ["Energy class", "ENERGY STAR certified"],
-      ["Room size", "Up to 450 sq ft"],
-    ],
-    alt: "Midea EasyCool 10000 BTU window air conditioner with remote",
-  }),
-  item({
-    id: "midea-easycool-12000-btu-window-ac",
-    name: "Midea EasyCool 12000 BTU Window Air Conditioner",
-    category: "window-ac-units",
-    price: 349,
-    includes: "equipment",
-    short:
-      "12,000 BTU window air conditioner for rooms up to 550 sq ft, with dehumidifier and fan modes, remote control and reusable filter.",
-    full: "The Midea EasyCool 12000 BTU (MAW12R1BWT) is the largest EasyCool window unit, cooling rooms up to 550 sq ft. It also works as a dehumidifier and fan, and ships with a remote control and a reusable filter.",
-    specs: [
-      ["Type", "Window air conditioner"],
-      ["Cooling capacity", "12,000 BTU"],
-      ["Room size", "Up to 550 sq ft"],
-    ],
-    alt: "Midea EasyCool 12000 BTU window air conditioner",
-  }),
-  item({
-    id: "midea-u-10000-btu-window-ac",
-    name: "Midea U 10000 BTU Smart Inverter Window Air Conditioner",
-    category: "window-ac-units",
-    price: 304,
-    includes: "equipment",
-    short:
-      "10,000 BTU U-shaped smart inverter window air conditioner for rooms up to 450 sq ft, designed to run quietly at around 42 dBA.",
-    full: "The Midea U 10000 BTU (MAW10V1QWT) is a U-shaped smart inverter window air conditioner for rooms up to 450 sq ft. Its U-shape lets the window stay openable, and it is marketed at around 42 dBA. Midea markets the inverter design as using up to 35% less energy than standard window units.",
-    specs: [
-      ["Type", "U-shaped smart inverter window air conditioner"],
-      ["Cooling capacity", "10,000 BTU"],
-      ["Room size", "Up to 450 sq ft"],
-      ["Noise level", "~42 dBA"],
-    ],
-    alt: "Midea U 10000 BTU U-shaped smart inverter window air conditioner",
-  }),
-  item({
-    id: "hisense-ultraslim-8000-btu-window-ac",
-    name: "Hisense UltraSlim 8000 BTU Inverter Window Air Conditioner",
-    category: "window-ac-units",
-    price: 296,
-    includes: "equipment",
-    short:
-      "8,000 BTU ultra-slim inverter window air conditioner for rooms up to 350 sq ft, with remote control and an easy-install bracket.",
-    full: "The Hisense UltraSlim 8000 BTU (AALW08TW26) is a slim inverter window air conditioner for rooms up to 350 sq ft. It comes with a remote control and an easy-install bracket. Its ultra-slim design keeps the indoor profile low in the window.",
-    specs: [
-      ["Type", "Inverter window air conditioner"],
-      ["Cooling capacity", "8,000 BTU"],
-      ["Energy class", "ENERGY STAR certified"],
-      ["Room size", "Up to 350 sq ft"],
-    ],
-    alt: "Hisense UltraSlim 8000 BTU inverter window air conditioner",
   }),
   // ─────────────── Evaporative Air Coolers ───────────────
   item({

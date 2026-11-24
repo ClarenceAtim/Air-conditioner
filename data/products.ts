@@ -10,6 +10,7 @@
 import { acProducts } from "./products-ac";
 import { budgetProducts } from "./products-budget";
 import { wave2Products } from "./products-wave2";
+import { wave3Products } from "./products-wave3";
 
 export type CategorySlug =
   | "portable-air-conditioners"
@@ -810,7 +811,7 @@ const HIDDEN_IDS = new Set([
   "kesser-12000-btu-split-set",
 ]);
 
-export const products: Product[] = [...acProducts, ...budgetProducts, ...wave2Products, ...baseProducts].filter(
+export const products: Product[] = [...acProducts, ...budgetProducts, ...wave2Products, ...wave3Products, ...baseProducts].filter(
   (p) => !HIDDEN_IDS.has(p.id),
 );
 

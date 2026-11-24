@@ -79,7 +79,7 @@ export const wave2Products: Product[] = [
     price: 775,
     includes: "equipment",
     short:
-      "A 3.5 kW (12,000 BTU/h) wall-mounted inverter split air conditioner.",
+      "Daikin Sensira FTXF35D/RXF35D: a 3.5 kW (12,000 BTU/h) wall-mounted inverter split air conditioner.",
     full: "The Daikin Sensira FTXF35D/RXF35D is a wall-mounted inverter split system delivering 3.5 kW (12,000 BTU/h) of cooling. It uses R32 refrigerant, is rated energy class A++, and reaches a SEER of 6.21 and a SCOP of 4.06. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -117,7 +117,7 @@ export const wave2Products: Product[] = [
     price: 1197,
     includes: "equipment",
     short:
-      "A 3.5 kW (12,000 BTU/h) wall-mounted inverter split air conditioner.",
+      "Daikin Comfora FTXP35N/RXP35N: a 3.5 kW (12,000 BTU/h) wall-mounted inverter split air conditioner.",
     full: "The Daikin Comfora FTXP35N/RXP35N is a wall-mounted inverter split system delivering 3.5 kW (12,000 BTU/h) of cooling. It uses R32 refrigerant and is rated energy class A++. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -154,7 +154,7 @@ export const wave2Products: Product[] = [
     price: 1109,
     includes: "equipment",
     short:
-      "A 3.5 kW wall-mounted inverter split air conditioner.",
+      "Fujitsu KETA ASYG12KETA: a 3.5 kW wall-mounted inverter split air conditioner.",
     full: "The Fujitsu KETA ASYG12KETA is a wall-mounted inverter split system delivering 3.5 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -169,7 +169,7 @@ export const wave2Products: Product[] = [
     price: 1099,
     includes: "equipment",
     short:
-      "A 3.5 kW wall-mounted inverter split air conditioner.",
+      "Fujitsu KG ASYG12KGTB: a 3.5 kW wall-mounted inverter split air conditioner.",
     full: "The Fujitsu KG ASYG12KGTB is a wall-mounted inverter split system delivering 3.5 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -184,7 +184,7 @@ export const wave2Products: Product[] = [
     price: 1039,
     includes: "equipment",
     short:
-      "A 2.5 kW wall-mounted inverter split air conditioner.",
+      "Fujitsu KG ASYG09KGTB: a 2.5 kW wall-mounted inverter split air conditioner.",
     full: "The Fujitsu KG ASYG09KGTB is a wall-mounted inverter split system delivering 2.5 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -199,7 +199,7 @@ export const wave2Products: Product[] = [
     price: 1109,
     includes: "equipment",
     short:
-      "A 3.5 kW wall-mounted inverter split air conditioner.",
+      "Fuji Electric RSG12LMCB: a 3.5 kW wall-mounted inverter split air conditioner.",
     full: "The Fuji Electric RSG12LMCB is a wall-mounted inverter split system delivering 3.5 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -214,7 +214,7 @@ export const wave2Products: Product[] = [
     price: 1079,
     includes: "equipment",
     short:
-      "A 2.5 kW wall-mounted inverter split air conditioner.",
+      "Fuji Electric RSG09LMCB: a 2.5 kW wall-mounted inverter split air conditioner.",
     full: "The Fuji Electric RSG09LMCB is a wall-mounted inverter split system delivering 2.5 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -229,7 +229,7 @@ export const wave2Products: Product[] = [
     price: 1079,
     includes: "equipment",
     short:
-      "A 3.5 kW wall-mounted inverter split air conditioner.",
+      "Panasonic Etherea XZ CS-XZ35ZKEWH/CU-Z35ZKE: a 3.5 kW wall-mounted inverter split air conditioner.",
     full: "The Panasonic Etherea XZ CS-XZ35ZKEWH/CU-Z35ZKE is a wall-mounted inverter split system delivering 3.5 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -244,7 +244,7 @@ export const wave2Products: Product[] = [
     price: 1079,
     includes: "equipment",
     short:
-      "A 2.5 kW wall-mounted inverter split air conditioner.",
+      "Panasonic Etherea XZ CS-XZ25ZKEWH/CU-Z25ZKE: a 2.5 kW wall-mounted inverter split air conditioner.",
     full: "The Panasonic Etherea XZ CS-XZ25ZKEWH/CU-Z25ZKE is a wall-mounted inverter split system delivering 2.5 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -259,7 +259,7 @@ export const wave2Products: Product[] = [
     price: 1069,
     includes: "equipment",
     short:
-      "A 2.5 kW wall-mounted inverter split air conditioner.",
+      "Mitsubishi Heavy SRK25ZS-W: a 2.5 kW wall-mounted inverter split air conditioner.",
     full: "The Mitsubishi Heavy SRK25ZS-W is a wall-mounted inverter split system delivering 2.5 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -274,7 +274,7 @@ export const wave2Products: Product[] = [
     price: 1089,
     includes: "equipment",
     short:
-      "A 5.0 kW wall-mounted inverter split air conditioner.",
+      "Hisense Energy SE KA50BS0E: a 5.0 kW wall-mounted inverter split air conditioner.",
     full: "The Hisense Energy SE KA50BS0E is a wall-mounted inverter split system delivering 5.0 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -289,7 +289,7 @@ export const wave2Products: Product[] = [
     price: 1059,
     includes: "equipment",
     short:
-      "A 3.5 kW wall-mounted inverter split air conditioner.",
+      "Hisense Fresh Master QF35XW00: a 3.5 kW wall-mounted inverter split air conditioner.",
     full: "The Hisense Fresh Master QF35XW00 is a wall-mounted inverter split system delivering 3.5 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -304,7 +304,7 @@ export const wave2Products: Product[] = [
     price: 1029,
     includes: "equipment",
     short:
-      "A 3.5 kW wall-mounted inverter split air conditioner.",
+      "Hisense Energy Pro Nordic QG35XV0E: a 3.5 kW wall-mounted inverter split air conditioner.",
     full: "The Hisense Energy Pro Nordic QG35XV0E is a wall-mounted inverter split system delivering 3.5 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -319,7 +319,7 @@ export const wave2Products: Product[] = [
     price: 1059,
     includes: "equipment",
     short:
-      "A 2.5 kW wall-mounted inverter split air conditioner.",
+      "Samsung WindFree Comfort AR09 (AR60F09C1AWXEU): a 2.5 kW wall-mounted inverter split air conditioner.",
     full: "The Samsung WindFree Comfort AR09 (AR60F09C1AWXEU) is a wall-mounted inverter split system delivering 2.5 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -334,7 +334,7 @@ export const wave2Products: Product[] = [
     price: 1039,
     includes: "equipment",
     short:
-      "A 3.5 kW wall-mounted inverter split air conditioner.",
+      "LG Dualcool AI Deluxe P12SND: a 3.5 kW wall-mounted inverter split air conditioner.",
     full: "The LG Dualcool AI Deluxe P12SND is a wall-mounted inverter split system delivering 3.5 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -349,7 +349,7 @@ export const wave2Products: Product[] = [
     price: 1099,
     includes: "equipment",
     short:
-      "A 7.0 kW wall-mounted inverter split air conditioner.",
+      "Midea EZ EZB-24RD6: a 7.0 kW wall-mounted inverter split air conditioner.",
     full: "The Midea EZ EZB-24RD6 is a wall-mounted inverter split system delivering 7.0 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -364,7 +364,7 @@ export const wave2Products: Product[] = [
     price: 1079,
     includes: "equipment",
     short:
-      "A 7.0 kW wall-mounted inverter split air conditioner.",
+      "AUX J-Smart AUX-24JO: a 7.0 kW wall-mounted inverter split air conditioner.",
     full: "The AUX J-Smart AUX-24JO is a wall-mounted inverter split system delivering 7.0 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -394,7 +394,7 @@ export const wave2Products: Product[] = [
     price: 1089,
     includes: "equipment",
     short:
-      "A 5.0 kW wall-mounted inverter split air conditioner.",
+      "Nordis Nova NOV18TC1: a 5.0 kW wall-mounted inverter split air conditioner.",
     full: "The Nordis Nova NOV18TC1 is a wall-mounted inverter split system delivering 5.0 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -409,7 +409,7 @@ export const wave2Products: Product[] = [
     price: 1029,
     includes: "equipment",
     short:
-      "A 5.0 kW wall-mounted inverter split air conditioner.",
+      "Nordis Orion Evo OE18TC1: a 5.0 kW wall-mounted inverter split air conditioner.",
     full: "The Nordis Orion Evo OE18TC1 is a wall-mounted inverter split system delivering 5.0 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -424,7 +424,7 @@ export const wave2Products: Product[] = [
     price: 1019,
     includes: "equipment",
     short:
-      "A 7.0 kW wall-mounted inverter split air conditioner.",
+      "Nordis Altair Plus A24TC1: a 7.0 kW wall-mounted inverter split air conditioner.",
     full: "The Nordis Altair Plus A24TC1 is a wall-mounted inverter split system delivering 7.0 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -468,7 +468,7 @@ export const wave2Products: Product[] = [
     price: 1099,
     includes: "equipment",
     short:
-      "A 2.5 kW wall-mounted inverter split air conditioner.",
+      "Fuji Electric RSG09LTCA: a 2.5 kW wall-mounted inverter split air conditioner.",
     full: "The Fuji Electric RSG09LTCA is a wall-mounted inverter split system delivering 2.5 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -483,7 +483,7 @@ export const wave2Products: Product[] = [
     price: 1029,
     includes: "equipment",
     short:
-      "A 5.0 kW wall-mounted inverter split air conditioner.",
+      "Hisense Wings Pro KB50XS1E: a 5.0 kW wall-mounted inverter split air conditioner.",
     full: "The Hisense Wings Pro KB50XS1E is a wall-mounted inverter split system delivering 5.0 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -498,7 +498,7 @@ export const wave2Products: Product[] = [
     price: 1069,
     includes: "equipment",
     short:
-      "A 7.0 kW wall-mounted inverter split air conditioner.",
+      "Hisense Wings Pro KB70BT1E: a 7.0 kW wall-mounted inverter split air conditioner.",
     full: "The Hisense Wings Pro KB70BT1E is a wall-mounted inverter split system delivering 7.0 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -513,7 +513,7 @@ export const wave2Products: Product[] = [
     price: 1009,
     includes: "equipment",
     short:
-      "A 7.0 kW wall-mounted inverter split air conditioner.",
+      "Hisense Perla CA70BT1A: a 7.0 kW wall-mounted inverter split air conditioner.",
     full: "The Hisense Perla CA70BT1A is a wall-mounted inverter split system delivering 7.0 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -606,7 +606,7 @@ export const wave2Products: Product[] = [
     price: 544,
     includes: "equipment",
     short:
-      "A 3.5 kW wall-mounted inverter split air conditioner.",
+      "Olimpia Splendid Nexya S5 E: a 3.5 kW wall-mounted inverter split air conditioner.",
     full: "The Olimpia Splendid Nexya S5 E is a wall-mounted inverter split system delivering 3.5 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -621,7 +621,7 @@ export const wave2Products: Product[] = [
     price: 347,
     includes: "equipment",
     short:
-      "A 3.5 kW wall-mounted inverter split air conditioner.",
+      "Bosch Climate 2000 Set 35 WE: a 3.5 kW wall-mounted inverter split air conditioner.",
     full: "The Bosch Climate 2000 Set 35 WE is a wall-mounted inverter split system delivering 3.5 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -636,7 +636,7 @@ export const wave2Products: Product[] = [
     price: 439,
     includes: "equipment",
     short:
-      "A 2.5 kW wall-mounted inverter split air conditioner.",
+      "Daitsu Artic Plus DS-9KTP-6: a 2.5 kW wall-mounted inverter split air conditioner.",
     full: "The Daitsu Artic Plus DS-9KTP-6 is a wall-mounted inverter split system delivering 2.5 kW of cooling. It uses R32 refrigerant. It has inverter technology. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -652,7 +652,7 @@ export const wave2Products: Product[] = [
     price: 299,
     includes: "equipment",
     short:
-      "A 3.5 kW (12,000 BTU/h) wall-mounted inverter split air conditioner.",
+      "Cecotec EnergySilence 12000 AirClima: a 3.5 kW (12,000 BTU/h) wall-mounted inverter split air conditioner.",
     full: "The Cecotec EnergySilence 12000 AirClima is a wall-mounted inverter split system delivering 3.5 kW (12,000 BTU/h) of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Wall-mounted inverter split system"],
@@ -668,7 +668,7 @@ export const wave2Products: Product[] = [
     price: 1049,
     includes: "equipment",
     short:
-      "A 5.0 kW air-to-air heat pump.",
+      "Vivax ACP-18CH50AEHI: a 5.0 kW air-to-air heat pump.",
     full: "The Vivax ACP-18CH50AEHI is an air-to-air heat pump delivering 5.0 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Air-to-air heat pump"],
@@ -683,7 +683,7 @@ export const wave2Products: Product[] = [
     price: 1109,
     includes: "equipment",
     short:
-      "A 5.0 kW air-to-air heat pump.",
+      "Vivax ACP-18CH50AEHI Gold: a 5.0 kW air-to-air heat pump.",
     full: "The Vivax ACP-18CH50AEHI Gold is an air-to-air heat pump delivering 5.0 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Air-to-air heat pump"],
@@ -699,7 +699,7 @@ export const wave2Products: Product[] = [
     price: 1099,
     includes: "equipment",
     short:
-      "A 2.5 kW air-to-air heat pump.",
+      "Cooper&Hunter Supreme CH-S09FTXAM2S: a 2.5 kW air-to-air heat pump.",
     full: "The Cooper&Hunter Supreme CH-S09FTXAM2S is an air-to-air heat pump delivering 2.5 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Air-to-air heat pump"],
@@ -714,7 +714,7 @@ export const wave2Products: Product[] = [
     price: 1049,
     includes: "equipment",
     short:
-      "A 2.0 kW air-to-air heat pump.",
+      "Mitsubishi Heavy SRK20ZS-WB: a 2.0 kW air-to-air heat pump.",
     full: "The Mitsubishi Heavy SRK20ZS-WB is an air-to-air heat pump delivering 2.0 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Air-to-air heat pump"],
@@ -729,7 +729,7 @@ export const wave2Products: Product[] = [
     price: 1039,
     includes: "equipment",
     short:
-      "A 2.0 kW air-to-air heat pump.",
+      "Panasonic Etherea XZ CS-XZ20ZKEWH: a 2.0 kW air-to-air heat pump.",
     full: "The Panasonic Etherea XZ CS-XZ20ZKEWH is an air-to-air heat pump delivering 2.0 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Air-to-air heat pump"],
@@ -744,7 +744,7 @@ export const wave2Products: Product[] = [
     price: 1059,
     includes: "equipment",
     short:
-      "An air-to-air heat pump.",
+      "AlpicAir AWI-40HRDC1A: an air-to-air heat pump.",
     full: "The AlpicAir AWI-40HRDC1A is an air-to-air heat pump. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Air-to-air heat pump"],
@@ -758,7 +758,7 @@ export const wave2Products: Product[] = [
     price: 1019,
     includes: "equipment",
     short:
-      "An air-to-air heat pump.",
+      "AlpicAir AWI-20HRDC1A: an air-to-air heat pump.",
     full: "The AlpicAir AWI-20HRDC1A is an air-to-air heat pump. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Air-to-air heat pump"],
@@ -772,7 +772,7 @@ export const wave2Products: Product[] = [
     price: 1109,
     includes: "equipment",
     short:
-      "A 5.0 kW air-to-air heat pump.",
+      "Nordis Nova NOV18TC1 Black: a 5.0 kW air-to-air heat pump.",
     full: "The Nordis Nova NOV18TC1 Black is an air-to-air heat pump delivering 5.0 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Air-to-air heat pump"],
@@ -788,7 +788,7 @@ export const wave2Products: Product[] = [
     price: 1439,
     includes: "equipment",
     short:
-      "A 4.0 kW air-to-air heat pump.",
+      "Fujitsu KETA ASYG14KETA: a 4.0 kW air-to-air heat pump.",
     full: "The Fujitsu KETA ASYG14KETA is an air-to-air heat pump delivering 4.0 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Air-to-air heat pump"],
@@ -803,7 +803,7 @@ export const wave2Products: Product[] = [
     price: 1539,
     includes: "equipment",
     short:
-      "A 4.0 kW air-to-air heat pump.",
+      "Fujitsu KG ASYG14KGTB: a 4.0 kW air-to-air heat pump.",
     full: "The Fujitsu KG ASYG14KGTB is an air-to-air heat pump delivering 4.0 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Air-to-air heat pump"],
@@ -818,7 +818,7 @@ export const wave2Products: Product[] = [
     price: 1419,
     includes: "equipment",
     short:
-      "A 4.0 kW air-to-air heat pump.",
+      "Fujitsu ASYG14LMCB: a 4.0 kW air-to-air heat pump.",
     full: "The Fujitsu ASYG14LMCB is an air-to-air heat pump delivering 4.0 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Air-to-air heat pump"],
@@ -869,7 +869,7 @@ export const wave2Products: Product[] = [
     price: 2049,
     includes: "equipment",
     short:
-      "A 5.0 kW air-to-air heat pump.",
+      "Mitsubishi Electric Kirigamine Style MSZ-LN50VG: a 5.0 kW air-to-air heat pump.",
     full: "The Mitsubishi Electric Kirigamine Style MSZ-LN50VG is an air-to-air heat pump delivering 5.0 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Air-to-air heat pump"],
@@ -899,7 +899,7 @@ export const wave2Products: Product[] = [
     price: 2466,
     includes: "equipment",
     short:
-      "A 2.5 kW air-to-air heat pump.",
+      "Daikin Ururu Sarara FTXZ25N/RXZ25N: a 2.5 kW air-to-air heat pump.",
     full: "The Daikin Ururu Sarara FTXZ25N/RXZ25N is an air-to-air heat pump delivering 2.5 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Air-to-air heat pump"],
@@ -969,7 +969,7 @@ export const wave2Products: Product[] = [
     price: 1820,
     includes: "equipment",
     short:
-      "A 2.5 kW air-to-air heat pump.",
+      "Mitsubishi Heavy SRK25ZSX-WT: a 2.5 kW air-to-air heat pump.",
     full: "The Mitsubishi Heavy SRK25ZSX-WT is an air-to-air heat pump delivering 2.5 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Air-to-air heat pump"],
@@ -1003,7 +1003,7 @@ export const wave2Products: Product[] = [
     price: 723,
     includes: "equipment",
     short:
-      "A 2.5 kW air-to-air heat pump.",
+      "Gree Amber GWH09YC: a 2.5 kW air-to-air heat pump.",
     full: "The Gree Amber GWH09YC is an air-to-air heat pump delivering 2.5 kW of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Air-to-air heat pump"],
@@ -1018,7 +1018,7 @@ export const wave2Products: Product[] = [
     price: 1730,
     includes: "equipment",
     short:
-      "A 5.0 kW (18,000 BTU/h) air-to-air heat pump.",
+      "Samsung WindFree Avant F-AR18AVB: a 5.0 kW (18,000 BTU/h) air-to-air heat pump.",
     full: "The Samsung WindFree Avant F-AR18AVB is an air-to-air heat pump delivering 5.0 kW (18,000 BTU/h) of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Air-to-air heat pump"],
@@ -1048,7 +1048,7 @@ export const wave2Products: Product[] = [
     price: 1048,
     includes: "equipment",
     short:
-      "A 5.0 kW (18,000 BTU/h) air-to-air heat pump.",
+      "Toyotomi Gosai Whisper White GTN/GTG-18CMW: a 5.0 kW (18,000 BTU/h) air-to-air heat pump.",
     full: "The Toyotomi Gosai Whisper White GTN/GTG-18CMW is an air-to-air heat pump delivering 5.0 kW (18,000 BTU/h) of cooling. The set includes an indoor wall unit and an outdoor unit, for fixed installation by a certified installer.",
     specs: [
       ["Type", "Air-to-air heat pump"],
@@ -1584,7 +1584,7 @@ export const wave2Products: Product[] = [
     price: 395,
     includes: "plug-and-play",
     short:
-      "A 3.4 kW (12,000 BTU/h) portable air conditioner.",
+      "Daitsu APD-12X Portable Air Conditioner: a 3.4 kW (12,000 BTU/h) portable air conditioner.",
     full: "The Daitsu APD-12X Portable Air Conditioner is a portable monobloc air conditioner delivering 3.4 kW (12,000 BTU/h) of cooling. It has a window kit. It stands on castors and vents through a window hose, so it needs no fixed installation.",
     specs: [
       ["Type", "Portable monobloc air conditioner"],
@@ -1645,7 +1645,7 @@ export const wave2Products: Product[] = [
     price: 1599,
     includes: "plug-and-play",
     short:
-      "A 3.4 kW (12,000 BTU/h) portable air conditioner.",
+      "AEG ChillFlex Pro AXP34U338CW: a 3.4 kW (12,000 BTU/h) portable air conditioner.",
     full: "The AEG ChillFlex Pro AXP34U338CW is a portable monobloc air conditioner delivering 3.4 kW (12,000 BTU/h) of cooling. It is rated energy class A and runs at Max. 64 dB(A). It stands on castors and vents through a window hose, so it needs no fixed installation.",
     specs: [
       ["Type", "Portable monobloc air conditioner"],

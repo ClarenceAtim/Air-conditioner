@@ -271,8 +271,8 @@ export const post: BlogPost = {
   relatedLinks: [
     { label: "Contact our team", href: "/contact" },
     { label: "Shop all cooling systems", href: "/shop" },
-    { label: "Split & Wall-Mounted Systems", href: "/shop?category=split-systems" },
-    { label: "Smart Thermostats", href: "/shop?category=smart-thermostats" },
+    { label: "Split & Wall-Mounted Systems", href: "/shop/split-systems" },
+    { label: "Smart Thermostats", href: "/shop/smart-thermostats" },
     {
       label: "EverCool Multi-Split Dual-Zone System",
       href: "/products/evercool-multi-split-dual-zone",

@@ -210,9 +210,9 @@ export const post: BlogPost = {
     },
   ],
   relatedLinks: [
-    { label: "Smart Thermostats", href: "/shop?category=smart-thermostats" },
-    { label: "Split & Wall-Mounted Systems", href: "/shop?category=split-systems" },
-    { label: "Evaporative Air Coolers", href: "/shop?category=evaporative-coolers" },
+    { label: "Smart Thermostats", href: "/shop/smart-thermostats" },
+    { label: "Split & Wall-Mounted Systems", href: "/shop/split-systems" },
+    { label: "Evaporative Air Coolers", href: "/shop/evaporative-coolers" },
     { label: "EverCool Inverter Split System 3.5 kW", href: "/products/evercool-inverter-split-3-5kw" },
     { label: "Shop all cooling systems", href: "/shop" },
     { label: "Contact our team", href: "/contact" },

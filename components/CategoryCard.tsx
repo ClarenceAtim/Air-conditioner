@@ -6,7 +6,7 @@ import { ArrowRightIcon } from "@/components/icons";
 export default function CategoryCard({ category }: { category: Category }) {
   return (
     <Link
-      href={`/shop?category=${category.slug}`}
+      href={`/shop/${category.slug}`}
       className="group relative flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-2xl"
     >
       <SmartImage

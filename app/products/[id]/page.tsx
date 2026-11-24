@@ -78,7 +78,7 @@ export default async function ProductPage({
     breadcrumbSchema([
       { name: "Home", path: "/" },
       { name: "Shop", path: "/shop" },
-      { name: categoryName, path: `/shop?category=${product.category}` },
+      { name: categoryName, path: `/shop/${product.category}` },
       { name: product.name, path: `/products/${product.id}` },
     ]),
   ];
@@ -107,7 +107,7 @@ export default async function ProductPage({
           <li aria-hidden="true">/</li>
           <li>
             <Link
-              href={`/shop?category=${product.category}`}
+              href={`/shop/${product.category}`}
               className="hover:text-brand-600"
             >
               {getCategoryName(product.category)}
@@ -258,7 +258,7 @@ export default async function ProductPage({
               You might also like
             </h2>
             <Link
-              href={`/shop?category=${product.category}`}
+              href={`/shop/${product.category}`}
               className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700"
             >
               See all

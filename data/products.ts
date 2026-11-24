@@ -9,6 +9,7 @@
 
 import { acProducts } from "./products-ac";
 import { budgetProducts } from "./products-budget";
+import { wave2Products } from "./products-wave2";
 
 export type CategorySlug =
   | "portable-air-conditioners"
@@ -314,6 +315,30 @@ const baseProducts: Product[] = [
     featured: true,
     image: img("evercool-inverter-split-3-5kw"),
     imageAlt: "White EverCool wall-mounted split air conditioner indoor unit",
+    faqs: [
+      {
+        question: "Does it need professional installation?",
+        answer: "Professional installation is recommended. The EverCool is supplied as a matched indoor and outdoor unit, and we can recommend certified installers across the EU.",
+      },
+      {
+        question: "Does it heat as well as cool?",
+        answer: "Yes — it cools at 3.5 kW and heats at 3.8 kW, so it works all year round. It runs at just 19 dB on low.",
+      },
+      {
+        question: "What warranty does it come with?",
+        answer: "5 years on the compressor.",
+      },
+    ],
+    relatedLinks: [
+      {
+        label: "How to Choose the Right Size Air Conditioner for a European Apartment",
+        href: "/blog/air-conditioner-size-european-apartment",
+      },
+      {
+        label: "Air Conditioning Installation and Maintenance: European Guide",
+        href: "/blog/air-conditioning-installation-maintenance-europe",
+      },
+    ],
   },
   {
     id: "evercool-inverter-split-5kw",
@@ -341,6 +366,30 @@ const baseProducts: Product[] = [
     featured: false,
     image: img("evercool-inverter-split-5kw"),
     imageAlt: "White slimline EverCool 5kW split air conditioner indoor unit",
+    faqs: [
+      {
+        question: "What size room does it suit?",
+        answer: "Large living rooms and open-plan spaces up to 50 m². It cools at 5.0 kW and heats at 5.4 kW.",
+      },
+      {
+        question: "Can I control it from my phone?",
+        answer: "Yes — wifi comes as standard, with scheduling, geofencing and energy monitoring in the EverCool app, plus voice control.",
+      },
+      {
+        question: "What warranty does it come with?",
+        answer: "5 years on the compressor.",
+      },
+    ],
+    relatedLinks: [
+      {
+        label: "How to Choose the Right Size Air Conditioner for a European Apartment",
+        href: "/blog/air-conditioner-size-european-apartment",
+      },
+      {
+        label: "Air Conditioning Installation and Maintenance: European Guide",
+        href: "/blog/air-conditioning-installation-maintenance-europe",
+      },
+    ],
   },
   {
     id: "evercool-multi-split-dual-zone",
@@ -368,6 +417,30 @@ const baseProducts: Product[] = [
     featured: false,
     image: img("evercool-multi-split-dual-zone"),
     imageAlt: "White EverCool ductless mini-split air conditioner indoor unit",
+    faqs: [
+      {
+        question: "How does the dual-zone system work?",
+        answer: "One outdoor condenser serves two indoor heads, each running independently — so you can cool the bedroom while the living room warms up. Each room can be up to 25 m².",
+      },
+      {
+        question: "What is included?",
+        answer: "The kit ships with both indoor units, the outdoor condenser and mounting hardware. Inverter efficiency, R32 refrigerant and full app control come as standard.",
+      },
+      {
+        question: "What warranty does it come with?",
+        answer: "5 years on the compressor.",
+      },
+    ],
+    relatedLinks: [
+      {
+        label: "How to Choose the Right Size Air Conditioner for a European Apartment",
+        href: "/blog/air-conditioner-size-european-apartment",
+      },
+      {
+        label: "Air Conditioning Installation and Maintenance: European Guide",
+        href: "/blog/air-conditioning-installation-maintenance-europe",
+      },
+    ],
   },
   {
     id: "evercool-slim-split-2-6kw",
@@ -395,6 +468,30 @@ const baseProducts: Product[] = [
     featured: false,
     image: img("evercool-slim-split-2-6kw"),
     imageAlt: "Compact white EverCool slim split air conditioner indoor unit",
+    faqs: [
+      {
+        question: "Does it need professional installation?",
+        answer: "Professional installation is recommended. It is supplied as a matched indoor/outdoor pair.",
+      },
+      {
+        question: "What size room does it suit?",
+        answer: "Smaller rooms up to 25 m² — bedrooms, studies and box rooms. It cools at 2.6 kW and heats at 2.9 kW.",
+      },
+      {
+        question: "How quiet is it?",
+        answer: "It runs at a barely-there 18 dB on its sleep setting.",
+      },
+    ],
+    relatedLinks: [
+      {
+        label: "How to Choose the Right Size Air Conditioner for a European Apartment",
+        href: "/blog/air-conditioner-size-european-apartment",
+      },
+      {
+        label: "Air Conditioning Installation and Maintenance: European Guide",
+        href: "/blog/air-conditioning-installation-maintenance-europe",
+      },
+    ],
   },
 
   // ─────────────── Window AC Units ───────────────
@@ -713,7 +810,7 @@ const HIDDEN_IDS = new Set([
   "kesser-12000-btu-split-set",
 ]);
 
-export const products: Product[] = [...acProducts, ...budgetProducts, ...baseProducts].filter(
+export const products: Product[] = [...acProducts, ...budgetProducts, ...wave2Products, ...baseProducts].filter(
   (p) => !HIDDEN_IDS.has(p.id),
 );
 

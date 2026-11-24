@@ -136,7 +136,7 @@ export const post: BlogPost = {
       label: "Midea Xtreme Save Pro 09",
       href: "/products/midea-xtreme-save-pro-09",
     },
-    { label: "Split Systems", href: "/shop?category=split-systems" },
+    { label: "Split Systems", href: "/shop/split-systems" },
     {
       label: "EU Energy Labels for Air Conditioners Explained",
       href: "/blog/eu-energy-label-air-conditioners-explained",

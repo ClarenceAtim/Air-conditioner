@@ -247,6 +247,20 @@ export const acProducts: Product[] = [
       ["Layout", "Indoor unit + outdoor module on a window bracket"],
     ],
     alt: "Midea PortaSplit Cool 8,000 BTU portable split air conditioner",
+    faqs: [
+      {
+        question: "Does the PortaSplit Cool heat as well as cool?",
+        answer: "No — the PortaSplit Cool 8,000 BTU is cooling only. If you want heating too, the Midea PortaSplit 12,000 BTU cools and heats rooms up to 42 m².",
+      },
+      {
+        question: "Does it need installation?",
+        answer: "No. There is no drilling and no technician needed. Place the indoor unit in the room, set the small outdoor module on the window bracket outside, close the window onto the flat connecting line, and plug it in.",
+      },
+      {
+        question: "What size room does it suit?",
+        answer: "Rooms up to about 28 m². It delivers 2.35 kW (8,000 BTU) of cooling at energy class A++ and drops to 38 dB(A) in its quietest mode.",
+      },
+    ],
     relatedLinks: [
       {
         label: "Midea PortaSplit 12,000 BTU — cools and heats, rooms up to 42 m²",
@@ -277,6 +291,30 @@ export const acProducts: Product[] = [
       ["Noise level", "Indoor unit about 21 dB"],
     ],
     alt: "Mitsubishi Electric MSZ-DW35VF wall split air conditioner",
+    faqs: [
+      {
+        question: "Does the price include installation?",
+        answer: "No — the listed price covers the equipment only; installation by a certified installer is arranged separately.",
+      },
+      {
+        question: "What size room does it suit?",
+        answer: "Rooms up to about 35 m². It delivers 12,000 BTU (about 3.4 kW) of inverter cooling and heating, so it covers a typical living room or large bedroom.",
+      },
+      {
+        question: "How quiet is it?",
+        answer: "The indoor unit runs at about 21 dB — quiet enough for a bedroom. It is wifi ready, so you can control it from your phone.",
+      },
+    ],
+    relatedLinks: [
+      {
+        label: "How to Choose the Right Size Air Conditioner for a European Apartment",
+        href: "/blog/air-conditioner-size-european-apartment",
+      },
+      {
+        label: "Air Conditioning Installation and Maintenance: European Guide",
+        href: "/blog/air-conditioning-installation-maintenance-europe",
+      },
+    ],
   }),
   item({
     id: "samsung-windfree-elite-s2-ar70f12",
@@ -297,6 +335,30 @@ export const acProducts: Product[] = [
       ["Control", "SmartThings wifi"],
     ],
     alt: "Samsung WindFree Elite S2 AR70F12 wall split air conditioner",
+    faqs: [
+      {
+        question: "Does the price include installation?",
+        answer: "No — the listed price covers the equipment only; installation by a certified installer is arranged separately.",
+      },
+      {
+        question: "Does it heat as well as cool?",
+        answer: "Yes — it cools and heats, using R32 gas at energy class A+++.",
+      },
+      {
+        question: "Can I control it from my phone?",
+        answer: "Yes — it is controlled through SmartThings wifi, so you can run it from your phone.",
+      },
+    ],
+    relatedLinks: [
+      {
+        label: "How to Choose the Right Size Air Conditioner for a European Apartment",
+        href: "/blog/air-conditioner-size-european-apartment",
+      },
+      {
+        label: "EU Energy Labels for Air Conditioners Explained",
+        href: "/blog/eu-energy-label-air-conditioners-explained",
+      },
+    ],
   }),
   item({
     id: "daikin-perfera-ftxm35a-rxm35a",
@@ -318,6 +380,30 @@ export const acProducts: Product[] = [
       ["Warranty", "Up to 10 years on parts"],
     ],
     alt: "Daikin Perfera FTXM35A wall split air conditioner and heat pump",
+    faqs: [
+      {
+        question: "Does the price include installation?",
+        answer: "No — the listed price covers the equipment only; installation by a certified installer is arranged separately.",
+      },
+      {
+        question: "What size room does it suit?",
+        answer: "Rooms up to about 40 m². It is a 3.5 kW inverter heat pump, so it cools in summer and heats in winter.",
+      },
+      {
+        question: "What warranty does it come with?",
+        answer: "Daikin offers up to 10 years parts warranty on this model. The indoor unit runs from 19 dB and has Onecta wifi built in, plus a remote.",
+      },
+    ],
+    relatedLinks: [
+      {
+        label: "How to Choose the Right Size Air Conditioner for a European Apartment",
+        href: "/blog/air-conditioner-size-european-apartment",
+      },
+      {
+        label: "EU Energy Labels for Air Conditioners Explained",
+        href: "/blog/eu-energy-label-air-conditioners-explained",
+      },
+    ],
   }),
   item({
     id: "daikin-perfera-sky-air-alpha-ftxm50a-rzag50b",
@@ -338,6 +424,30 @@ export const acProducts: Product[] = [
       ["Commissioning", "By a certified installer"],
     ],
     alt: "Daikin Perfera Sky Air Alpha FTXM50A wall air conditioner",
+    faqs: [
+      {
+        question: "Does it need professional installation?",
+        answer: "Yes — it needs commissioning by a certified installer. The listed price covers the equipment only; installation is arranged separately.",
+      },
+      {
+        question: "What size room is it for?",
+        answer: "It is a 5 kW reversible unit for large rooms — it cools and heats, with 3D airflow and a bi-zone presence detector that directs air where people are.",
+      },
+      {
+        question: "How quiet is it?",
+        answer: "The indoor unit runs from 19 dB, and it has wifi control.",
+      },
+    ],
+    relatedLinks: [
+      {
+        label: "How to Choose the Right Size Air Conditioner for a European Apartment",
+        href: "/blog/air-conditioner-size-european-apartment",
+      },
+      {
+        label: "Air Conditioning Installation and Maintenance: European Guide",
+        href: "/blog/air-conditioning-installation-maintenance-europe",
+      },
+    ],
   }),
   item({
     id: "daikin-perfera-sky-air-alpha-ftxm60a-rzag60b",
@@ -358,6 +468,30 @@ export const acProducts: Product[] = [
       ["Commissioning", "By a certified installer"],
     ],
     alt: "Daikin Perfera Sky Air Alpha FTXM60A wall air conditioner",
+    faqs: [
+      {
+        question: "Does it need professional installation?",
+        answer: "Yes — it needs commissioning by a certified installer. The listed price covers the equipment only; installation is arranged separately.",
+      },
+      {
+        question: "What size room is it for?",
+        answer: "It is a 6 kW reversible unit for large rooms — the biggest Perfera Sky Air Alpha we list. It cools and heats, with 3D airflow and a bi-zone presence detector.",
+      },
+      {
+        question: "How does it differ from the 5 kW model?",
+        answer: "Same features — class A++, wifi, 3D airflow, bi-zone presence detector, from 19 dB — with 6 kW of capacity instead of 5 kW, for larger rooms.",
+      },
+    ],
+    relatedLinks: [
+      {
+        label: "How to Choose the Right Size Air Conditioner for a European Apartment",
+        href: "/blog/air-conditioner-size-european-apartment",
+      },
+      {
+        label: "Air Conditioning Installation and Maintenance: European Guide",
+        href: "/blog/air-conditioning-installation-maintenance-europe",
+      },
+    ],
   }),
   item({
     id: "gree-single-split-pular-12",
@@ -379,6 +513,30 @@ export const acProducts: Product[] = [
       ["Control", "Wifi built in"],
     ],
     alt: "Gree single split wall air conditioner indoor unit",
+    faqs: [
+      {
+        question: "Does the price include installation?",
+        answer: "Yes — the listed price includes installation where we offer it; we confirm availability for your country when we confirm your order.",
+      },
+      {
+        question: "What size room does it suit?",
+        answer: "Rooms up to 28 m². The example model Pular 12 gives 3.2 kW of cooling and 3.4 kW of heating.",
+      },
+      {
+        question: "How quiet is it?",
+        answer: "It runs at 24 dB and has wifi built in, so you can control it from your phone.",
+      },
+    ],
+    relatedLinks: [
+      {
+        label: "How to Choose the Right Size Air Conditioner for a European Apartment",
+        href: "/blog/air-conditioner-size-european-apartment",
+      },
+      {
+        label: "Air Conditioning Installation and Maintenance: European Guide",
+        href: "/blog/air-conditioning-installation-maintenance-europe",
+      },
+    ],
   }),
   item({
     id: "daikin-sensira-2-5kw",
@@ -396,6 +554,30 @@ export const acProducts: Product[] = [
       ["Warranty", "5 years Daikin factory warranty"],
     ],
     alt: "Daikin Sensira 2.5 kW wall split air conditioner",
+    faqs: [
+      {
+        question: "Does the price include installation?",
+        answer: "Yes — the listed price includes installation where we offer it; we confirm availability for your country when we confirm your order.",
+      },
+      {
+        question: "What is the Sensira range?",
+        answer: "The Sensira is the entry range of Daikin air conditioners for one room. It gives smooth airflow and high efficiency from a 2.5 kW inverter.",
+      },
+      {
+        question: "What warranty does it come with?",
+        answer: "Daikin backs it with a 5-year factory warranty.",
+      },
+    ],
+    relatedLinks: [
+      {
+        label: "How to Choose the Right Size Air Conditioner for a European Apartment",
+        href: "/blog/air-conditioner-size-european-apartment",
+      },
+      {
+        label: "Air Conditioning Installation and Maintenance: European Guide",
+        href: "/blog/air-conditioning-installation-maintenance-europe",
+      },
+    ],
   }),
   item({
     id: "daikin-comfora-2-5kw",
@@ -415,6 +597,30 @@ export const acProducts: Product[] = [
       ["Coverage", "One room"],
     ],
     alt: "Daikin Comfora 2.5 kW wall split air conditioner",
+    faqs: [
+      {
+        question: "Does the price include installation?",
+        answer: "Yes — the listed price includes installation where we offer it; we confirm availability for your country when we confirm your order.",
+      },
+      {
+        question: "What is the Comfora range?",
+        answer: "The Comfora is a mid-range Daikin split air conditioner for one room. It is a 2.5 kW inverter with wifi included, efficiency up to A+++ in cooling and R32 gas.",
+      },
+      {
+        question: "Can I control it from my phone?",
+        answer: "Yes — wifi is included, so you can control it from your phone.",
+      },
+    ],
+    relatedLinks: [
+      {
+        label: "How to Choose the Right Size Air Conditioner for a European Apartment",
+        href: "/blog/air-conditioner-size-european-apartment",
+      },
+      {
+        label: "EU Energy Labels for Air Conditioners Explained",
+        href: "/blog/eu-energy-label-air-conditioners-explained",
+      },
+    ],
   }),
   item({
     id: "daikin-perfera-2-5kw",
@@ -436,6 +642,30 @@ export const acProducts: Product[] = [
       ["Warranty", "Up to 10 years on parts"],
     ],
     alt: "Daikin Perfera 2.5 kW wall split air conditioner",
+    faqs: [
+      {
+        question: "Does the price include installation?",
+        answer: "Yes — the listed price includes installation where we offer it; we confirm availability for your country when we confirm your order.",
+      },
+      {
+        question: "What makes the Perfera different from the Sensira and Comfora?",
+        answer: "The Perfera is an upper-mid Daikin split. It reaches class A+++, runs from 19 dB and adds Comfort+ airflow and a motion detector, with wifi app control.",
+      },
+      {
+        question: "What warranty does it come with?",
+        answer: "Daikin offers up to 10 years parts warranty.",
+      },
+    ],
+    relatedLinks: [
+      {
+        label: "How to Choose the Right Size Air Conditioner for a European Apartment",
+        href: "/blog/air-conditioner-size-european-apartment",
+      },
+      {
+        label: "EU Energy Labels for Air Conditioners Explained",
+        href: "/blog/eu-energy-label-air-conditioners-explained",
+      },
+    ],
   }),
   item({
     id: "mitsubishi-electric-single-split",
@@ -453,6 +683,30 @@ export const acProducts: Product[] = [
       ["Highlights", "Reliable, long-lasting, neat design"],
     ],
     alt: "Mitsubishi Electric single split wall air conditioner",
+    faqs: [
+      {
+        question: "Does the price include installation?",
+        answer: "Yes — the listed price includes installation where we offer it; we confirm availability for your country when we confirm your order.",
+      },
+      {
+        question: "How quiet is it?",
+        answer: "The indoor unit runs down to 18 dB — one of the quietest single splits we list.",
+      },
+      {
+        question: "Why Mitsubishi Electric?",
+        answer: "Mitsubishi Electric is a premium Japanese brand, known for being reliable and long-lasting, with a neat design.",
+      },
+    ],
+    relatedLinks: [
+      {
+        label: "How to Choose the Right Size Air Conditioner for a European Apartment",
+        href: "/blog/air-conditioner-size-european-apartment",
+      },
+      {
+        label: "Air Conditioning Installation and Maintenance: European Guide",
+        href: "/blog/air-conditioning-installation-maintenance-europe",
+      },
+    ],
   }),
   item({
     id: "daikin-stylish-2-5kw",
@@ -470,6 +724,30 @@ export const acProducts: Product[] = [
       ["Design", "Stylish indoor unit"],
     ],
     alt: "Daikin Stylish 2.5 kW designer wall air conditioner",
+    faqs: [
+      {
+        question: "Does the price include installation?",
+        answer: "Yes — the listed price includes installation where we offer it; we confirm availability for your country when we confirm your order.",
+      },
+      {
+        question: "Does it heat as well as cool?",
+        answer: "Yes — it is a reversible 2.5 kW inverter, so it cools in summer and heats in winter.",
+      },
+      {
+        question: "What makes it 'Stylish'?",
+        answer: "It is a design-focused Daikin range, with a more stylish indoor unit than the entry ranges.",
+      },
+    ],
+    relatedLinks: [
+      {
+        label: "How to Choose the Right Size Air Conditioner for a European Apartment",
+        href: "/blog/air-conditioner-size-european-apartment",
+      },
+      {
+        label: "EU Energy Labels for Air Conditioners Explained",
+        href: "/blog/eu-energy-label-air-conditioners-explained",
+      },
+    ],
   }),
   item({
     id: "daikin-emura-2-5kw",
@@ -486,6 +764,30 @@ export const acProducts: Product[] = [
       ["Coverage", "One room"],
     ],
     alt: "Daikin Emura 2.5 kW designer wall air conditioner",
+    faqs: [
+      {
+        question: "Does the price include installation?",
+        answer: "Yes — the listed price includes installation where we offer it; we confirm availability for your country when we confirm your order.",
+      },
+      {
+        question: "Does it heat as well as cool?",
+        answer: "Yes — it is a reversible 2.5 kW inverter, so it cools in summer and heats in winter.",
+      },
+      {
+        question: "What is the Emura range?",
+        answer: "The Emura is the top design range of Daikin single-split air conditioners for one room — and the most expensive Daikin single split we list.",
+      },
+    ],
+    relatedLinks: [
+      {
+        label: "How to Choose the Right Size Air Conditioner for a European Apartment",
+        href: "/blog/air-conditioner-size-european-apartment",
+      },
+      {
+        label: "EU Energy Labels for Air Conditioners Explained",
+        href: "/blog/eu-energy-label-air-conditioners-explained",
+      },
+    ],
   }),
 
   // ─────────────── Heat Pumps / Winter Heating ───────────────
@@ -564,6 +866,30 @@ export const acProducts: Product[] = [
       ["Noise level", "Indoor unit 19 to 37 dB"],
     ],
     alt: "Midea Xtreme Save Pro 09 wall split heat pump",
+    faqs: [
+      {
+        question: "Does the price include installation?",
+        answer: "No — the listed price covers the equipment only; installation by a certified installer is arranged separately.",
+      },
+      {
+        question: "How efficient is it for winter heating?",
+        answer: "It heats at 3.2 kW nominal with SCOP 4.6 — about 4.6 kW of heat for every 1 kW of electricity over the heating season. It is a popular low-price winter heating model.",
+      },
+      {
+        question: "Does it cool in summer too?",
+        answer: "Yes — it is a reversible heat pump split, so it cools in summer and heats in winter. The indoor unit runs between 19 and 37 dB.",
+      },
+    ],
+    relatedLinks: [
+      {
+        label: "Air Source Heat Pump Winter Heating in Europe: Costs, Savings and Practical Tips",
+        href: "/blog/air-source-heat-pump-winter-heating-costs-europe",
+      },
+      {
+        label: "EU Energy Labels for Air Conditioners Explained",
+        href: "/blog/eu-energy-label-air-conditioners-explained",
+      },
+    ],
   }),
   item({
     id: "hisense-energy-pro-x-2-5kw",
@@ -583,6 +909,30 @@ export const acProducts: Product[] = [
       ["Energy class", "A+++ heating and cooling"],
     ],
     alt: "Hisense Energy Pro X 2.5 kW wall split heat pump",
+    faqs: [
+      {
+        question: "Does the price include installation?",
+        answer: "No — the listed price covers the equipment only; installation by a certified installer is arranged separately.",
+      },
+      {
+        question: "How efficient is it?",
+        answer: "Very — SCOP 5.6 with class A+++ for both heating and cooling. That is one of the highest heating efficiencies in our range for the price.",
+      },
+      {
+        question: "Does it cool in summer too?",
+        answer: "Yes — it is a reversible heat pump, so it cools in summer and heats in winter.",
+      },
+    ],
+    relatedLinks: [
+      {
+        label: "Air Source Heat Pump Winter Heating in Europe: Costs, Savings and Practical Tips",
+        href: "/blog/air-source-heat-pump-winter-heating-costs-europe",
+      },
+      {
+        label: "EU Energy Labels for Air Conditioners Explained",
+        href: "/blog/eu-energy-label-air-conditioners-explained",
+      },
+    ],
   }),
   item({
     id: "haier-flexis-plus-2-5kw",
@@ -619,6 +969,30 @@ export const acProducts: Product[] = [
       ["Energy class", "A+++ (COP 4.57)"],
     ],
     alt: "Toshiba Shorai Edge RAS-B10G3KVSG-E wall split heat pump",
+    faqs: [
+      {
+        question: "Does the price include installation?",
+        answer: "No — the listed price covers the equipment only; installation by a certified installer is arranged separately.",
+      },
+      {
+        question: "How efficient is it for winter heating?",
+        answer: "Heating efficiency is SCOP 5.1 in class A+++ (COP 4.57), which makes it efficient for winter heating. It heats at 3.2 kW and cools at 2.5 kW.",
+      },
+      {
+        question: "Does it cool in summer too?",
+        answer: "Yes — it is a reversible heat pump, so it cools at 2.5 kW in summer and heats at 3.2 kW in winter.",
+      },
+    ],
+    relatedLinks: [
+      {
+        label: "Air Source Heat Pump Winter Heating in Europe: Costs, Savings and Practical Tips",
+        href: "/blog/air-source-heat-pump-winter-heating-costs-europe",
+      },
+      {
+        label: "EU Energy Labels for Air Conditioners Explained",
+        href: "/blog/eu-energy-label-air-conditioners-explained",
+      },
+    ],
   }),
   item({
     id: "panasonic-etherea-z-2-5kw-cs-z25",
@@ -639,6 +1013,30 @@ export const acProducts: Product[] = [
       ["Air purifying", "Nanoe X"],
     ],
     alt: "Panasonic Etherea Z 2.5 kW wall split heat pump",
+    faqs: [
+      {
+        question: "Does the price include installation?",
+        answer: "No — the listed price covers the equipment only; installation by a certified installer is arranged separately.",
+      },
+      {
+        question: "How efficient is it for winter heating?",
+        answer: "It heats at 3.4 kW with SCOP 5.2 in class A+++. The indoor unit runs from 19 dB.",
+      },
+      {
+        question: "What is Nanoe X?",
+        answer: "Nanoe X is Panasonic's air purifying function, included in this model. It also cools at 2.5 kW in summer.",
+      },
+    ],
+    relatedLinks: [
+      {
+        label: "Air Source Heat Pump Winter Heating in Europe: Costs, Savings and Practical Tips",
+        href: "/blog/air-source-heat-pump-winter-heating-costs-europe",
+      },
+      {
+        label: "EU Energy Labels for Air Conditioners Explained",
+        href: "/blog/eu-energy-label-air-conditioners-explained",
+      },
+    ],
   }),
   item({
     id: "mitsubishi-electric-msz-ap25vgk-muz-ap25vg",
@@ -731,6 +1129,30 @@ export const acProducts: Product[] = [
       ["Noise level", "Very quiet"],
     ],
     alt: "Mitsubishi Electric Kirigamine Style MSZ-LN25VGV wall heat pump",
+    faqs: [
+      {
+        question: "Does the price include installation?",
+        answer: "No — the listed price covers the equipment only; installation by a certified installer is arranged separately.",
+      },
+      {
+        question: "How does it perform in cold weather?",
+        answer: "It is designed for it: heating is 3.2 kW nominal (up to 5.4 kW) with SCOP 5.2, and it stays efficient in cold weather. Cooling efficiency is SEER 10.5.",
+      },
+      {
+        question: "How quiet is it?",
+        answer: "It is a very quiet unit, and a premium design model — the Kirigamine Style is Mitsubishi Electric's design-led heat pump.",
+      },
+    ],
+    relatedLinks: [
+      {
+        label: "Air Source Heat Pump Winter Heating in Europe: Costs, Savings and Practical Tips",
+        href: "/blog/air-source-heat-pump-winter-heating-costs-europe",
+      },
+      {
+        label: "EU Energy Labels for Air Conditioners Explained",
+        href: "/blog/eu-energy-label-air-conditioners-explained",
+      },
+    ],
   }),
   item({
     id: "toshiba-seiya-single-split",

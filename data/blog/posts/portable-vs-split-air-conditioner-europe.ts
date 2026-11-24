@@ -215,8 +215,8 @@ export const post: BlogPost = {
     },
   ],
   relatedLinks: [
-    { label: "Portable Air Conditioners", href: "/shop?category=portable-air-conditioners" },
-    { label: "Split & Wall-Mounted Systems", href: "/shop?category=split-systems" },
+    { label: "Portable Air Conditioners", href: "/shop/portable-air-conditioners" },
+    { label: "Split & Wall-Mounted Systems", href: "/shop/split-systems" },
     { label: "EverCool Inverter Split System 3.5 kW", href: "/products/evercool-inverter-split-3-5kw" },
     { label: "EverCool Multi-Split Dual-Zone System", href: "/products/evercool-multi-split-dual-zone" },
     { label: "Glacier Max 14000 Portable AC", href: "/products/glacier-max-14000-portable-ac" },

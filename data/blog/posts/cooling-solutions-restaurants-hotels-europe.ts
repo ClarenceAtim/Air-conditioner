@@ -232,13 +232,13 @@ export const post: BlogPost = {
     { label: "Shop all cooling systems", href: "/shop" },
     {
       label: "Split & Wall-Mounted Systems",
-      href: "/shop?category=split-systems",
+      href: "/shop/split-systems",
     },
     {
       label: "Portable Air Conditioners",
-      href: "/shop?category=portable-air-conditioners",
+      href: "/shop/portable-air-conditioners",
     },
-    { label: "Smart Thermostats", href: "/shop?category=smart-thermostats" },
+    { label: "Smart Thermostats", href: "/shop/smart-thermostats" },
     {
       label: "Arctic Breeze 9000 Portable AC",
       href: "/products/arctic-breeze-9000-portable-ac",

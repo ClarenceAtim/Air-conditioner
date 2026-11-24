@@ -191,14 +191,14 @@ export const post: BlogPost = {
   relatedLinks: [
     { label: "Shop all cooling systems", href: "/shop" },
     { label: "Contact our team", href: "/contact" },
-    { label: "Smart Thermostats", href: "/shop?category=smart-thermostats" },
+    { label: "Smart Thermostats", href: "/shop/smart-thermostats" },
     {
       label: "Portable Air Conditioners",
-      href: "/shop?category=portable-air-conditioners",
+      href: "/shop/portable-air-conditioners",
     },
     {
       label: "Split & Wall-Mounted Systems",
-      href: "/shop?category=split-systems",
+      href: "/shop/split-systems",
     },
   ],
 };

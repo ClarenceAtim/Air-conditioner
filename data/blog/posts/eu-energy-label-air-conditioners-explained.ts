@@ -131,7 +131,7 @@ export const post: BlogPost = {
       label: "Mitsubishi Electric MSZ-AP25VGK",
       href: "/products/mitsubishi-electric-msz-ap25vgk-muz-ap25vg",
     },
-    { label: "Split Systems", href: "/shop?category=split-systems" },
-    { label: "Heat Pumps", href: "/shop?category=heat-pumps" },
+    { label: "Split Systems", href: "/shop/split-systems" },
+    { label: "Heat Pumps", href: "/shop/heat-pumps" },
   ],
 };

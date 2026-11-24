@@ -472,7 +472,7 @@ export const budgetProducts: Product[] = [
     price: 394,
     includes: "plug-and-play",
     short:
-      "Smart portable air conditioner with 7,000 BTU of cooling for rooms up to 25 m².",
+      "3-in-1 smart portable air conditioner with 7,000 BTU of cooling for rooms up to 25 m² — cools, dehumidifies and ventilates, with app control and a 24-hour timer.",
     full: "The Klarstein Breeze Box Smart 7K is a 3-in-1 portable unit that cools, dehumidifies and ventilates, with 7,000 BTU (2.0 kW) for rooms up to 25 m². It has smart app control and a 24-hour timer.",
     specs: [
       ["Type", "Portable monobloc air conditioner"],
@@ -523,7 +523,7 @@ export const budgetProducts: Product[] = [
     price: 287,
     includes: "plug-and-play",
     short:
-      "Smart portable air conditioner with 7,000 BTU of cooling for rooms up to 25 m².",
+      "App-controlled 7,000 BTU portable air conditioner with energy class A and a distinctive ring-grille front, for rooms up to 25 m².",
     full: "The Klarstein Aero Ring 7K is the smaller model in the Aero Ring line, with 7,000 BTU of cooling for rooms up to 25 m² and energy class A. It is app-controlled and has the same ring-grille front design as the 9K.",
     specs: [
       ["Type", "Portable monobloc air conditioner"],
@@ -1752,7 +1752,7 @@ export const budgetProducts: Product[] = [
     price: 190,
     includes: "plug-and-play",
     short:
-      "A very large air cooler with a 60-litre tank and 1,000 m³/h airflow for rooms up to 80 m². It cools by evaporation, so it suits dry heat and is not an air conditioner.",
+      "A very large white air cooler with a 60-litre tank and 1,000 m³/h airflow for rooms up to 80 m². It cools by evaporation, so it suits dry heat and is not an air conditioner.",
     full: "The Trotec PAE 81 is one of the largest home evaporative coolers, with a 60-litre tank and 1,000 m³/h airflow for rooms up to 80 m². Its two-part body splits down for compact storage, and it offers four speeds, 120° oscillation and a 15-hour timer at 125 W. It works best in dry heat and adds humidity as it cools.",
     specs: [
       ["Type", "Evaporative air cooler"],
@@ -1832,7 +1832,7 @@ export const budgetProducts: Product[] = [
     price: 180,
     includes: "plug-and-play",
     short:
-      "A very large air cooler with a 60-litre tank and 1,000 m³/h airflow for rooms up to 80 m². It cools by evaporation, so it suits dry heat and is not an air conditioner.",
+      "A very large black air cooler with a 60-litre tank and 1,000 m³/h airflow for rooms up to 80 m². It cools by evaporation, so it suits dry heat and is not an air conditioner.",
     full: "The black Trotec PAE 80 shares the PAE 81's 60-litre tank and 1,000 m³/h airflow for rooms up to 80 m². Its two-part body splits down for compact storage, and it offers four speeds, 120° oscillation and a 15-hour timer at 125 W. It works best in dry heat and adds humidity as it cools.",
     specs: [
       ["Type", "Evaporative air cooler"],

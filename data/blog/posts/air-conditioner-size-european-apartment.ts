@@ -141,7 +141,7 @@ export const post: BlogPost = {
     },
     {
       label: "Portable Air Conditioners",
-      href: "/shop?category=portable-air-conditioners",
+      href: "/shop/portable-air-conditioners",
     },
   ],
 };

@@ -242,8 +242,8 @@ export const post: BlogPost = {
     },
   ],
   relatedLinks: [
-    { label: "Split & Wall-Mounted Systems", href: "/shop?category=split-systems" },
-    { label: "Portable Air Conditioners", href: "/shop?category=portable-air-conditioners" },
+    { label: "Split & Wall-Mounted Systems", href: "/shop/split-systems" },
+    { label: "Portable Air Conditioners", href: "/shop/portable-air-conditioners" },
     { label: "EverCool Inverter Split System 3.5 kW", href: "/products/evercool-inverter-split-3-5kw" },
     { label: "Arctic Breeze 9000 Portable AC", href: "/products/arctic-breeze-9000-portable-ac" },
     { label: "Shop all cooling systems", href: "/shop" },

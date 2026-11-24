@@ -94,7 +94,7 @@ export default function HeatingPage() {
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/shop?category=heat-pumps"
+              href="/shop/heat-pumps"
               className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white shadow hover:bg-brand-700"
             >
               Browse all heat pumps

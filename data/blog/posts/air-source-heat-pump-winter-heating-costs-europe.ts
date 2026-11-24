@@ -135,8 +135,8 @@ export const post: BlogPost = {
       label: "Olimpia Splendid Unico Heat Pump",
       href: "/products/olimpia-splendid-unico-heat-pump",
     },
-    { label: "Heat Pumps", href: "/shop?category=heat-pumps" },
-    { label: "Split Systems", href: "/shop?category=split-systems" },
+    { label: "Heat Pumps", href: "/shop/heat-pumps" },
+    { label: "Split Systems", href: "/shop/split-systems" },
     {
       label: "EU Energy Labels for Air Conditioners Explained",
       href: "/blog/eu-energy-label-air-conditioners-explained",

@@ -18,6 +18,7 @@ import { post as heatPumpWinter } from "@/data/blog/posts/air-source-heat-pump-w
 import { post as runningCosts } from "@/data/blog/posts/air-conditioner-running-costs-europe";
 import { post as portasplitExplained } from "@/data/blog/posts/midea-portasplit-explained";
 import { post as quietNoiseGuide } from "@/data/blog/posts/quiet-air-conditioner-noise-levels-guide-europe";
+import { post as r32VsR290 } from "@/data/blog/posts/r32-vs-r290-refrigerant-guide-europe";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -36,6 +37,7 @@ export const blogPosts: BlogPost[] = [
   runningCosts,
   portasplitExplained,
   quietNoiseGuide,
+  r32VsR290,
 ];
 
 /** All posts, newest first. */

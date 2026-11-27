@@ -20,6 +20,7 @@ import { post as portasplitExplained } from "@/data/blog/posts/midea-portasplit-
 import { post as quietNoiseGuide } from "@/data/blog/posts/quiet-air-conditioner-noise-levels-guide-europe";
 import { post as r32VsR290 } from "@/data/blog/posts/r32-vs-r290-refrigerant-guide-europe";
 import { post as multiSplitGuide } from "@/data/blog/posts/multi-split-air-conditioner-guide-europe";
+import { post as dehumidifierVsDryMode } from "@/data/blog/posts/dehumidifier-vs-air-conditioner-dry-mode-europe";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -40,6 +41,7 @@ export const blogPosts: BlogPost[] = [
   quietNoiseGuide,
   r32VsR290,
   multiSplitGuide,
+  dehumidifierVsDryMode,
 ];
 
 /** All posts, newest first. */

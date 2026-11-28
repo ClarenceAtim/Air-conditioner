@@ -24,14 +24,17 @@ export interface Order {
   paymentOther?: string;
 }
 
-/** Compute subtotal, VAT and grand total from the line items. */
+/**
+ * Product prices are VAT-inclusive final prices. The VAT figure is the
+ * included VAT portion only; it is never added on top of the item total.
+ */
 export function computeTotals(items: CheckoutItem[]): OrderTotals {
   const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
-  const vat = subtotal * site.vatRate;
+  const vat = subtotal - subtotal / (1 + site.vatRate);
   return {
     subtotal,
     vat,
-    total: subtotal + vat,
+    total: subtotal,
     itemCount: items.reduce((sum, i) => sum + i.quantity, 0),
   };
 }

@@ -95,16 +95,16 @@ function totalsBlock(order: Order): string {
   const { subtotal, vat, total } = order.totals;
   return `
     <table style="width:100%;margin-top:8px;font-size:14px;">
-      <tr><td style="padding:4px 12px;color:#64748b;">Subtotal</td><td style="padding:4px 12px;text-align:right;color:#0f172a;">${formatPrice(
+      <tr><td style="padding:4px 12px;color:#64748b;">Items total (incl. VAT)</td><td style="padding:4px 12px;text-align:right;color:#0f172a;">${formatPrice(
         subtotal
       )}</td></tr>
-      <tr><td style="padding:4px 12px;color:#64748b;">VAT (${Math.round(
+      <tr><td style="padding:4px 12px;color:#64748b;">VAT included (${Math.round(
         site.vatRate * 100
       )}%)</td><td style="padding:4px 12px;text-align:right;color:#0f172a;">${formatPrice(
     vat
   )}</td></tr>
-      <tr><td style="padding:4px 12px;color:#64748b;">Shipping</td><td style="padding:4px 12px;text-align:right;color:#64748b;">Confirmed before payment</td></tr>
-      <tr><td style="padding:10px 12px;font-weight:700;color:#0f172a;border-top:2px solid #e2e8f0;">Total (before shipping)</td><td style="padding:10px 12px;text-align:right;font-weight:800;color:#0f172a;border-top:2px solid #e2e8f0;">${formatPrice(
+      <tr><td style="padding:4px 12px;color:#64748b;">Shipping</td><td style="padding:4px 12px;text-align:right;color:#64748b;">Free within EU; outside EU confirmed before payment</td></tr>
+      <tr><td style="padding:10px 12px;font-weight:700;color:#0f172a;border-top:2px solid #e2e8f0;">Total</td><td style="padding:10px 12px;text-align:right;font-weight:800;color:#0f172a;border-top:2px solid #e2e8f0;">${formatPrice(
         total
       )}</td></tr>
     </table>`;

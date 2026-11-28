@@ -29,8 +29,9 @@ interface SendArgs {
 }
 
 async function sendEmail({ to, subject, html, replyTo }: SendArgs): Promise<void> {
-  // Prefer Gmail SMTP when it is configured; otherwise fall back to Resend below.
-  if (gmailConfigured()) {
+  // Prefer Resend when it is configured so mail sends from the store domain;
+  // otherwise fall back to Gmail SMTP.
+  if (gmailConfigured() && !process.env.RESEND_API_KEY) {
     await sendViaGmail({ to, subject, html, replyTo });
     return;
   }

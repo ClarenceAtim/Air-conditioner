@@ -3584,4 +3584,27 @@ export const wave3Products: Product[] = [
     ],
     alt: "tado Wired Smart Thermostat X 2nd generation, white round thermostat with LED display",
   }),
+  item({
+    id: "panasonic-aquarea-tcap-12kw",
+    name: "Panasonic Aquarea T-CAP 12 kW",
+    category: "heat-pumps",
+    price: 8515,
+    includes: "equipment",
+    short:
+      "Panasonic 12.1 kW Aquarea T-CAP split air-to-water heat pump with COP 4.84, R32 and a compact wall-mounted hydro module.",
+    full: "The Panasonic Aquarea T-CAP 12 kW (KIT-WXC12K9E8) is a split air-to-water heat pump for underfloor heating and domestic hot water with a separate tank. It keeps its full heating capacity in cold weather, works down to −28 °C and supplies flow temperatures up to 65 °C. The wall-mounted hydro module is only 892 mm high, so it suits low basement ceilings.",
+    specs: [
+      ["Heating capacity", "12.1 kW (A7/W35)"],
+      ["COP", "4.84 (A7/W35)"],
+      ["SCOP", "4.58 (average climate, W35)"],
+      ["Refrigerant", "R32"],
+      ["Flow temperature", "up to 65 °C"],
+      ["Operating range", "Heating to −28 °C"],
+      ["Cooling capacity", "10.7 kW"],
+      ["Indoor unit", "Wall-mounted hydro module, 892 mm high"],
+      ["Sound power", "65 dB(A)"],
+      ["Model", "KIT-WXC12K9E8"],
+    ],
+    alt: "Panasonic Aquarea T-CAP 12 kW split air-to-water heat pump outdoor unit",
+  }),
 ];

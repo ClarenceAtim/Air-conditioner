@@ -92,7 +92,7 @@ export default function ProductActions({ product }: { product: Product }) {
       </button>
 
       <p className="text-center text-xs text-muted">
-        Secure checkout · Free EU shipping · We confirm within 24 hours. Prefer
+        Secure checkout · Free EU shipping · No payment taken until we confirm your order. Prefer
         to bundle items?{" "}
         <Link href="/cart" className="font-medium text-brand-600 hover:underline">
           Use the cart

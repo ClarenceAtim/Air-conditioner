@@ -468,30 +468,29 @@ export default function CheckoutForm() {
           <dl className="mt-4 space-y-2 border-t border-line pt-4 text-sm">
             <div className="flex justify-between">
               <dt className="text-muted">
-                Subtotal ({itemCount} item{itemCount === 1 ? "" : "s"})
+                Items total ({itemCount} item{itemCount === 1 ? "" : "s"})
               </dt>
               <dd className="font-medium text-ink">{formatPrice(subtotal)}</dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-muted">VAT ({Math.round(site.vatRate * 100)}%)</dt>
+              <dt className="text-muted">VAT included ({Math.round(site.vatRate * 100)}%)</dt>
               <dd className="font-medium text-ink">{formatPrice(vat)}</dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-muted">Shipping</dt>
               <dd className="text-right font-medium text-ink">
-                Confirmed before you pay
+                Free in the EU; outside EU confirmed before you pay
               </dd>
             </div>
             <div className="flex justify-between border-t border-line pt-2 text-base">
-              <dt className="font-bold text-ink">Total (before shipping)</dt>
+              <dt className="font-bold text-ink">Total</dt>
               <dd className="font-extrabold text-ink">{formatPrice(total)}</dd>
             </div>
           </dl>
 
           <p className="mt-3 text-xs leading-5 text-muted">
-            VAT is shown at {Math.round(site.vatRate * 100)}%. For orders outside
-            the EU and UK we adjust it when we confirm your order. Shipping
-            depends on your country and is confirmed before you pay.
+            Prices include VAT. Shipping is free within the EU; for orders
+            outside the EU, shipping is confirmed before you pay.
           </p>
 
           <button

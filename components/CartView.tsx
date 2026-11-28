@@ -139,19 +139,19 @@ export default function CartView() {
           <dl className="mt-4 space-y-3 text-sm">
             <div className="flex justify-between">
               <dt className="text-muted">
-                Subtotal ({itemCount} item{itemCount === 1 ? "" : "s"})
+                Items total ({itemCount} item{itemCount === 1 ? "" : "s"})
               </dt>
               <dd className="font-medium text-ink">{formatPrice(subtotal)}</dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-muted">
-                VAT ({Math.round(site.vatRate * 100)}%)
+                VAT included ({Math.round(site.vatRate * 100)}%)
               </dt>
               <dd className="font-medium text-ink">{formatPrice(vat)}</dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-muted">Shipping</dt>
-              <dd className="font-medium text-green-600">Free</dd>
+              <dd className="font-medium text-green-600">Free in the EU</dd>
             </div>
             <div className="flex justify-between border-t border-line pt-3 text-base">
               <dt className="font-bold text-ink">Total</dt>

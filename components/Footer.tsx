@@ -68,6 +68,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/returns" className="text-muted hover:text-brand-600">
+                  Returns &amp; Warranty
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className="text-muted hover:text-brand-600">
                   Contact
                 </Link>
@@ -99,8 +104,16 @@ export default function Footer() {
                   Free EU Shipping
                 </Link>
               </li>
-              <li>2-Year Warranty</li>
-              <li>30-Day Returns</li>
+              <li>
+                <Link href="/returns" className="text-muted hover:text-brand-600">
+                  2-Year Warranty
+                </Link>
+              </li>
+              <li>
+                <Link href="/returns" className="text-muted hover:text-brand-600">
+                  30-Day Returns
+                </Link>
+              </li>
               <li>Secure Payment</li>
             </ul>
             <p className="mt-4 text-sm text-muted">

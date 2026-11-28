@@ -45,13 +45,18 @@ export default function ProductCard({ product }: { product: Product }) {
           {product.shortDescription}
         </p>
 
-        <div className="mt-2">
-          <StarRating rating={product.rating} reviews={product.reviews} />
-        </div>
+        {product.reviews > 0 && (
+          <div className="mt-2">
+            <StarRating rating={product.rating} reviews={product.reviews} />
+          </div>
+        )}
 
         <div className="mt-4 flex items-center justify-between border-t border-line pt-4">
-          <span className="text-lg font-bold text-ink">
-            {formatPrice(product.price)}
+          <span>
+            <span className="block text-lg font-bold text-ink">
+              {formatPrice(product.price)}
+            </span>
+            <span className="block text-xs text-muted">incl. VAT · Free EU shipping</span>
           </span>
           <Link
             href={`/products/${product.id}`}

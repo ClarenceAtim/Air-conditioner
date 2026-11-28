@@ -48,7 +48,7 @@ export default function CheckoutForm() {
     useCart();
 
   const [values, setValues] = useState<CustomerDetails>(EMPTY);
-  const [paymentMethods, setPaymentMethods] = useState<PaymentMethodId[]>([]);
+  const [paymentMethods, setPaymentMethods] = useState<PaymentMethodId[]>(["bank-transfer"]);
   const [paymentOther, setPaymentOther] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
@@ -513,7 +513,7 @@ export default function CheckoutForm() {
 
           <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-muted">
             <LockIcon className="h-3.5 w-3.5" />
-            Your details are sent securely. We confirm within 24 hours.
+            No payment is taken now. We confirm stock and total by email before you pay.
           </p>
 
           <Link

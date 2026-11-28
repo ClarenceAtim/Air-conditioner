@@ -21,6 +21,7 @@ import { post as quietNoiseGuide } from "@/data/blog/posts/quiet-air-conditioner
 import { post as r32VsR290 } from "@/data/blog/posts/r32-vs-r290-refrigerant-guide-europe";
 import { post as multiSplitGuide } from "@/data/blog/posts/multi-split-air-conditioner-guide-europe";
 import { post as dehumidifierVsDryMode } from "@/data/blog/posts/dehumidifier-vs-air-conditioner-dry-mode-europe";
+import { post as atticTopFloor } from "@/data/blog/posts/air-conditioner-for-attic-loft-top-floor-europe";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -42,6 +43,7 @@ export const blogPosts: BlogPost[] = [
   r32VsR290,
   multiSplitGuide,
   dehumidifierVsDryMode,
+  atticTopFloor,
 ];
 
 /** All posts, newest first. */

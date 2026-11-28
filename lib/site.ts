@@ -8,12 +8,12 @@ export const site = {
   tagline: "Air Conditioners and Heat Pumps, Shipped Worldwide.",
   description:
     "Buy portable air conditioners, split systems, heat pumps and multi-split systems from Daikin, Mitsubishi Electric, Toshiba, Panasonic, Samsung, Midea and more. Shipped worldwide.",
-  email: "eurocoolingstore@gmail.com",
+  email: "sales@eurocooling.store",
   /**
    * Inbox that receives new order notifications. Overridable at runtime with
    * ORDER_NOTIFICATION_EMAIL so it can be changed without a redeploy.
    */
-  orderEmail: "eurocoolingstore@gmail.com",
+  orderEmail: "sales@eurocooling.store",
   phone: "+1 917-323-1461",
   whatsapp: "https://wa.me/19173231461",
   domain: "eurocooling.store",

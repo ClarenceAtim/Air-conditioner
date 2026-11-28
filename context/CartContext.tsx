@@ -140,13 +140,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
       (sum, i) => sum + i.price * i.quantity,
       0
     );
-    const vat = subtotal * site.vatRate;
+    // Product prices already include VAT; show the included portion only.
+    const vat = subtotal - subtotal / (1 + site.vatRate);
     return {
       items: state.items,
       itemCount: state.items.reduce((sum, i) => sum + i.quantity, 0),
       subtotal,
       vat,
-      total: subtotal + vat,
+      total: subtotal,
       hydrated: state.hydrated,
       addToCart: (product, quantity = 1) =>
         dispatch({ type: "ADD", product, quantity }),

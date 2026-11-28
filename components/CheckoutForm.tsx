@@ -15,7 +15,6 @@ import {
 import {
   PAYMENT_METHODS,
   validatePaymentMethods,
-  validatePaymentOther,
   type FormErrors,
   type PaymentMethodId,
 } from "@/lib/payment";
@@ -49,7 +48,6 @@ export default function CheckoutForm() {
 
   const [values, setValues] = useState<CustomerDetails>(EMPTY);
   const [paymentMethods, setPaymentMethods] = useState<PaymentMethodId[]>(["bank-transfer"]);
-  const [paymentOther, setPaymentOther] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -92,12 +90,10 @@ export default function CheckoutForm() {
     const found: FormErrors = validateCheckout(values);
     const paymentError = validatePaymentMethods(paymentMethods);
     if (paymentError) found.paymentMethods = paymentError;
-    const otherError = validatePaymentOther(paymentMethods, paymentOther.trim());
-    if (otherError) found.paymentOther = otherError;
     setErrors(found);
     if (Object.keys(found).length > 0) {
       // Focus the first invalid field for accessibility.
-      const first = REQUIRED_FIELDS.find((f) => found[f]) ?? (found.paymentOther && !found.paymentMethods ? "payment-other" : "payment-methods");
+      const first = REQUIRED_FIELDS.find((f) => found[f]) ?? "payment-methods";
       document.getElementById(first)?.focus();
       setFormError("Please complete the highlighted fields before placing your order.");
       return;
@@ -111,7 +107,7 @@ export default function CheckoutForm() {
         body: JSON.stringify({
           ...values,
           paymentMethods,
-          paymentOther: paymentOther.trim(),
+          paymentOther: "",
           website, // honeypot
           formStartedAt: formStartedAt.current,
           items: items.map((i) => ({ id: i.id, quantity: i.quantity })),
@@ -382,41 +378,6 @@ export default function CheckoutForm() {
               );
             })}
           </div>
-
-          {paymentMethods.includes("other") && (
-            <div className="mt-4">
-              <label
-                htmlFor="payment-other"
-                className="mb-1.5 block text-sm font-medium text-ink"
-              >
-                Which payment method would you like to use?{" "}
-                <span className="text-red-600">*</span>
-              </label>
-              <input
-                id="payment-other"
-                type="text"
-                maxLength={100}
-                value={paymentOther}
-                onChange={(e) => {
-                  setPaymentOther(e.target.value);
-                  if (errors.paymentOther) {
-                    setErrors((er) => ({ ...er, paymentOther: undefined }));
-                  }
-                }}
-                placeholder="e.g. Apple Pay, Klarna, Sofort, Przelewy24, Bizum"
-                aria-invalid={!!errors.paymentOther}
-                className="w-full rounded-lg border border-line bg-surface-2 px-4 py-2.5 text-ink outline-none focus:border-brand-500"
-              />
-              <p className="mt-1 text-xs text-muted">
-                We will tell you whether we can accept it and send the details.
-              </p>
-              {errors.paymentOther && (
-                <p className="mt-1 text-sm text-red-600" role="alert">
-                  {errors.paymentOther}
-                </p>
-              )}
-            </div>
-          )}
 
           {errors.paymentMethods && (
             <p

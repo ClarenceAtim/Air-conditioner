@@ -143,7 +143,9 @@ export default async function ProductPage({
           </h1>
 
           <div className="mt-3 flex items-center gap-3">
-            <StarRating rating={product.rating} reviews={product.reviews} />
+            {product.reviews > 0 && (
+              <StarRating rating={product.rating} reviews={product.reviews} />
+            )}
             <span
               className={`inline-flex items-center gap-1 text-sm font-medium ${
                 product.inStock ? "text-green-600" : "text-red-600"
@@ -164,6 +166,11 @@ export default async function ProductPage({
             <span className="ml-2 text-sm font-normal text-muted">
               incl. VAT
             </span>
+          </p>
+
+          <p className="mt-2 text-sm font-medium text-green-700">
+            Free EU shipping · No extra EU import tax · EU delivery usually
+            2–5 working days after payment
           </p>
 
           <p className="mt-5 leading-7 text-muted">{product.shortDescription}</p>

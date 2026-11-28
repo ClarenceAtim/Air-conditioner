@@ -17,18 +17,6 @@ export const PAYMENT_METHODS = [
     hint: "Across Europe and worldwide",
   },
   {
-    id: "paypal",
-    label: "PayPal",
-    short: "PayPal",
-    hint: "Pay from your PayPal balance or linked card",
-  },
-  {
-    id: "card",
-    label: "Credit or debit card",
-    short: "Card",
-    hint: "Visa or Mastercard through a secure payment link",
-  },
-  {
     id: "revolut",
     label: "Revolut",
     short: "Revolut",
@@ -39,24 +27,6 @@ export const PAYMENT_METHODS = [
     label: "Wise",
     short: "Wise",
     hint: "Low-cost international transfer",
-  },
-  {
-    id: "ideal",
-    label: "iDEAL",
-    short: "iDEAL",
-    hint: "Netherlands",
-  },
-  {
-    id: "bancontact",
-    label: "Bancontact",
-    short: "Bancontact",
-    hint: "Belgium",
-  },
-  {
-    id: "other",
-    label: "Other (tell us which)",
-    short: "Other",
-    hint: "Use a different method? Type it in the box that opens",
   },
 ] as const;
 
@@ -108,7 +78,7 @@ export function validatePaymentOther(
     : undefined;
 }
 
-/** "Bank transfer, PayPal" (short) or "Bank transfer (SEPA / IBAN), PayPal" (full). */
+/** "Bank transfer, Revolut" (short) or full labels. */
 export function describePayment(
   ids: readonly string[],
   short = false,

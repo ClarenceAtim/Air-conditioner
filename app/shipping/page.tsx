@@ -85,11 +85,11 @@ export default function ShippingPage() {
           How ordering works
         </h2>
         <p className="mt-4 leading-7 text-muted">
-          Add items to your cart and tap “Complete Order by Email”, or use “Buy
-          Now via Email” on any product. Your email app opens with the order
-          details pre-filled — just add your delivery address and send. We reply
-          within 24 hours to confirm your order, confirm delivery time and
-          shipping cost for your country, and share secure payment instructions.
+          Add items to your cart and place your order at checkout. No payment
+          is taken on the website. We reply within 24 hours to confirm stock,
+          delivery time and your final total, then send payment instructions
+          for bank transfer, Revolut or Wise. EU shipping is free; shipping
+          outside the EU is confirmed before you pay.
         </p>
         <p className="mt-4 leading-7 text-muted">
           Questions before you order? Email us at{" "}

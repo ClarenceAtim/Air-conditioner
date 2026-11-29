@@ -253,6 +253,18 @@ export default async function BlogPostPage({
             <ArrowRightIcon className="h-5 w-5" />
           </Link>
           <Link
+            href="/products/midea-portasplit-12000-btu"
+            className="inline-flex items-center gap-2 rounded-xl border border-white/60 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/10"
+          >
+            Midea PortaSplit — no drilling
+          </Link>
+          <Link
+            href="/shop/portable-air-conditioners"
+            className="inline-flex items-center gap-2 rounded-xl border border-white/60 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/10"
+          >
+            Portable air conditioners
+          </Link>
+          <Link
             href="/contact"
             className="inline-flex items-center gap-2 rounded-xl border border-white/60 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/10"
           >

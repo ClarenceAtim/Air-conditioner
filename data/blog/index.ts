@@ -22,6 +22,7 @@ import { post as r32VsR290 } from "@/data/blog/posts/r32-vs-r290-refrigerant-gui
 import { post as multiSplitGuide } from "@/data/blog/posts/multi-split-air-conditioner-guide-europe";
 import { post as dehumidifierVsDryMode } from "@/data/blog/posts/dehumidifier-vs-air-conditioner-dry-mode-europe";
 import { post as atticTopFloor } from "@/data/blog/posts/air-conditioner-for-attic-loft-top-floor-europe";
+import { post as portasplitVsPortableCosts } from "@/data/blog/posts/midea-portasplit-vs-portable-air-conditioner-running-costs-noise-europe";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -44,6 +45,7 @@ export const blogPosts: BlogPost[] = [
   multiSplitGuide,
   dehumidifierVsDryMode,
   atticTopFloor,
+  portasplitVsPortableCosts,
 ];
 
 /** All posts, newest first. */

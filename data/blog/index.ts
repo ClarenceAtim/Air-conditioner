@@ -24,6 +24,7 @@ import { post as dehumidifierVsDryMode } from "@/data/blog/posts/dehumidifier-vs
 import { post as atticTopFloor } from "@/data/blog/posts/air-conditioner-for-attic-loft-top-floor-europe";
 import { post as portasplitVsPortableCosts } from "@/data/blog/posts/midea-portasplit-vs-portable-air-conditioner-running-costs-noise-europe";
 import { post as rentalNoDrilling } from "@/data/blog/posts/best-air-conditioner-rental-apartment-no-drilling-europe";
+import { post as portableRunningCosts } from "@/data/blog/posts/portable-air-conditioner-running-costs-europe";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -48,6 +49,7 @@ export const blogPosts: BlogPost[] = [
   atticTopFloor,
   portasplitVsPortableCosts,
   rentalNoDrilling,
+  portableRunningCosts,
 ];
 
 /** All posts, newest first. */

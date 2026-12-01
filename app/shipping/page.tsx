@@ -88,7 +88,7 @@ export default function ShippingPage() {
           Add items to your cart and place your order at checkout. No payment
           is taken on the website. We reply within 24 hours to confirm stock,
           delivery time and your final total, then send payment instructions
-          for bank transfer, Revolut or Wise. EU shipping is free; shipping
+          for bank transfer, Revolut, Wise or PayPal. EU shipping is free; shipping
           outside the EU is confirmed before you pay.
         </p>
         <p className="mt-4 leading-7 text-muted">

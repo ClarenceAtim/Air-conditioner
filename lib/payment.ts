@@ -28,6 +28,12 @@ export const PAYMENT_METHODS = [
     short: "Wise",
     hint: "Low-cost international transfer",
   },
+  {
+    id: "paypal",
+    label: "PayPal",
+    short: "PayPal",
+    hint: "PayPal payment details sent with your invoice",
+  },
 ] as const;
 
 export type PaymentMethodId = (typeof PAYMENT_METHODS)[number]["id"];

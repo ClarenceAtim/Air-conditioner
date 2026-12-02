@@ -25,6 +25,7 @@ import { post as atticTopFloor } from "@/data/blog/posts/air-conditioner-for-att
 import { post as portasplitVsPortableCosts } from "@/data/blog/posts/midea-portasplit-vs-portable-air-conditioner-running-costs-noise-europe";
 import { post as rentalNoDrilling } from "@/data/blog/posts/best-air-conditioner-rental-apartment-no-drilling-europe";
 import { post as portableRunningCosts } from "@/data/blog/posts/portable-air-conditioner-running-costs-europe";
+import { post as portasplitSizeGuide } from "@/data/blog/posts/midea-portasplit-8000-vs-12000-btu-which-size-europe";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -50,6 +51,7 @@ export const blogPosts: BlogPost[] = [
   portasplitVsPortableCosts,
   rentalNoDrilling,
   portableRunningCosts,
+  portasplitSizeGuide,
 ];
 
 /** All posts, newest first. */

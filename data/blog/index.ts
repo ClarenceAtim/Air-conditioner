@@ -26,6 +26,7 @@ import { post as portasplitVsPortableCosts } from "@/data/blog/posts/midea-porta
 import { post as rentalNoDrilling } from "@/data/blog/posts/best-air-conditioner-rental-apartment-no-drilling-europe";
 import { post as portableRunningCosts } from "@/data/blog/posts/portable-air-conditioner-running-costs-europe";
 import { post as portasplitSizeGuide } from "@/data/blog/posts/midea-portasplit-8000-vs-12000-btu-which-size-europe";
+import { post as quietBedroomsGuide } from "@/data/blog/posts/best-quiet-air-conditioners-bedrooms-europe";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -52,6 +53,7 @@ export const blogPosts: BlogPost[] = [
   rentalNoDrilling,
   portableRunningCosts,
   portasplitSizeGuide,
+  quietBedroomsGuide,
 ];
 
 /** All posts, newest first. */

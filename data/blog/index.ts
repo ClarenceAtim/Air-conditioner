@@ -29,6 +29,7 @@ import { post as portasplitSizeGuide } from "@/data/blog/posts/midea-portasplit-
 import { post as quietBedroomsGuide } from "@/data/blog/posts/best-quiet-air-conditioners-bedrooms-europe";
 import { post as daikinPerferaVsComfora } from "@/data/blog/posts/daikin-perfera-vs-comfora-which-split-system-europe";
 import { post as heatPumpVsGasBoiler2026 } from "@/data/blog/posts/air-source-heat-pump-running-costs-vs-gas-boiler-europe-2026";
+import { post as windowKitGuide } from "@/data/blog/posts/portable-air-conditioner-window-kit-guide-europe";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -58,6 +59,7 @@ export const blogPosts: BlogPost[] = [
   quietBedroomsGuide,
   daikinPerferaVsComfora,
   heatPumpVsGasBoiler2026,
+  windowKitGuide,
 ];
 
 /** All posts, newest first. */

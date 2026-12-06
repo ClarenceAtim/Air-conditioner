@@ -18,6 +18,17 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async headers() {
+    return [
+      {
+        // Product photos keep their file names; cache them for a year so the
+        // CDN serves repeat views instead of refetching from the origin
+        // (Fast Origin Transfer). Rename a file if its photo is replaced.
+        source: "/products/:path*.(jpg|jpeg|png|webp|avif)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

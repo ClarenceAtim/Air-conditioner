@@ -31,6 +31,7 @@ import { post as daikinPerferaVsComfora } from "@/data/blog/posts/daikin-perfera
 import { post as heatPumpVsGasBoiler2026 } from "@/data/blog/posts/air-source-heat-pump-running-costs-vs-gas-boiler-europe-2026";
 import { post as windowKitGuide } from "@/data/blog/posts/portable-air-conditioner-window-kit-guide-europe";
 import { post as multiSplit23Rooms } from "@/data/blog/posts/best-multi-split-air-conditioners-2-3-rooms-europe";
+import { post as homeOfficeCooling } from "@/data/blog/posts/air-conditioner-home-office-cooling-europe";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -62,6 +63,7 @@ export const blogPosts: BlogPost[] = [
   heatPumpVsGasBoiler2026,
   windowKitGuide,
   multiSplit23Rooms,
+  homeOfficeCooling,
 ];
 
 /** All posts, newest first. */

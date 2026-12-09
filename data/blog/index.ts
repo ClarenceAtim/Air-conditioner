@@ -32,6 +32,7 @@ import { post as heatPumpVsGasBoiler2026 } from "@/data/blog/posts/air-source-he
 import { post as windowKitGuide } from "@/data/blog/posts/portable-air-conditioner-window-kit-guide-europe";
 import { post as multiSplit23Rooms } from "@/data/blog/posts/best-multi-split-air-conditioners-2-3-rooms-europe";
 import { post as homeOfficeCooling } from "@/data/blog/posts/air-conditioner-home-office-cooling-europe";
+import { post as heatingModeWinter } from "@/data/blog/posts/air-conditioner-heating-mode-winter-europe";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -64,6 +65,7 @@ export const blogPosts: BlogPost[] = [
   windowKitGuide,
   multiSplit23Rooms,
   homeOfficeCooling,
+  heatingModeWinter,
 ];
 
 /** All posts, newest first. */

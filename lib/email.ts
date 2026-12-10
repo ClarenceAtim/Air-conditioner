@@ -309,3 +309,52 @@ export async function sendContactEmail(input: {
     ),
   });
 }
+/**
+ * Product review submitted from a product page. The review is emailed to the
+ * store inbox for verification — it is NOT published automatically.
+ */
+export async function sendReviewEmail(input: {
+  name: string;
+  email: string;
+  productName: string;
+  productId: string;
+  rating: number;
+  orderNumber?: string;
+  review: string;
+}): Promise<void> {
+  const stars = "★".repeat(input.rating) + "☆".repeat(5 - input.rating);
+  await sendEmail({
+    to: storeInbox(),
+    subject: `New review for ${input.productName} — ${input.rating}/5 from ${input.name}`,
+    replyTo: input.email,
+    html: shell(
+      "New product review",
+      `
+        <h1 style="margin:0 0 12px;font-size:20px;color:#0f172a;">New review — held for verification</h1>
+        <table style="width:100%;font-size:14px;margin-bottom:16px;">
+          <tr><td style="padding:4px 0;color:#64748b;width:120px;">Product</td><td style="padding:4px 0;color:#0f172a;font-weight:600;">${esc(
+            input.productName
+          )} (${esc(input.productId)})</td></tr>
+          <tr><td style="padding:4px 0;color:#64748b;">Rating</td><td style="padding:4px 0;color:#0f172a;font-weight:600;">${stars} (${input.rating}/5)</td></tr>
+          <tr><td style="padding:4px 0;color:#64748b;">Name</td><td style="padding:4px 0;color:#0f172a;font-weight:600;">${esc(
+            input.name
+          )}</td></tr>
+          <tr><td style="padding:4px 0;color:#64748b;">Email</td><td style="padding:4px 0;color:#0f172a;font-weight:600;">${esc(
+            input.email
+          )}</td></tr>
+          ${
+            input.orderNumber
+              ? `<tr><td style="padding:4px 0;color:#64748b;">Order</td><td style="padding:4px 0;color:#0f172a;font-weight:600;">${esc(
+                  input.orderNumber
+                )}</td></tr>`
+              : ""
+          }
+        </table>
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;color:#0f172a;font-size:14px;line-height:1.6;white-space:pre-wrap;">${esc(
+          input.review
+        )}</div>
+        <p style="margin:16px 0 0;font-size:13px;color:#64748b;">This review is NOT published yet. Check the buyer and order first, then add it to the product data if verified.</p>
+      `
+    ),
+  });
+}

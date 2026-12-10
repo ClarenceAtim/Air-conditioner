@@ -121,6 +121,21 @@ export function productSchema(product: Product, categoryName: string) {
             worstRating: "1",
           }
         : undefined,
+    review:
+      product.reviewList && product.reviewList.length > 0
+        ? product.reviewList.map((r) => ({
+            "@type": "Review",
+            author: { "@type": "Person", name: r.name },
+            datePublished: r.date,
+            reviewRating: {
+              "@type": "Rating",
+              ratingValue: String(r.rating),
+              bestRating: "5",
+              worstRating: "1",
+            },
+            reviewBody: r.text,
+          }))
+        : undefined,
   };
 }
 

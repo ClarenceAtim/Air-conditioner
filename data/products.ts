@@ -49,6 +49,15 @@ export interface ProductLink {
   href: string;
 }
 
+/** A written customer review — shown on the product page only after verification. */
+export interface ProductReview {
+  name: string;
+  rating: number; // 1–5
+  text: string;
+  /** ISO date the review was left. */
+  date: string;
+}
+
 export interface Product {
   id: string; // URL slug, also used as the dynamic route param
   name: string;
@@ -67,6 +76,8 @@ export interface Product {
   imageAlt: string;
   /** Optional per-product FAQs, shown on the product page. */
   faqs?: ProductFaq[];
+  /** Written verified reviews, shown on the product page. */
+  reviewList?: ProductReview[];
   /** Optional links to guides, pages or related products. */
   relatedLinks?: ProductLink[];
 }

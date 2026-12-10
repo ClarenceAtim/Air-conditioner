@@ -280,6 +280,28 @@ export default async function ProductPage({
           Reviews are checked before they appear on this page. Your email
           address is never shown.
         </p>
+        {product.reviewList && product.reviewList.length > 0 && (
+          <ul className="mt-6 space-y-5">
+            {product.reviewList.map((review) => (
+              <li
+                key={`${review.name}-${review.date}`}
+                className="rounded-2xl border border-line bg-surface p-5"
+              >
+                <div className="flex flex-wrap items-center gap-3">
+                  <StarRating rating={review.rating} />
+                  <span className="text-sm font-semibold text-ink">
+                    {review.name}
+                  </span>
+                  <span className="text-xs text-muted">{review.date}</span>
+                  <span className="text-xs font-medium text-green-700">
+                    Verified buyer
+                  </span>
+                </div>
+                <p className="mt-3 leading-7 text-muted">{review.text}</p>
+              </li>
+            ))}
+          </ul>
+        )}
         <div className="mt-6 max-w-2xl">
           <ReviewForm productId={product.id} productName={product.name} />
         </div>

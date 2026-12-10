@@ -12,6 +12,7 @@ import { site, formatPrice } from "@/lib/site";
 import ProductActions from "@/components/ProductActions";
 import ProductCard from "@/components/ProductCard";
 import StarRating from "@/components/StarRating";
+import ReviewForm from "@/components/ReviewForm";
 import JsonLd from "@/components/JsonLd";
 import { productSchema, breadcrumbSchema, faqSchema } from "@/lib/seo";
 import { CheckIcon, ArrowRightIcon } from "@/components/icons";
@@ -256,6 +257,33 @@ export default async function ProductPage({
           </ul>
         </section>
       )}
+
+      {/* Customer reviews */}
+      <section className="mt-16" aria-labelledby="reviews-heading">
+        <h2 id="reviews-heading" className="text-2xl font-bold text-ink">
+          Customer reviews
+        </h2>
+        {product.reviews > 0 ? (
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <StarRating rating={product.rating} reviews={product.reviews} />
+            <p className="text-sm text-muted">
+              Based on {product.reviews} verified{" "}
+              {product.reviews === 1 ? "review" : "reviews"}.
+            </p>
+          </div>
+        ) : (
+          <p className="mt-4 text-muted">
+            No verified reviews yet — be the first to share yours.
+          </p>
+        )}
+        <p className="mt-2 text-sm text-muted">
+          Reviews are checked before they appear on this page. Your email
+          address is never shown.
+        </p>
+        <div className="mt-6 max-w-2xl">
+          <ReviewForm productId={product.id} productName={product.name} />
+        </div>
+      </section>
 
       {/* Related products */}
       {related.length > 0 && (

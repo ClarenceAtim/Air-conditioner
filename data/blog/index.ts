@@ -34,6 +34,7 @@ import { post as multiSplit23Rooms } from "@/data/blog/posts/best-multi-split-ai
 import { post as homeOfficeCooling } from "@/data/blog/posts/air-conditioner-home-office-cooling-europe";
 import { post as heatingModeWinter } from "@/data/blog/posts/air-conditioner-heating-mode-winter-europe";
 import { post as airToWaterVsAirToAir } from "@/data/blog/posts/air-to-water-vs-air-to-air-heat-pump-europe";
+import { post as largeLivingRoom } from "@/data/blog/posts/best-air-conditioner-large-living-room-open-plan-europe";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -68,6 +69,7 @@ export const blogPosts: BlogPost[] = [
   homeOfficeCooling,
   heatingModeWinter,
   airToWaterVsAirToAir,
+  largeLivingRoom,
 ];
 
 /** All posts, newest first. */

@@ -35,6 +35,7 @@ import { post as homeOfficeCooling } from "@/data/blog/posts/air-conditioner-hom
 import { post as heatingModeWinter } from "@/data/blog/posts/air-conditioner-heating-mode-winter-europe";
 import { post as airToWaterVsAirToAir } from "@/data/blog/posts/air-to-water-vs-air-to-air-heat-pump-europe";
 import { post as largeLivingRoom } from "@/data/blog/posts/best-air-conditioner-large-living-room-open-plan-europe";
+import { post as inverterVsNonInverter } from "@/data/blog/posts/inverter-vs-non-inverter-air-conditioner-europe";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -70,6 +71,7 @@ export const blogPosts: BlogPost[] = [
   heatingModeWinter,
   airToWaterVsAirToAir,
   largeLivingRoom,
+  inverterVsNonInverter,
 ];
 
 /** All posts, newest first. */

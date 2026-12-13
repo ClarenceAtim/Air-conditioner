@@ -10,7 +10,7 @@ export default function ProductCard({ product }: { product: Product }) {
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-shadow hover:shadow-xl hover:shadow-slate-200/60">
       <Link
-        href={`/products/${product.id}`}
+        href={`/products/${product.id}`} prefetch={false}
         className="relative block aspect-[4/3] overflow-hidden bg-surface-3"
       >
         <SmartImage
@@ -37,7 +37,7 @@ export default function ProductCard({ product }: { product: Product }) {
           {getCategoryName(product.category)}
         </p>
         <h3 className="mt-1 text-base font-semibold leading-snug text-ink">
-          <Link href={`/products/${product.id}`} className="hover:text-brand-600">
+          <Link href={`/products/${product.id}`} prefetch={false} className="hover:text-brand-600">
             {product.name}
           </Link>
         </h3>
@@ -59,7 +59,7 @@ export default function ProductCard({ product }: { product: Product }) {
             <span className="block text-xs text-muted">incl. VAT · Free EU shipping</span>
           </span>
           <Link
-            href={`/products/${product.id}`}
+            href={`/products/${product.id}`} prefetch={false}
             className="rounded-lg bg-brand-50 px-3 py-2 text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-100"
           >
             View details

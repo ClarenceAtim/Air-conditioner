@@ -1,4 +1,7 @@
 import { ImageResponse } from "next/og";
+
+// Required for output:"export" (GitHub Pages).
+export const dynamic = "force-static";
 import { site } from "@/lib/site";
 
 // Route segment config + image metadata

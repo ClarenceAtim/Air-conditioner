@@ -14,10 +14,12 @@ import {
 } from "@/lib/checkout";
 import {
   PAYMENT_METHODS,
+  describePayment,
   validatePaymentMethods,
   type FormErrors,
   type PaymentMethodId,
 } from "@/lib/payment";
+import { generateOrderNumber, sendFormSubmit } from "@/lib/formsubmit";
 import {
   AlertIcon,
   ArrowRightIcon,
@@ -99,32 +101,61 @@ export default function CheckoutForm() {
       return;
     }
 
+    // Honeypot filled = bot. Pretend success, send nothing (old API did this).
+    if (website.trim() !== "") {
+      clearCart();
+      router.push(`/order-success?order=${generateOrderNumber()}`);
+      return;
+    }
+    // Too-fast submissions are almost always bots (old API enforced 3s server-side).
+    if (formStartedAt.current && Date.now() - formStartedAt.current < 3000) {
+      setFormError("Please take a moment to review your details.");
+      return;
+    }
+
     setSubmitting(true);
     try {
-      const res = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...values,
-          paymentMethods,
-          paymentOther: "",
-          website, // honeypot
-          formStartedAt: formStartedAt.current,
-          items: items.map((i) => ({ id: i.id, quantity: i.quantity })),
-        }),
+      const orderNumber = generateOrderNumber();
+      const itemsText = items
+        .map(
+          (i) =>
+            `${i.quantity} x ${i.name} (${i.id}) — ${formatPrice(i.price)} each = ${formatPrice(i.price * i.quantity)}`
+        )
+        .join("\n");
+      const paymentText = describePayment(paymentMethods);
+      // Static export: no /api/checkout. FormSubmit emails the order to
+      // sales@eurocooling.store; the store confirms stock, total and payment
+      // details by email before any payment (manual invoice model unchanged).
+      const ok = await sendFormSubmit({
+        _subject: `New Eurocooling order ${orderNumber} — ${formatPrice(total)}`,
+        _replyto: values.email,
+        _autoresponse:
+          `Thank you for your Eurocooling order ${orderNumber}.\n\n` +
+          `${itemsText}\n\nTotal: ${formatPrice(total)} (VAT included; free EU shipping, outside EU confirmed before you pay).\n` +
+          `Payment method chosen: ${paymentText}. No payment has been taken. ` +
+          `We will confirm stock and send your invoice with payment details, usually within 24 hours.`,
+        _honey: website,
+        order_number: orderNumber,
+        full_name: values.fullName,
+        email: values.email,
+        phone: values.phone,
+        company: values.company || "-",
+        country: values.country,
+        city: values.city,
+        address: values.address,
+        postal_code: values.postalCode,
+        notes: values.notes || "-",
+        payment_methods: paymentText,
+        order_items: itemsText,
+        items_total: formatPrice(subtotal),
+        vat_included: `${formatPrice(vat)} (${Math.round(site.vatRate * 100)}% VAT included in prices, not added on top)`,
+        shipping: "Free in the EU; outside EU confirmed before you pay",
+        total: formatPrice(total),
       });
 
-      const data = (await res.json().catch(() => ({}))) as {
-        ok?: boolean;
-        orderNumber?: string;
-        message?: string;
-        errors?: FormErrors;
-      };
-
-      if (!res.ok || !data.ok) {
-        if (data.errors) setErrors(data.errors);
+      if (!ok) {
         setFormError(
-          data.message || "We couldn't place your order. Please try again."
+          `We couldn't place your order. Please try again, or email your order to ${site.email}.`
         );
         setSubmitting(false);
         return;
@@ -132,12 +163,10 @@ export default function CheckoutForm() {
 
       // Success — clear the cart and move to the confirmation page.
       clearCart();
-      router.push(
-        `/order-success?order=${encodeURIComponent(data.orderNumber ?? "")}`
-      );
+      router.push(`/order-success?order=${encodeURIComponent(orderNumber)}`);
     } catch {
       setFormError(
-        "A network error occurred. Please check your connection and try again."
+        `A network error occurred. Please check your connection and try again, or email your order to ${site.email}.`
       );
       setSubmitting(false);
     }

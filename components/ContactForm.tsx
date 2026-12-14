@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { AlertIcon, CheckIcon, SpinnerIcon } from "@/components/icons";
+import { sendFormSubmit } from "@/lib/formsubmit";
+import { site } from "@/lib/site";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -39,27 +41,30 @@ export default function ContactForm() {
     setErrors(found);
     if (Object.keys(found).length > 0) return;
 
+    if (website.trim() !== "") {
+      setStatus("sent"); // honeypot: pretend success, send nothing
+      return;
+    }
     setStatus("sending");
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, website }),
+      const ok = await sendFormSubmit({
+        _subject: `Eurocooling contact message from ${values.name}`,
+        _replyto: values.email,
+        _honey: website,
+        name: values.name,
+        email: values.email,
+        message: values.message,
       });
-      const data = (await res.json().catch(() => ({}))) as {
-        ok?: boolean;
-        message?: string;
-      };
-      if (!res.ok || !data.ok) {
+      if (!ok) {
         setStatus("error");
-        setFormError(data.message || "Something went wrong. Please try again.");
+        setFormError(`Something went wrong. Please try again, or email ${site.email}.`);
         return;
       }
       setStatus("sent");
       setValues({ name: "", email: "", message: "" });
     } catch {
       setStatus("error");
-      setFormError("A network error occurred. Please try again.");
+      setFormError(`A network error occurred. Please try again, or email ${site.email}.`);
     }
   }
 

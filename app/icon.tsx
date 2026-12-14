@@ -1,5 +1,8 @@
 import { ImageResponse } from "next/og";
 
+// Required for output:"export" (GitHub Pages).
+export const dynamic = "force-static";
+
 // Branded favicon, generated at build time (snowflake on a cool-blue gradient).
 export const size = { width: 32, height: 32 };
 export const contentType = "image/png";

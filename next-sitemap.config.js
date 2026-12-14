@@ -10,6 +10,9 @@
  */
 module.exports = {
   siteUrl: "https://www.eurocooling.store",
+  // Static export: postbuild runs after `next build` writes out/, so the
+  // sitemap/robots must land in out/ to be deployed (public/ is already copied).
+  outDir: "out",
   generateRobotsTxt: true,
   changefreq: "weekly",
   priority: 0.7,

@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // GitHub Pages static export (2026-12-14, personal Vercel team paused,
+  // no-paid move). Custom domain eurocooling.store serves from root, so no
+  // basePath; the github.io/Air-conditioner preview therefore has broken
+  // absolute asset paths until DNS cutover. trailingSlash gives every route
+  // a directory index.html that GitHub Pages serves reliably.
+  output: "export",
+  trailingSlash: true,
   images: {
     // DO NOT use Vercel's image optimizer: the Hobby plan's monthly
     // optimization quota is exhausted within days by a 500-product
@@ -18,17 +25,7 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  async headers() {
-    return [
-      {
-        // Product photos keep their file names; cache them for a year so the
-        // CDN serves repeat views instead of refetching from the origin
-        // (Fast Origin Transfer). Rename a file if its photo is replaced.
-        source: "/products/:path*.(jpg|jpeg|png|webp|avif)",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
-      },
-    ];
-  },
+  // headers() removed: unsupported in static export (image cache headers lost on GitHub Pages).
 };
 
 export default nextConfig;

@@ -24,18 +24,24 @@ export type FormSubmitPayload = Record<string, string>;
 export async function sendFormSubmit(
   payload: FormSubmitPayload
 ): Promise<boolean> {
-  const res = await fetch(FORMSUBMIT_ENDPOINT, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify({
-      _captcha: "false",
-      _template: "table",
-      ...payload,
-    }),
-  });
+  let res: Response;
+  try {
+    res = await fetch(FORMSUBMIT_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      signal: AbortSignal.timeout(90000),
+      body: JSON.stringify({
+        _captcha: "false",
+        _template: "table",
+        ...payload,
+      }),
+    });
+  } catch {
+    return false;
+  }
   const data = (await res.json().catch(() => ({}))) as {
     success?: string | boolean;
   };

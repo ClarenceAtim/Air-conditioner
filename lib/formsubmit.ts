@@ -35,6 +35,7 @@ export async function sendFormSubmit(
       signal: AbortSignal.timeout(90000),
       body: JSON.stringify({
         _captcha: "false",
+        _url: typeof window !== "undefined" ? window.location.href : "https://www.eurocooling.store/",
         _template: "table",
         ...payload,
       }),

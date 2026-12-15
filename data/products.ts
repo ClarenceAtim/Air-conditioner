@@ -22,7 +22,8 @@ export type CategorySlug =
   | "tower-pedestal-fans"
   | "evaporative-coolers"
   | "smart-thermostats"
-  | "dehumidifiers";
+  | "dehumidifiers"
+  | "electric-heaters";
 
 export interface Category {
   slug: CategorySlug;
@@ -158,9 +159,44 @@ export const categories: Category[] = [
       "Keep rooms dry and comfortable — compressor and desiccant dehumidifiers from 8 to 30 litres a day.",
     image: img("meaco-arete-one-12l"),
   },
+  {
+    slug: "electric-heaters",
+    name: "Electric Heaters",
+    shortName: "Heaters",
+    description:
+      "Compact portable electric fan heaters for instant warmth at your desk, bedside or in small rooms — no installation, just plug in.",
+    image: img("portable-mini-electric-fan-heater"),
+  },
 ];
 
 const baseProducts: Product[] = [
+  // ─────────────── Electric Heaters ───────────────
+  {
+    id: "portable-mini-electric-fan-heater",
+    name: "Portable Mini Electric Fan Heater",
+    category: "electric-heaters",
+    price: 49,
+    shortDescription:
+      "Compact portable electric fan heater with carry handle for instant warmth at your desk, bedside or in small rooms.",
+    fullDescription:
+      "A compact portable electric fan heater for quick, targeted warmth where you need it — at your desk, beside the bed, or in a small room that never quite heats up. The built-in carry handle makes it easy to move from room to room, and the front grille directs warm air straight towards you. No installation: just place it on a flat, stable surface, plug in and switch on. Exact power rating and plug type are confirmed by email with your order confirmation before you pay, so you can check it suits your socket and room before committing.",
+    specs: [
+      { label: "Type", value: "Portable electric fan heater" },
+      { label: "Carry handle", value: "Yes — built-in top handle" },
+      { label: "Colour", value: "White with brown handle" },
+      { label: "Power rating", value: "Confirmed by email before payment" },
+      { label: "Plug", value: "Confirmed by email before payment" },
+      { label: "Use", value: "Indoor, small rooms / desk / bedside" },
+    ],
+    inStock: true,
+    createdAt: "2026-12-15",
+    rating: 0,
+    reviews: 0,
+    featured: false,
+    image: img("portable-mini-electric-fan-heater"),
+    imageAlt:
+      "White portable mini electric fan heater with brown carry handle blowing warm air",
+  },
   // ─────────────── Portable Air Conditioners ───────────────
   {
     id: "arctic-breeze-9000-portable-ac",

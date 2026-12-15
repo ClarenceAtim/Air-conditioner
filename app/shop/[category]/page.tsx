@@ -370,6 +370,33 @@ const categoryContent: Record<CategorySlug, CategoryContent> = {
       },
     ],
   },
+  "electric-heaters": {
+    title: "Electric Heaters",
+    description:
+      "Shop {count} portable electric fan heaters from €{from} — compact plug-in warmth for desks, bedrooms and small rooms. Ships worldwide.",
+    intro: [
+      "Portable electric fan heaters give instant, targeted warmth without heating the whole home — ideal at a desk, beside the bed, or in a small room that stays cold. Our range starts from €{from}; every heater is plug-in with no installation.",
+      "Place the heater on a flat, stable surface with clear space around it, and never leave it running unattended. We ship worldwide and confirm voltage, plug type and delivery time for your country before you pay.",
+    ],
+    faqs: [
+      {
+        question: "Are portable electric fan heaters safe to use?",
+        answer:
+          "Used as directed, yes: place the heater on a flat, stable surface away from curtains, bedding and furniture, keep the grille unobstructed, and never leave it running unattended or while you sleep.",
+      },
+      {
+        question: "What room size does a mini fan heater suit?",
+        answer:
+          "Mini fan heaters are for targeted warmth in small rooms — a desk area, bedroom or home office — rather than heating a whole house. Check the product page, and message us if you are unsure which size you need.",
+      },
+    ],
+    guides: [
+      {
+        label: "Air Conditioner Heating Mode in Winter: How It Works in Europe",
+        href: "/blog/air-conditioner-heating-mode-winter-europe",
+      },
+    ],
+  },
 };
 
 /** Fill the {count} and {from} tokens in a template string. */

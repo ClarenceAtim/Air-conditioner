@@ -153,12 +153,14 @@ function customerHtml(o) {
   );
 }
 
-async function sendResend(apiKey, { to, subject, html, replyTo }) {
+async function sendResend(apiKey, { to, subject, html, replyTo, idempotencyKey }) {
   const res = await fetch(RESEND_ENDPOINT, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
+      // Same order retried = same key = Resend sends only once.
+      ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
     },
     body: JSON.stringify({
       from: process.env.ORDER_FROM_EMAIL || "Eurocooling <sales@eurocooling.store>",
@@ -245,6 +247,7 @@ export async function handler(event) {
       subject: `🧊 New order ${orderNumber} — ${fmt(total)} — pay by: ${paymentText || "not chosen"}`,
       html: storeHtml(order),
       replyTo: customer.email,
+      idempotencyKey: `eurocooling-store-${orderNumber}`,
     });
     storeNotified = true;
   } catch (err) {
@@ -259,6 +262,7 @@ export async function handler(event) {
       subject: `Your Eurocooling order ${orderNumber}`,
       html: customerHtml(order),
       replyTo: storeInbox,
+      idempotencyKey: `eurocooling-customer-${orderNumber}`,
     });
     customerNotified = true;
   } catch (err) {

@@ -123,10 +123,39 @@ export default function CheckoutForm() {
         )
         .join("\n");
       const paymentText = describePayment(paymentMethods);
-      // Static export: no /api/checkout. FormSubmit emails the order to
-      // sales@eurocooling.store; the store confirms stock, total and payment
-      // details by email before any payment (manual invoice model unchanged).
-      const ok = await sendFormSubmit({
+      // Preferred path (2026-12-18): the Netlify Function sends the styled
+      // Resend order email (old Vercel format) to sales@eurocooling.store
+      // plus the customer confirmation. If it is not configured yet
+      // (RESEND_API_KEY missing in Netlify) or Resend fails, fall back to
+      // the existing FormSubmit email so the order is never lost and, in
+      // the normal path, never duplicated.
+      let ok = false;
+      try {
+        const res = await fetch("/.netlify/functions/order-email", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: AbortSignal.timeout(30000),
+          body: JSON.stringify({
+            orderNumber,
+            paymentText,
+            website,
+            customer: values,
+            items: items.map((i) => ({
+              name: i.name,
+              quantity: i.quantity,
+              price: i.price,
+            })),
+          }),
+        });
+        const data = (await res.json().catch(() => ({}))) as {
+          storeNotified?: boolean;
+        };
+        ok = res.ok && data.storeNotified === true;
+      } catch {
+        ok = false;
+      }
+      if (!ok) {
+        ok = await sendFormSubmit({
         _subject: `New Eurocooling order ${orderNumber} — ${formatPrice(total)}`,
         _replyto: values.email,
         _autoresponse:
@@ -151,7 +180,8 @@ export default function CheckoutForm() {
         vat_included: `${formatPrice(vat)} (${Math.round(site.vatRate * 100)}% VAT included in prices, not added on top)`,
         shipping: "Free in the EU; outside EU confirmed before you pay",
         total: formatPrice(total),
-      });
+        });
+      }
 
       if (!ok) {
         setFormError(

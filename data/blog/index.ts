@@ -41,6 +41,7 @@ import { post as heatPumpDefrost } from "@/data/blog/posts/heat-pump-defrost-cyc
 import { post as studioApartment } from "@/data/blog/posts/best-air-conditioner-studio-apartment-europe";
 import { post as idealTemperatureSetting } from "@/data/blog/posts/ideal-air-conditioner-temperature-setting-europe";
 import { post as heatPumpVsFanHeater } from "@/data/blog/posts/heat-pump-vs-electric-fan-heater-running-costs-europe";
+import { post as ductedVsWallMounted } from "@/data/blog/posts/ducted-vs-wall-mounted-split-air-conditioner-europe";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -82,6 +83,7 @@ export const blogPosts: BlogPost[] = [
   idealTemperatureSetting,
   studioApartment,
   heatPumpVsFanHeater,
+  ductedVsWallMounted,
 ];
 
 /** All posts, newest first. */

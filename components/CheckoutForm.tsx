@@ -55,6 +55,13 @@ export default function CheckoutForm() {
   const [submitting, setSubmitting] = useState(false);
   const [website, setWebsite] = useState(""); // honeypot
   const formStartedAt = useRef<number>(0);
+  // Synchronous submit lock: React state (submitting) updates async, so a
+  // double-click / Enter-key resubmit during the slow email send could fire
+  // handleSubmit again and email the same order multiple times.
+  const submitLock = useRef(false);
+  // One order number per checkout attempt, reused on retry after a failure
+  // so a lost response never creates a second, different order.
+  const orderNumberRef = useRef<string | null>(null);
 
   // Record when the form became interactive (used for bot timing checks).
   // Ref mutation only — no state update, so no re-render.
@@ -87,6 +94,8 @@ export default function CheckoutForm() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (submitLock.current) return;
+    submitLock.current = true;
     setFormError(null);
 
     const found: FormErrors = validateCheckout(values);
@@ -98,6 +107,7 @@ export default function CheckoutForm() {
       const first = REQUIRED_FIELDS.find((f) => found[f]) ?? "payment-methods";
       document.getElementById(first)?.focus();
       setFormError("Please complete the highlighted fields before placing your order.");
+      submitLock.current = false;
       return;
     }
 
@@ -110,12 +120,14 @@ export default function CheckoutForm() {
     // Too-fast submissions are almost always bots (old API enforced 3s server-side).
     if (formStartedAt.current && Date.now() - formStartedAt.current < 3000) {
       setFormError("Please take a moment to review your details.");
+      submitLock.current = false;
       return;
     }
 
     setSubmitting(true);
     try {
-      const orderNumber = generateOrderNumber();
+      const orderNumber =
+        orderNumberRef.current ?? (orderNumberRef.current = generateOrderNumber());
       const itemsText = items
         .map(
           (i) =>
@@ -188,6 +200,7 @@ export default function CheckoutForm() {
           `We couldn't place your order. Please try again, or email your order to ${site.email}.`
         );
         setSubmitting(false);
+        submitLock.current = false;
         return;
       }
 
@@ -199,6 +212,7 @@ export default function CheckoutForm() {
         `A network error occurred. Please check your connection and try again, or email your order to ${site.email}.`
       );
       setSubmitting(false);
+      submitLock.current = false;
     }
   }
 

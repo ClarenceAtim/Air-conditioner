@@ -42,6 +42,7 @@ import { post as studioApartment } from "@/data/blog/posts/best-air-conditioner-
 import { post as idealTemperatureSetting } from "@/data/blog/posts/ideal-air-conditioner-temperature-setting-europe";
 import { post as heatPumpVsFanHeater } from "@/data/blog/posts/heat-pump-vs-electric-fan-heater-running-costs-europe";
 import { post as ductedVsWallMounted } from "@/data/blog/posts/ducted-vs-wall-mounted-split-air-conditioner-europe";
+import { post as airConditionerLifespan } from "@/data/blog/posts/how-long-does-air-conditioner-last-replace-europe";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -84,6 +85,7 @@ export const blogPosts: BlogPost[] = [
   studioApartment,
   heatPumpVsFanHeater,
   ductedVsWallMounted,
+  airConditionerLifespan,
 ];
 
 /** All posts, newest first. */

@@ -43,6 +43,7 @@ import { post as idealTemperatureSetting } from "@/data/blog/posts/ideal-air-con
 import { post as heatPumpVsFanHeater } from "@/data/blog/posts/heat-pump-vs-electric-fan-heater-running-costs-europe";
 import { post as ductedVsWallMounted } from "@/data/blog/posts/ducted-vs-wall-mounted-split-air-conditioner-europe";
 import { post as airConditionerLifespan } from "@/data/blog/posts/how-long-does-air-conditioner-last-replace-europe";
+import { post as remoteSymbolsGuide } from "@/data/blog/posts/air-conditioner-remote-symbols-modes-explained-europe";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -86,6 +87,7 @@ export const blogPosts: BlogPost[] = [
   heatPumpVsFanHeater,
   ductedVsWallMounted,
   airConditionerLifespan,
+  remoteSymbolsGuide,
 ];
 
 /** All posts, newest first. */

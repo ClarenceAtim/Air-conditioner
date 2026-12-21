@@ -44,6 +44,7 @@ import { post as heatPumpVsFanHeater } from "@/data/blog/posts/heat-pump-vs-elec
 import { post as ductedVsWallMounted } from "@/data/blog/posts/ducted-vs-wall-mounted-split-air-conditioner-europe";
 import { post as airConditionerLifespan } from "@/data/blog/posts/how-long-does-air-conditioner-last-replace-europe";
 import { post as remoteSymbolsGuide } from "@/data/blog/posts/air-conditioner-remote-symbols-modes-explained-europe";
+import { post as leakingWaterGuide } from "@/data/blog/posts/air-conditioner-leaking-water-indoors-causes-fixes-europe";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -88,6 +89,7 @@ export const blogPosts: BlogPost[] = [
   ductedVsWallMounted,
   airConditionerLifespan,
   remoteSymbolsGuide,
+  leakingWaterGuide,
 ];
 
 /** All posts, newest first. */

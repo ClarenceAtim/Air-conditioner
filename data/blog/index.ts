@@ -45,6 +45,7 @@ import { post as ductedVsWallMounted } from "@/data/blog/posts/ducted-vs-wall-mo
 import { post as airConditionerLifespan } from "@/data/blog/posts/how-long-does-air-conditioner-last-replace-europe";
 import { post as remoteSymbolsGuide } from "@/data/blog/posts/air-conditioner-remote-symbols-modes-explained-europe";
 import { post as leakingWaterGuide } from "@/data/blog/posts/air-conditioner-leaking-water-indoors-causes-fixes-europe";
+import { post as cleaningGuide } from "@/data/blog/posts/how-to-clean-air-conditioner-filters-coils-europe";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -90,6 +91,7 @@ export const blogPosts: BlogPost[] = [
   airConditionerLifespan,
   remoteSymbolsGuide,
   leakingWaterGuide,
+  cleaningGuide,
 ];
 
 /** All posts, newest first. */

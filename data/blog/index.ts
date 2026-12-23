@@ -46,6 +46,7 @@ import { post as airConditionerLifespan } from "@/data/blog/posts/how-long-does-
 import { post as remoteSymbolsGuide } from "@/data/blog/posts/air-conditioner-remote-symbols-modes-explained-europe";
 import { post as leakingWaterGuide } from "@/data/blog/posts/air-conditioner-leaking-water-indoors-causes-fixes-europe";
 import { post as cleaningGuide } from "@/data/blog/posts/how-to-clean-air-conditioner-filters-coils-europe";
+import { post as notHeatingWinterGuide } from "@/data/blog/posts/air-conditioner-not-heating-winter-causes-fixes-europe";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -92,6 +93,7 @@ export const blogPosts: BlogPost[] = [
   remoteSymbolsGuide,
   leakingWaterGuide,
   cleaningGuide,
+  notHeatingWinterGuide,
 ];
 
 /** All posts, newest first. */

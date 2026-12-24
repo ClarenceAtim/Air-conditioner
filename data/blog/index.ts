@@ -47,6 +47,7 @@ import { post as remoteSymbolsGuide } from "@/data/blog/posts/air-conditioner-re
 import { post as leakingWaterGuide } from "@/data/blog/posts/air-conditioner-leaking-water-indoors-causes-fixes-europe";
 import { post as cleaningGuide } from "@/data/blog/posts/how-to-clean-air-conditioner-filters-coils-europe";
 import { post as notHeatingWinterGuide } from "@/data/blog/posts/air-conditioner-not-heating-winter-causes-fixes-europe";
+import { post as btuToKwGuide } from "@/data/blog/posts/btu-to-kw-air-conditioner-size-conversion-chart-europe";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -94,6 +95,7 @@ export const blogPosts: BlogPost[] = [
   leakingWaterGuide,
   cleaningGuide,
   notHeatingWinterGuide,
+  btuToKwGuide,
 ];
 
 /** All posts, newest first. */

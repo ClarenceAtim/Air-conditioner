@@ -49,6 +49,7 @@ import { post as cleaningGuide } from "@/data/blog/posts/how-to-clean-air-condit
 import { post as notHeatingWinterGuide } from "@/data/blog/posts/air-conditioner-not-heating-winter-causes-fixes-europe";
 import { post as btuToKwGuide } from "@/data/blog/posts/btu-to-kw-air-conditioner-size-conversion-chart-europe";
 import { post as mustySmellGuide } from "@/data/blog/posts/air-conditioner-smells-musty-bad-odour-causes-fixes-europe";
+import { post as freezingUpGuide } from "@/data/blog/posts/air-conditioner-freezing-up-ice-on-coils-causes-fixes-europe";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -98,6 +99,7 @@ export const blogPosts: BlogPost[] = [
   notHeatingWinterGuide,
   btuToKwGuide,
   mustySmellGuide,
+  freezingUpGuide,
 ];
 
 /** All posts, newest first. */

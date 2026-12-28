@@ -51,6 +51,7 @@ import { post as btuToKwGuide } from "@/data/blog/posts/btu-to-kw-air-conditione
 import { post as mustySmellGuide } from "@/data/blog/posts/air-conditioner-smells-musty-bad-odour-causes-fixes-europe";
 import { post as freezingUpGuide } from "@/data/blog/posts/air-conditioner-freezing-up-ice-on-coils-causes-fixes-europe";
 import { post as blowingWarmAirGuide } from "@/data/blog/posts/air-conditioner-blowing-warm-air-causes-fixes-europe";
+import { post as noiseGuide } from "@/data/blog/posts/air-conditioner-making-noise-rattling-buzzing-clicking-europe";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -102,6 +103,7 @@ export const blogPosts: BlogPost[] = [
   mustySmellGuide,
   freezingUpGuide,
   blowingWarmAirGuide,
+  noiseGuide,
 ];
 
 /** All posts, newest first. */

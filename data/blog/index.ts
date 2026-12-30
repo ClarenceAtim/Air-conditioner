@@ -53,6 +53,7 @@ import { post as freezingUpGuide } from "@/data/blog/posts/air-conditioner-freez
 import { post as blowingWarmAirGuide } from "@/data/blog/posts/air-conditioner-blowing-warm-air-causes-fixes-europe";
 import { post as noiseGuide } from "@/data/blog/posts/air-conditioner-making-noise-rattling-buzzing-clicking-europe";
 import { post as shortCyclingGuide } from "@/data/blog/posts/air-conditioner-short-cycling-turning-on-and-off-europe";
+import { post as fanNotSpinningGuide } from "@/data/blog/posts/air-conditioner-fan-not-spinning-causes-fixes-europe";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -106,6 +107,7 @@ export const blogPosts: BlogPost[] = [
   blowingWarmAirGuide,
   noiseGuide,
   shortCyclingGuide,
+  fanNotSpinningGuide,
 ];
 
 /** All posts, newest first. */

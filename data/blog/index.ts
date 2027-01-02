@@ -56,6 +56,7 @@ import { post as shortCyclingGuide } from "@/data/blog/posts/air-conditioner-sho
 import { post as fanNotSpinningGuide } from "@/data/blog/posts/air-conditioner-fan-not-spinning-causes-fixes-europe";
 import { post as trippingBreakerGuide } from "@/data/blog/posts/air-conditioner-tripping-circuit-breaker-causes-fixes-europe";
 import { post as errorCodesGuide } from "@/data/blog/posts/air-conditioner-error-codes-flashing-lights-europe";
+import { post as winterCoverGuide } from "@/data/blog/posts/should-you-cover-air-conditioner-outdoor-unit-winter-europe";
 
 export type { BlogPost, BlogSection, BlogSubsection, BlogFaq, BlogLink } from "@/data/blog/types";
 
@@ -112,6 +113,7 @@ export const blogPosts: BlogPost[] = [
   fanNotSpinningGuide,
   trippingBreakerGuide,
   errorCodesGuide,
+  winterCoverGuide,
 ];
 
 /** All posts, newest first. */

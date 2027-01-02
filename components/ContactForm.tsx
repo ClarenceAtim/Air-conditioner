@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AlertIcon, CheckIcon, SpinnerIcon } from "@/components/icons";
-import { sendFormSubmit } from "@/lib/formsubmit";
+import { sendWeb3Forms } from "@/lib/web3forms";
 import { site } from "@/lib/site";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -47,10 +47,9 @@ export default function ContactForm() {
     }
     setStatus("sending");
     try {
-      const ok = await sendFormSubmit({
-        _subject: `Eurocooling contact message from ${values.name}`,
-        _replyto: values.email,
-        _honey: website,
+      const ok = await sendWeb3Forms({
+        subject: `Eurocooling contact message from ${values.name}`,
+        replyto: values.email,
         name: values.name,
         email: values.email,
         message: values.message,

@@ -19,7 +19,7 @@ import {
   type FormErrors,
   type PaymentMethodId,
 } from "@/lib/payment";
-import { generateOrderNumber, sendFormSubmit } from "@/lib/formsubmit";
+import { generateOrderNumber, sendWeb3Forms } from "@/lib/web3forms";
 import {
   AlertIcon,
   ArrowRightIcon,
@@ -139,7 +139,7 @@ export default function CheckoutForm() {
       // Resend order email (old Vercel format) to sales@eurocooling.store
       // plus the customer confirmation. If it is not configured yet
       // (RESEND_API_KEY missing in Netlify) or Resend fails, fall back to
-      // the existing FormSubmit email so the order is never lost and, in
+      // the Web3Forms email so the order is never lost and, in
       // the normal path, never duplicated.
       let ok = false;
       try {
@@ -167,15 +167,9 @@ export default function CheckoutForm() {
         ok = false;
       }
       if (!ok) {
-        ok = await sendFormSubmit({
-        _subject: `New Eurocooling order ${orderNumber} — ${formatPrice(total)}`,
-        _replyto: values.email,
-        _autoresponse:
-          `Thank you for your Eurocooling order ${orderNumber}.\n\n` +
-          `${itemsText}\n\nTotal: ${formatPrice(total)} (VAT included; free EU shipping, outside EU confirmed before you pay).\n` +
-          `Payment method chosen: ${paymentText}. No payment has been taken. ` +
-          `We will confirm stock and send your invoice with payment details, usually within 24 hours.`,
-        _honey: website,
+        ok = await sendWeb3Forms({
+        subject: `New Eurocooling order ${orderNumber} — ${formatPrice(total)}`,
+        replyto: values.email,
         order_number: orderNumber,
         full_name: values.fullName,
         email: values.email,
